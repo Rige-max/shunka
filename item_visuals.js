@@ -1,6 +1,6 @@
 (function () {
   const S = 'stroke="#2c3e50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
-  const SZ = 'width="34" height="34" style="width:34px;height:34px;min-width:34px;min-height:34px;display:block;"';
+  const SZ = 'width="36" height="36" style="width:36px;height:36px;min-width:36px;min-height:36px;display:block;"';
 
   const ICONS = {
     fish_blue: `<svg ${SZ} viewBox="0 0 48 48" fill="none"><path d="M9 24c5-7 14-10 23-7l7-5v24l-7-5c-9 3-18 0-23-7z" fill="#93b5c6" ${S}/><circle cx="15" cy="22.5" r="1.5" fill="#2c3e50"/><path d="M21 20v8M26 19v10" stroke="#2c3e50" stroke-width="1.6" stroke-linecap="round"/></svg>`,
@@ -57,7 +57,6 @@
   function resolveIconAndUnit(rawName, isMarine) {
     const n = rawName.replace(/[（(].*?[）)]/g, "").trim();
 
-    // 魚介類・貝・甲殻類
     if (/ほたて/.test(n)) return { icon: ICONS.scallop, unit: "1パック（3〜4個）" };
     if (/あさり|しじみ|はまぐり|あかがい|ほっきがい|たいらがい|ほんびのす/.test(n)) {
       return { icon: ICONS.clam, unit: "1パック（約200g）" };
@@ -90,14 +89,15 @@
       return { icon: ICONS.fish_blue, unit: null };
     }
 
-    // 野菜・きのこ（たまねぎをねぎより先に判定）
     if (/たまねぎ|らっきょう/.test(n)) return { icon: ICONS.onion, unit: "1個目安" };
     if (/ねぎ|わけぎ/.test(n)) return { icon: ICONS.negi, unit: null };
     if (/かいわれ/.test(n)) return { icon: ICONS.moyashi, unit: "1パック" };
-    if (/だいこん|大根|かぶ/.test(n)) return { icon: ICONS.daikon, unit: null };
+    if (/だいこん|大根|かぶ/.test(n)) return { icon: ICONS.daikon, unit: "1本目安" };
     if (/ミニトマト/.test(n)) return { icon: ICONS.tomato, unit: "1パック（約150g）" };
     if (/トマト/.test(n)) return { icon: ICONS.tomato, unit: "1個目安" };
-    if (/キャベツ|はくさい|レタス/.test(n)) return { icon: ICONS.leafy_round, unit: null };
+    if (/はくさい/.test(n)) return { icon: ICONS.leafy_round, unit: "1/4カット" };
+    if (/キャベツ/.test(n)) return { icon: ICONS.leafy_round, unit: "1/2カット" };
+    if (/レタス/.test(n)) return { icon: ICONS.leafy_round, unit: "1玉目安" };
     if (/ほうれんそう|こまつな|チンゲンサイ|みずな|しゅんぎく|にら|みつば|大葉|しそ|パセリ|セロリ|菜の花/.test(n)) {
       return { icon: ICONS.leafy_bunch, unit: null };
     }
@@ -121,7 +121,6 @@
       return { icon: ICONS.mushroom, unit: "1パック（約100g）" };
     }
 
-    // 果物
     if (/りんご/.test(n)) return { icon: ICONS.apple, unit: "1個目安" };
     if (/みかん|オレンジ|デコポン|いよかん|はっさく|ぽんかん|せとか|甘夏|夏みかん|ネーブル|柿|くり/.test(n)) {
       return { icon: ICONS.citrus_orange, unit: "1個目安" };
@@ -139,7 +138,6 @@
       return { icon: ICONS.kiwi_pineapple, unit: "1個目安" };
     }
 
-    // 精肉
     if (/ひき肉/.test(n)) return { icon: ICONS.meat_mince, unit: null };
     if (/牛/.test(n)) return { icon: ICONS.meat_beef, unit: null };
     if (/豚/.test(n)) return { icon: ICONS.meat_pork, unit: null };
@@ -148,47 +146,139 @@
     return isMarine ? { icon: ICONS.fish_blue, unit: null } : null;
   }
 
-  function findItemTitle(container) {
-    const headings = container.querySelectorAll("h1, h2, h3, h4, strong");
+  function injectLayoutFixes() {
+    if (document.getElementById("shunka-layout-fix")) return;
+    const style = document.createElement("style");
+    style.id = "shunka-layout-fix";
+    style.textContent = `
+      .shunka-nowrap {
+        white-space: nowrap !important;
+        word-break: keep-all !important;
+      }
+      .shunka-desc-clean {
+        word-break: keep-all !important;
+        overflow-wrap: anywhere !important;
+        line-height: 1.65 !important;
+      }
+      .shunka-header-title {
+        white-space: nowrap !important;
+        font-size: 17px !important;
+        letter-spacing: -0.02em !important;
+      }
+      .shunka-header-sub {
+        display: none !important;
+      }
+      @media (min-width: 430px) {
+        .shunka-header-sub {
+          display: inline-block !important;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  function fixTypographyAndSearch() {
+    // 1. 検索欄のプレースホルダーを「全品目から検索」へ変更
+    document.querySelectorAll("input[placeholder]").forEach((inp) => {
+      const ph = inp.getAttribute("placeholder") || "";
+      if (ph.includes("105品目")) {
+        inp.setAttribute("placeholder", ph.replace(/全105品目から検索|105品目から検索/, "全品目から検索"));
+      }
+    });
+
+    // 2. ヘッダーの「旬価」縦割れと重なり防止
+    const header = document.querySelector("header");
+    if (header) {
+      header.querySelectorAll("div, span, h1, p").forEach((el) => {
+        const txt = (el.textContent || "").trim();
+        if (txt === "旬価" || txt === "旬 価") {
+          el.classList.add("shunka-header-title");
+        }
+        if (txt.startsWith("東京都中央卸売市場")) {
+          el.classList.add("shunka-header-sub");
+        }
+        if (/連携済|メモ/.test(txt) && txt.length < 18) {
+          el.classList.add("shunka-nowrap");
+        }
+      });
+    }
+
+    // 3. 「市況日付」「買いどき 93/192品目」「お気に入り」「注目ピックアップ」の2行落ち防止
+    document.querySelectorAll("div, span, button, p").forEach((el) => {
+      if (el.children.length > 1) return;
+      const txt = (el.textContent || "").trim();
+      if (!txt) return;
+
+      if (/^(?:市況日付|買いどき\s*\d+\/\d+品目|お気に入り\s*\(\d+\)|注目ピックアップ.*|全品目一覧.*|全\d+品目\s*無料公開中)$/.test(txt)) {
+        el.classList.add("shunka-nowrap");
+        if (/買いどき|市況日付|お気に入り/.test(txt)) {
+          el.style.fontSize = "12px";
+        }
+        if (/注目ピックアップ|全品目一覧/.test(txt)) {
+          el.style.fontSize = "13px";
+          el.style.paddingLeft = "8px";
+          el.style.paddingRight = "8px";
+        }
+      }
+
+      if (txt.startsWith("本日は ") && txt.includes("市場卸値と店頭目安")) {
+        el.classList.add("shunka-desc-clean");
+      }
+    });
+  }
+
+  function findIconBox(card) {
+    const candidates = card.querySelectorAll("div, span");
+    for (const el of candidates) {
+      if (el.closest("button") && el.closest("button") !== card) continue;
+      const rect = el.getBoundingClientRect();
+      if (rect.width >= 40 && rect.width <= 84 && rect.height >= 40 && rect.height <= 84) {
+        if (Math.abs(rect.width - rect.height) <= 10) {
+          return el;
+        }
+      }
+    }
+    return null;
+  }
+
+  function findItemName(card) {
+    const skip = /市場|目安|卸値|比較|レシピ|メモ|買いどき|安定|高値|平年比|前日比|本日の最注目|タップで推移|¥|%|★/;
+    const headings = card.querySelectorAll("h1, h2, h3, h4, strong");
     for (const el of headings) {
       const txt = (el.textContent || "").trim();
-      if (txt && txt.length >= 1 && txt.length <= 24 && !/市場|目安|卸値|比較|レシピ|メモ/.test(txt)) {
+      if (txt && txt.length >= 1 && txt.length <= 24 && !skip.test(txt)) {
         return txt;
       }
     }
-    const all = container.querySelectorAll("div, p, span");
-    for (const el of all) {
+    const leaves = card.querySelectorAll("div, p, span");
+    for (const el of leaves) {
       if (el.children.length > 0) continue;
       const txt = (el.textContent || "").trim();
-      if (!txt || txt.length > 24) continue;
-      if (/市場|目安|卸値|比較|レシピ|メモ|買いどき|安定|高値|平年比|前日比|¥|%|★/.test(txt)) continue;
+      if (!txt || txt.length > 24 || skip.test(txt)) continue;
       const fw = parseInt(window.getComputedStyle(el).fontWeight, 10);
       if (fw >= 600) return txt;
     }
     return null;
   }
 
-  const WRONG_UNITS = /1パック・2尾目安|2尾目安|1束（3本）|1束|1本目安|1個目安/g;
+  const WRONG_UNIT_PATTERN = /1パック・2尾目安|2尾目安|1束\s*[（(]3本[）)]|1束|1本目安|1個目安/;
 
-  function syncVisuals() {
-    document.querySelectorAll("svg").forEach((svg) => {
-      if (svg.closest("header, nav, button")) return;
-      const box = svg.parentElement;
-      if (!box) return;
-      const rect = box.getBoundingClientRect();
-      if (rect.width < 36 || rect.width > 110 || rect.height < 36 || rect.height > 110) return;
+  function syncCards() {
+    const allBlocks = document.querySelectorAll("div, article, section");
+    allBlocks.forEach((card) => {
+      const txt = card.textContent || "";
+      const isItemCard = txt.includes("市場卸値") && txt.includes("スーパー店頭目安");
+      const isHeroCard = txt.includes("本日の最注目") && txt.includes("卸売中値");
+      if (!isItemCard && !isHeroCard) return;
 
-      let container = box.parentElement;
-      let itemName = null;
-      for (let i = 0; i < 4 && container; i++) {
-        itemName = findItemTitle(container);
-        if (itemName) break;
-        container = container.parentElement;
-      }
-      if (!itemName || !container) return;
+      // 外側の大きなラッパーコンテナを除外（最小のカード単位だけ処理）
+      if (card.querySelectorAll("div").length > 35) return;
 
-      const cardText = container.textContent || "";
-      const isMarine = /水産/.test(cardText);
+      const box = findIconBox(card);
+      const itemName = findItemName(card);
+      if (!box || !itemName) return;
+
+      const isMarine = txt.includes("水産");
       const resolved = resolveIconAndUnit(itemName, isMarine);
       if (!resolved) return;
 
@@ -201,21 +291,27 @@
         box.innerHTML = resolved.icon;
       }
 
-      if (resolved.unit) {
-        const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+      if (isItemCard && resolved.unit) {
+        const walker = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
         let node;
         while ((node = walker.nextNode())) {
-          if (node.nodeValue && WRONG_UNITS.test(node.nodeValue)) {
-            node.nodeValue = node.nodeValue.replace(WRONG_UNITS, resolved.unit);
+          if (node.nodeValue && WRONG_UNIT_PATTERN.test(node.nodeValue)) {
+            node.nodeValue = node.nodeValue.replace(WRONG_UNIT_PATTERN, resolved.unit);
           }
         }
       }
     });
   }
 
-  const observer = new MutationObserver(() => syncVisuals());
+  function runAll() {
+    injectLayoutFixes();
+    fixTypographyAndSearch();
+    syncCards();
+  }
+
+  const observer = new MutationObserver(() => runAll());
   function init() {
-    syncVisuals();
+    runAll();
     observer.observe(document.body, { childList: true, subtree: true });
   }
 
