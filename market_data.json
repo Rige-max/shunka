@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15 18:08 JST",
+  "updated_at": "2026-12-15 18:15 JST",
   "market_date": "2026-12-15",
   "source": "東京都中央卸売市場日報（大田市場（青果）・豊洲市場（青果）・豊洲市場（水産）・大田市場（水産）・食肉（部位別基準））",
   "items": [
@@ -388,7 +388,7 @@
       ]
     },
     {
-      "name": "セルリー",
+      "name": "セロリ",
       "category": "fruit",
       "market": "大田市場（青果）",
       "unit": "1kg",
@@ -405,10 +405,10 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 287,
-        "basis": "initial_day",
-        "diff_yen": 0,
-        "diff_pct": 0.0
+        "normal_mid": 300,
+        "basis": "seasonal_baseline",
+        "diff_yen": -13,
+        "diff_pct": -4.3
       },
       "history_90d": [
         {
