@@ -16,6 +16,9 @@ MARKET_SOURCES = [
         "market_name": "大田市場（青果）",
         "default_category": "veg",
         "index_url_template": "https://www.shijou-nippo.metro.tokyo.lg.jp/SN/{ym}/{ymd}/Sei/SN_Sei_Oota_index.html",
+        "html_table_templates": [
+            "https://www.shijou-nippo.metro.tokyo.lg.jp/SN/{ym}/{ymd}/Sei/SN_Sei_Oota.html",
+        ],
         "fallback_csv_templates": [
             "https://www.shijou-nippo.metro.tokyo.lg.jp/SN/{ym}/{ymd}/Sei/Sei_K1.csv",
             "https://www.shijou-nippo.metro.tokyo.lg.jp/SN/{ym}/{ymd}/Sei/Sei_K2.csv",
@@ -26,6 +29,9 @@ MARKET_SOURCES = [
         "market_name": "豊洲市場（水産）",
         "default_category": "fish",
         "index_url_template": "https://www.shijou-nippo.metro.tokyo.lg.jp/SN/{ym}/{ymd}/Sui/SN_Sui_Toyosu_index.html",
+        "html_table_templates": [
+            "https://www.shijou-nippo.metro.tokyo.lg.jp/SN/{ym}/{ymd}/Sui/SN_Sui_Toyosu.html",
+        ],
         "fallback_csv_templates": [
             "https://www.shijou-nippo.metro.tokyo.lg.jp/SN/{ym}/{ymd}/Sui/Sui_K1.csv",
             "https://www.shijou-nippo.metro.tokyo.lg.jp/SN/{ym}/{ymd}/Sui/Sui_K2.csv",
@@ -38,7 +44,7 @@ SHIBAURA_INDEX_TEMPLATE = "https://www.shijou-nippo.metro.tokyo.lg.jp/SN/{ym}/{y
 HISTORY_FILE = "history.json"
 OUTPUT_FILE = "market_data.json"
 MAX_HISTORY_DAYS = 90
-USER_AGENT = "ShunkaMarketIndexBot/2.1 (daily-batch)"
+USER_AGENT = "ShunkaMarketIndexBot/2.2 (daily-batch)"
 
 ITEM_ALIASES = {
     "キャベツ": "キャベツ",
@@ -296,14 +302,19 @@ class SimpleTableParser(HTMLParser):
             self.current_cell.append(data)
 
 
-def get_target_date_str() -> tuple[str, str, str]:
+def get_candidate_dates() -> list[tuple[str, str, str]]:
     jst = timezone(timedelta(hours=9), "JST")
     env_date = os.environ.get("TARGET_DATE", "").strip()
     if env_date and re.match(r"^\d{8}$", env_date):
         dt = datetime.strptime(env_date, "%Y%m%d").replace(tzinfo=jst)
-    else:
-        dt = datetime.now(jst)
-    return dt.strftime("%Y%m"), dt.strftime("%Y%m%d"), dt.strftime("%Y-%m-%d")
+        return [(dt.strftime("%Y%m"), dt.strftime("%Y%m%d"), dt.strftime("%Y-%m-%d"))]
+
+    now = datetime.now(jst)
+    candidates = []
+    for offset in range(6):
+        dt = now - timedelta(days=offset)
+        candidates.append((dt.strftime("%Y%m"), dt.strftime("%Y%m%d"), dt.strftime("%Y-%m-%d")))
+    return candidates
 
 
 def fetch_text(url: str) -> str | None:
@@ -311,13 +322,12 @@ def fetch_text(url: str) -> str | None:
     try:
         with urllib.request.urlopen(req, timeout=20) as res:
             raw = res.read()
-            if b"utf-8" in raw[:600].lower():
+            if b"utf-8" in raw[:800].lower():
                 return raw.decode("utf-8", errors="replace")
             return raw.decode("cp932", errors="replace")
     except urllib.error.HTTPError as e:
-        if e.code == 404:
-            return None
-        print(f"[WARN] HTTP {e.code}: {url}")
+        if e.code != 404:
+            print(f"[WARN] HTTP {e.code}: {url}")
         return None
     except Exception as e:
         print(f"[WARN] 取得失敗 ({url}): {e}")
@@ -334,9 +344,10 @@ def resolve_csv_urls(source: dict, ym: str, ymd: str) -> list[str]:
             full_url = urllib.parse.urljoin(index_url, href)
             if full_url not in csv_urls:
                 csv_urls.append(full_url)
-    if not csv_urls:
-        for tpl in source.get("fallback_csv_templates", []):
-            csv_urls.append(tpl.format(ym=ym, ymd=ymd))
+    for tpl in source.get("fallback_csv_templates", []):
+        u = tpl.format(ym=ym, ymd=ymd)
+        if u not in csv_urls:
+            csv_urls.append(u)
     return csv_urls
 
 
@@ -380,7 +391,6 @@ def parse_weight_kg(unit_str: str) -> float | None:
         return 1.0
     if u in ("kg", "キロ", "1キロ"):
         return 1.0
-    # 青果CSVの単位列はキロ単位の数値のみ（例: "10" -> 10kg）で記載される
     if re.match(r"^\d+(?:\.\d+)?$", u):
         val = float(u)
         return val if val > 0 else None
@@ -417,19 +427,28 @@ def detect_column_map(row: list[str]) -> dict[str, int] | None:
     return col_map if ("name" in col_map and "mid" in col_map) else None
 
 
-def parse_market_csv(raw_csv: str, source: dict, csv_url: str, best_lots: dict[str, dict]) -> None:
-    reader = csv.reader(io.StringIO(raw_csv))
+def parse_market_rows(
+    rows: list[list[str]], source: dict, hint_url: str, best_lots: dict[str, dict]
+) -> int:
     if source["default_category"] == "veg":
         col_map = {"name": 0, "volume": 3, "origin": 5, "unit": 6, "high": 7, "mid": 8, "low": 9}
     else:
         col_map = {"name": 0, "volume": 3, "origin": 4, "high": 6, "mid": 7, "low": 8}
 
     last_raw_name = ""
-    is_fruit_csv = "Sei_K2" in csv_url
+    is_fruit_section = "Sei_K2" in hint_url
+    added_count = 0
 
-    for row in reader:
-        if not row or len(row) < 6:
+    for row in rows:
+        if not row:
             continue
+        row_text = "".join(row)
+        if "果実" in row_text and len(row) <= 3:
+            is_fruit_section = True
+            continue
+        if len(row) < 6:
+            continue
+
         detected = detect_column_map(row)
         if detected:
             col_map = detected
@@ -455,7 +474,6 @@ def parse_market_csv(raw_csv: str, source: dict, csv_url: str, best_lots: dict[s
         volume = parse_int(row[col_map["volume"]]) if "volume" in col_map else 0
         volume = volume or 0
         origin = row[col_map["origin"]].strip() if "origin" in col_map else ""
-        # 水産CSVには単位列がなく全品目1kg単価
         unit_str = row[col_map["unit"]].strip() if "unit" in col_map else "1"
 
         weight_kg = parse_weight_kg(unit_str)
@@ -475,7 +493,7 @@ def parse_market_csv(raw_csv: str, source: dict, csv_url: str, best_lots: dict[s
 
         if source["default_category"] == "fish":
             category = "fish"
-        elif is_fruit_csv or unified_name in FRUIT_KEYWORDS:
+        elif is_fruit_section or unified_name in FRUIT_KEYWORDS:
             category = "fruit"
         else:
             category = "veg"
@@ -499,6 +517,9 @@ def parse_market_csv(raw_csv: str, source: dict, csv_url: str, best_lots: dict[s
             prev["volume"],
         ):
             best_lots[unified_name] = candidate
+            added_count += 1
+
+    return added_count
 
 
 def fetch_shibaura_meat_cuts(ym: str, ymd: str, best_lots: dict[str, dict]) -> bool:
@@ -574,38 +595,57 @@ def save_json(filepath: str, data: dict) -> None:
 
 
 def update_pipeline() -> None:
-    ym, ymd, iso_date = get_target_date_str()
     best_lots: dict[str, dict] = {}
     fetched_markets: list[str] = []
+    chosen_ym, chosen_ymd, chosen_iso = "", "", ""
 
-    for source in MARKET_SOURCES:
-        csv_urls = resolve_csv_urls(source, ym, ymd)
-        market_hit = False
-        for url in csv_urls:
-            raw_csv = fetch_text(url)
-            if raw_csv:
-                parse_market_csv(raw_csv, source, url, best_lots)
-                market_hit = True
-            time.sleep(0.4)
+    for ym, ymd, iso_date in get_candidate_dates():
+        day_lots: dict[str, dict] = {}
+        day_markets: list[str] = []
 
-        if market_hit:
-            fetched_markets.append(source["market_name"])
-            print(f"[{iso_date}] {source['market_name']} の全品目データを取得しました。")
-        else:
-            print(f"[{iso_date}] {source['market_name']} は休市日または未公開です。")
+        for source in MARKET_SOURCES:
+            source_count = 0
+            # 1. CSVからの取得を試行
+            for url in resolve_csv_urls(source, ym, ymd):
+                raw_csv = fetch_text(url)
+                if raw_csv:
+                    rows = list(csv.reader(io.StringIO(raw_csv)))
+                    source_count += parse_market_rows(rows, source, url, day_lots)
+                time.sleep(0.3)
+
+            # 2. CSVで取れなければ日報HTML表から直接取得
+            if source_count == 0:
+                for html_tpl in source.get("html_table_templates", []):
+                    html_url = html_tpl.format(ym=ym, ymd=ymd)
+                    raw_html = fetch_text(html_url)
+                    if raw_html:
+                        parser = SimpleTableParser()
+                        parser.feed(raw_html)
+                        source_count += parse_market_rows(parser.rows, source, html_url, day_lots)
+                    time.sleep(0.3)
+
+            if source_count > 0:
+                day_markets.append(source["market_name"])
+
+        if day_lots:
+            best_lots = day_lots
+            fetched_markets = day_markets
+            chosen_ym, chosen_ymd, chosen_iso = ym, ymd, iso_date
+            print(f"[{iso_date}] {', '.join(day_markets)} から {len(day_lots)}品目を取得しました。")
+            break
 
     if not best_lots:
-        print(f"[{iso_date}] 有効な市場データが取得できなかったため更新をスキップします。")
+        print("直近の開市日データが見つからなかったため更新をスキップします。")
         return
 
-    if fetch_shibaura_meat_cuts(ym, ymd, best_lots):
+    if fetch_shibaura_meat_cuts(chosen_ym, chosen_ymd, best_lots):
         fetched_markets.append("食肉市場（芝浦）")
     else:
         fetched_markets.append("食肉（部位別基準）")
 
     history = load_history()
     records: dict = history.setdefault("records", {})
-    records[iso_date] = best_lots
+    records[chosen_iso] = best_lots
 
     sorted_dates = sorted(records.keys())
     if len(sorted_dates) > MAX_HISTORY_DAYS:
@@ -621,7 +661,7 @@ def update_pipeline() -> None:
     for name, current in best_lots.items():
         current_mid = current["mid"]
         item_dates = [d for d in sorted_dates if name in records[d]]
-        past_dates = [d for d in item_dates if d < iso_date]
+        past_dates = [d for d in item_dates if d < chosen_iso]
 
         if past_dates:
             prev_date = past_dates[-1]
@@ -689,12 +729,12 @@ def update_pipeline() -> None:
     market_label = "・".join(fetched_markets) if fetched_markets else "大田市場・豊洲市場"
     market_output = {
         "updated_at": datetime.now(jst).strftime("%Y-%m-%d %H:%M JST"),
-        "market_date": iso_date,
+        "market_date": chosen_iso,
         "source": f"東京都中央卸売市場日報（{market_label}）",
         "items": summary_items,
     }
     save_json(OUTPUT_FILE, market_output)
-    print(f"[{iso_date}] {OUTPUT_FILE} を出力しました（全登録品目数: {len(summary_items)}件）。")
+    print(f"[{chosen_iso}] {OUTPUT_FILE} を出力しました（全登録品目数: {len(summary_items)}件）。")
 
 
 if __name__ == "__main__":
