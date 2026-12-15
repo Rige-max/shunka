@@ -1,6 +1,7 @@
 (function () {
   const FRUIT_RE = /みかん|りんご|いちご|バナナ|キウイ|ぶどう|マスカット|巨峰|なし|ラ・フランス|もも|メロン|すいか|柿|がき|かき|くり|ゆず|レモン|グレープフルーツ|オレンジ|パイナップル|マンゴー|ブルーベリー|さくらんぼ|びわ|いちじく|ざくろ|きんかん|いよかん|はっさく|ぶんたん|ぽんかん|デコポン|でこぽん|せとか|甘夏|夏みかん|ネーブル|かぼす|すだち|ライム|アボカド|パパイヤ|ドラゴンフルーツ|プルーン|あんず|うめ|すもも|やまもも|かりん|あけび|ライチ|マンゴスチン|パッションフルーツ|たんかん|はるみ|清見|不知火|日向夏|河内晩柑|甘平|紅まどんな|はるか|ぎんなん/;
   const ONION_RE = /^(?:たまねぎ|玉ねぎ|新玉ねぎ)(?:[（(].*[）)])?$/;
+  const BURI_RE = /^(?:寒ぶり|寒ブリ|ぶり|ブリ)$/;
 
   const ONION_SVG_INNER = `
     <path d="M32 13C30 18 16 23 16 37C16 46 23 52 32 52C41 52 48 46 48 37C48 23 34 18 32 13Z" fill="#E8C396" stroke="#1A211E" stroke-width="1.4" stroke-linejoin="round"/>
@@ -13,7 +14,7 @@
 
   const ONION_ADVICE = "【目利き】皮がよく乾燥してツヤがあり、首の部分がキュッと締まって硬く重みのあるものが良品です。【保存】新玉ねぎ以外は風通しの良い冷暗所で保存し、カット後はラップで包んで野菜室へ。";
 
-  // 市場データ読込時に「野菜・果物の分類」と「キハダ表記」を自動補正
+  // 市場データ読込時に「カテゴリ分類」「キハダ表記」「ぶりと寒ぶりの統合」を自動補正
   const origFetch = window.fetch;
   window.fetch = async function (input) {
     const res = await origFetch.apply(this, arguments);
@@ -22,14 +23,28 @@
       try {
         const data = await res.clone().json();
         if (data && Array.isArray(data.items)) {
-          data.items = data.items.map((item) => {
-            const name = String(item.name || "").replace(/^キワダ$|^きわだ$/, "キハダ");
-            let cat = item.category;
-            if (cat !== "fish" && cat !== "meat") {
-              cat = FRUIT_RE.test(name) ? "fruit" : "veg";
-            }
-            return Object.assign({}, item, { name: name, category: cat });
-          });
+          const seenBuri = new Set();
+          data.items = data.items
+            .map((item) => {
+              let name = String(item.name || "").replace(/^キワダ$|^きわだ$/, "キハダ");
+              const isBuri = BURI_RE.test(name);
+              if (isBuri) {
+                if (seenBuri.has("buri")) return null;
+                seenBuri.add("buri");
+                name = "寒ぶり";
+              }
+              let cat = item.category;
+              if (cat !== "fish" && cat !== "meat") {
+                cat = FRUIT_RE.test(name) ? "fruit" : "veg";
+              }
+              return Object.assign({}, item, {
+                name: name,
+                category: cat,
+                is_pickup: isBuri ? true : item.is_pickup
+              });
+            })
+            .filter(Boolean);
+
           return new Response(JSON.stringify(data), {
             status: res.status,
             statusText: res.statusText,
@@ -82,7 +97,7 @@
     if (pBtn) pBtn.style.whiteSpace = "nowrap";
     if (aBtn) aBtn.style.whiteSpace = "nowrap";
 
-    // 2. 相場ボードの一覧カード
+    // 2. 相場ボードの一覧カード（たまねぎ補正 ＆ 寒ぶり→ぶり統一）
     document.querySelectorAll("article").forEach((card) => {
       const h3 = card.querySelector("h3");
       if (!h3) return;
@@ -90,13 +105,22 @@
       if (ONION_RE.test(name)) {
         applyOnionVisual(card);
       }
+      if (name === "寒ぶり") {
+        h3.textContent = "ぶり";
+      }
     });
 
     // 3. トップの「本日の最注目 買いどき食材」カード
     const bestCard = document.getElementById("summary-best-card");
     const bestName = document.getElementById("summary-best-name");
-    if (bestCard && bestName && ONION_RE.test((bestName.textContent || "").trim())) {
-      applyOnionVisual(bestCard);
+    if (bestCard && bestName) {
+      const bTxt = (bestName.textContent || "").trim();
+      if (ONION_RE.test(bTxt)) {
+        applyOnionVisual(bestCard);
+      }
+      if (bTxt.startsWith("寒ぶり")) {
+        bestName.textContent = bTxt.replace(/^寒ぶり/, "ぶり");
+      }
     }
 
     // 4. 詳細モーダル・PC詳細パネル
@@ -104,8 +128,13 @@
       const panel = document.getElementById(id);
       if (!panel) return;
       const h2 = panel.querySelector("h2");
-      if (h2 && ONION_RE.test((h2.textContent || "").trim())) {
+      if (!h2) return;
+      const name = (h2.textContent || "").trim();
+      if (ONION_RE.test(name)) {
         applyOnionVisual(panel);
+      }
+      if (name === "寒ぶり") {
+        h2.textContent = "ぶり";
       }
     });
 
@@ -114,11 +143,27 @@
     if (memoBody) {
       memoBody.querySelectorAll(":scope > div").forEach((row) => {
         const titleEl = row.querySelector(".font-bold.text-ink");
-        if (titleEl && ONION_RE.test((titleEl.textContent || "").trim())) {
+        if (!titleEl) return;
+        const name = (titleEl.textContent || "").trim();
+        if (ONION_RE.test(name)) {
           applyOnionVisual(row);
+        }
+        if (name === "寒ぶり") {
+          titleEl.textContent = "ぶり";
         }
       });
     }
+
+    // 6. レシピ画面の食材バッジ表記統一
+    ["recipes-grid", "recipe-modal-body"].forEach((id) => {
+      const area = document.getElementById(id);
+      if (!area) return;
+      area.querySelectorAll("span").forEach((sp) => {
+        if ((sp.textContent || "").trim() === "寒ぶり") {
+          sp.textContent = "ぶり";
+        }
+      });
+    });
   }
 
   const observer = new MutationObserver(patchAll);
