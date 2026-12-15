@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15 16:54 JST",
+  "updated_at": "2026-12-15 17:01 JST",
   "market_date": "2026-12-15",
   "source": "東京都中央卸売市場日報（大田市場（青果）・豊洲市場（水産）・大田市場（水産）・食肉（部位別基準））",
   "items": [
@@ -1124,7 +1124,7 @@
       ]
     },
     {
-      "name": "きわだ",
+      "name": "キハダ",
       "category": "fish",
       "market": "豊洲市場（水産）",
       "unit": "1kg",
@@ -1141,10 +1141,10 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 1393,
-        "basis": "initial_day",
-        "diff_yen": 0,
-        "diff_pct": 0.0
+        "normal_mid": 1480,
+        "basis": "seasonal_baseline",
+        "diff_yen": -87,
+        "diff_pct": -5.9
       },
       "history_90d": [
         {
