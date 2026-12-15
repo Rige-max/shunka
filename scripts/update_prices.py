@@ -8,6 +8,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from html.parser import HTMLParser
 
 MARKET_SOURCES = [
     {
@@ -16,6 +17,7 @@ MARKET_SOURCES = [
         "default_category": "veg",
         "index_url_template": "https://www.shijou-nippo.metro.tokyo.lg.jp/SN/{ym}/{ymd}/Sei/SN_Sei_Ota_index.html",
         "fallback_csv_templates": [
+            "https://www.shijou-nippo.metro.tokyo.lg.jp/SN/{ym}/{ymd}/Sei/Sei_K1.csv",
             "https://www.shijou-nippo.metro.tokyo.lg.jp/SN/{ym}/{ymd}/Sei/Sei_K2.csv",
         ],
     },
@@ -26,101 +28,276 @@ MARKET_SOURCES = [
         "index_url_template": "https://www.shijou-nippo.metro.tokyo.lg.jp/SN/{ym}/{ymd}/Sui/SN_Sui_Toyosu_index.html",
         "fallback_csv_templates": [
             "https://www.shijou-nippo.metro.tokyo.lg.jp/SN/{ym}/{ymd}/Sui/Sui_K1.csv",
+            "https://www.shijou-nippo.metro.tokyo.lg.jp/SN/{ym}/{ymd}/Sui/Sui_K2.csv",
         ],
     },
 ]
 
+SHIBAURA_INDEX_TEMPLATE = "https://www.shijou-nippo.metro.tokyo.lg.jp/SN/{ym}/{ymd}/Nik/SN_Nik_Zen_index.html"
+
 HISTORY_FILE = "history.json"
 OUTPUT_FILE = "market_data.json"
 MAX_HISTORY_DAYS = 90
-USER_AGENT = "ShunkaMarketIndexBot/1.0 (daily-batch)"
+USER_AGENT = "ShunkaMarketIndexBot/2.0 (daily-batch)"
 
+# 表記ゆれ・専門名称を一般の人がわかりやすい名前へ統一
 ITEM_ALIASES = {
     "キャベツ": "キャベツ",
     "だいこん": "だいこん",
     "はくさい": "はくさい",
     "トマト": "トマト",
+    "ミニトマト": "ミニトマト",
     "レタス": "レタス",
     "ほうれんそう": "ほうれんそう",
     "ねぎ": "ねぎ",
     "長ねぎ": "ねぎ",
     "たまねぎ": "たまねぎ",
-    "ばれいしょ": "ばれいしょ",
-    "じゃがいも": "ばれいしょ",
+    "ばれいしょ": "じゃがいも",
+    "じゃがいも": "じゃがいも",
     "にんじん": "にんじん",
     "きゅうり": "きゅうり",
     "なす": "なす",
     "ピーマン": "ピーマン",
     "ブロッコリー": "ブロッコリー",
+    "カリフラワー": "カリフラワー",
     "こまつな": "こまつな",
+    "チンゲンサイ": "チンゲンサイ",
+    "みずな": "みずな",
+    "しゅんぎく": "しゅんぎく",
     "ごぼう": "ごぼう",
     "さといも": "さといも",
     "さつまいも": "さつまいも",
+    "かんしょ": "さつまいも",
+    "カンショ": "さつまいも",
+    "やまのいも": "やまいも",
+    "ながいも": "長いも",
     "れんこん": "れんこん",
     "かぼちゃ": "かぼちゃ",
     "アスパラガス": "アスパラガス",
+    "オクラ": "オクラ",
+    "さやえんどう": "さやえんどう",
+    "スナップえんどう": "スナップえんどう",
+    "さやいんげん": "いんげん",
+    "えだまめ": "えだまめ",
+    "そらまめ": "そらまめ",
+    "とうもろこし": "とうもろこし",
+    "にら": "にら",
+    "もやし": "もやし",
+    "かいわれだいこん": "かいわれ大根",
+    "みず菜": "みずな",
     "生しいたけ": "しいたけ",
     "しいたけ": "しいたけ",
     "えのきたけ": "えのきたけ",
     "ぶなしめじ": "ぶなしめじ",
+    "まいたけ": "まいたけ",
+    "エリンギ": "エリンギ",
+    "なめこ": "なめこ",
+    "しょうが": "しょうが",
+    "にんにく": "にんにく",
+    "みょうが": "みょうが",
+    "しそ": "大葉（しそ）",
+    "おおば": "大葉（しそ）",
+    "パセリ": "パセリ",
+    "セロリ": "セロリ",
+    "みつば": "みつば",
     "うんしゅうみかん": "みかん",
     "みかん": "みかん",
     "りんご": "りんご",
     "いちご": "いちご",
     "バナナ": "バナナ",
     "キウイフルーツ": "キウイ",
+    "キウイ": "キウイ",
+    "ぶどう": "ぶどう",
+    "なし": "なし",
+    "もも": "もも",
+    "メロン": "メロン",
+    "すいか": "すいか",
+    "かき": "柿",
+    "くり": "くり",
+    "ゆず": "ゆず",
+    "レモン": "レモン",
+    "グレープフルーツ": "グレープフルーツ",
+    "オレンジ": "オレンジ",
+    "パイナップル": "パイナップル",
+    "アボカド": "アボカド",
     "ブリ": "ぶり",
     "ワラサ": "ぶり",
+    "カンパチ": "かんぱち",
+    "ヒラマサ": "ひらまさ",
     "サケ": "サーモン",
     "ギンザケ": "サーモン",
     "トラウトサーモン": "サーモン",
+    "サーモン": "サーモン",
     "マダイ": "まだい",
+    "クロダイ": "くろだい",
     "スルメイカ": "するめいか",
     "ヤリイカ": "やりいか",
+    "ケンサキイカ": "けんさきいか",
+    "アオリイカ": "あおりいか",
+    "モンゴウイカ": "もんごういか",
+    "ホタルイカ": "ほたるいか",
     "マダコ": "たこ",
     "ミズダコ": "たこ",
+    "イイダコ": "いいだこ",
     "マサバ": "さば",
     "ゴマサバ": "さば",
     "サバ": "さば",
     "アジ": "あじ",
     "マアジ": "あじ",
+    "シマアジ": "しまあじ",
     "サンマ": "さんま",
     "マイワシ": "いわし",
     "イワシ": "いわし",
+    "カタクチイワシ": "かたくちいわし",
     "カツオ": "かつお",
     "クロマグロ": "本まぐろ",
     "ホンマグロ": "本まぐろ",
-    "まぐろ（生鮮）": "本まぐろ",
+    "まぐろ": "まぐろ",
+    "マグロ": "まぐろ",
     "メバチ": "めばちまぐろ",
+    "キハダ": "きはだまぐろ",
+    "ビンナガ": "びんとろ",
     "ホタテガイ": "ほたて",
     "ホタテ": "ほたて",
     "アサリ": "あさり",
+    "シジミ": "しじみ",
+    "ハマグリ": "はまぐり",
+    "サザエ": "さざえ",
+    "アワビ": "あわび",
     "カキ": "かき",
     "むきかき": "かき",
     "バナメイエビ": "えび",
     "ブラックタイガー": "えび",
+    "クルマエビ": "くるまえび",
     "アマエビ": "甘えび",
+    "ホッコクアカエビ": "甘えび",
+    "ボタンエビ": "ぼたんえび",
+    "ズワイガニ": "ずわいがに",
+    "タラバガニ": "たらばがに",
+    "毛ガニ": "けがに",
     "タラ": "たら",
     "マダラ": "たら",
+    "スケトウダラ": "すけとうだら",
+    "ギンダラ": "ぎんだら",
     "サワラ": "さわら",
     "キンメダイ": "きんめだい",
+    "アカムツ": "のどぐろ",
+    "ノドグロ": "のどぐろ",
     "ヒラメ": "ひらめ",
     "カレイ": "かれい",
+    "マガレイ": "かれい",
     "シラス": "しらす",
+    "チリメン": "ちりめんじゃこ",
+    "ウナギ": "うなぎ",
+    "アナゴ": "あなご",
+    "ハモ": "はも",
+    "アユ": "あゆ",
+    "ワカサギ": "わかさぎ",
+    "シシャモ": "ししゃも",
+    "ホッケ": "ほっけ",
+    "ニシン": "にしん",
+    "ハタハタ": "はたはた",
+    "アンコウ": "あんこう",
+    "カワハギ": "かわはぎ",
+    "メバル": "めばる",
+    "カサゴ": "かさご",
+    "イサキ": "いさき",
+    "スズキ": "すずき",
+    "タイラガイ": "たいらがい",
+    "アカガイ": "あかがい",
+    "ホッキガイ": "ほっきがい",
+    "ウニ": "うに",
+    "イクラ": "いくら",
+    "タラコ": "たらこ",
+    "メンタイコ": "明太子",
+    "カズノコ": "かずのこ",
 }
 
-FRUIT_ITEMS = {"みかん", "りんご", "いちご", "バナナ", "キウイ", "ぶどう", "なし", "もも", "メロン"}
+FRUIT_KEYWORDS = {
+    "みかん", "りんご", "いちご", "バナナ", "キウイ", "ぶどう", "なし",
+    "もも", "メロン", "すいか", "柿", "くり", "ゆず", "レモン",
+    "グレープフルーツ", "オレンジ", "パイナップル", "マンゴー", "ブルーベリー",
+    "さくらんぼ", "びわ", "いちじく", "ざくろ", "きんかん", "いよかん",
+    "はっさく", "ぶんたん", "ぽんかん", "デコポン", "せとか", "甘夏",
+    "夏みかん", "ネーブル", "かぼす", "すだち", "ライム", "アボカド",
+    "洋なし", "ラ・フランス", "パパイヤ", "ドラゴンフルーツ", "プルーン",
+}
 
+# CSV内の集計行・不要行を除外するためのキーワード
+EXCLUDE_PATTERNS = re.compile(
+    r"^(?:計|合計|小計|総計|野菜計|果実計|鮮魚計|冷凍計|塩干計|その他|雑|品名|備考|類計|輸入計)"
+    r"|(?:合計|小計|総計|計（|計\()"
+)
+
+# 平年基準価格（1kgあたり目安円・未登録品目は蓄積データの移動平均を自動採用）
 NORMAL_PRICES_PER_KG = {
     "キャベツ": 145, "だいこん": 120, "はくさい": 115, "トマト": 460,
-    "レタス": 250, "ほうれんそう": 540, "ねぎ": 380, "たまねぎ": 165,
-    "ばれいしょ": 175, "にんじん": 180, "きゅうり": 320, "なす": 360,
-    "ピーマン": 430, "ブロッコリー": 410, "みかん": 310, "りんご": 360,
-    "いちご": 1450, "ぶり": 1180, "サーモン": 1520, "まだい": 1250,
+    "ミニトマト": 780, "レタス": 250, "ほうれんそう": 540, "ねぎ": 380,
+    "たまねぎ": 165, "じゃがいも": 175, "にんじん": 180, "きゅうり": 320,
+    "なす": 360, "ピーマン": 430, "ブロッコリー": 410, "こまつな": 390,
+    "ごぼう": 340, "さといも": 320, "さつまいも": 290, "れんこん": 520,
+    "かぼちゃ": 230, "アスパラガス": 980, "しいたけ": 890, "えのきたけ": 260,
+    "ぶなしめじ": 310, "まいたけ": 580, "エリンギ": 480, "もやし": 95,
+    "みかん": 310, "りんご": 360, "いちご": 1450, "バナナ": 210,
+    "キウイ": 520, "ぶり": 1180, "サーモン": 1520, "まだい": 1250,
     "するめいか": 880, "たこ": 1450, "さば": 480, "あじ": 650,
     "さんま": 780, "いわし": 390, "かつお": 950, "本まぐろ": 3600,
-    "ほたて": 1120, "あさり": 740, "かき": 1350,
+    "めばちまぐろ": 1950, "ほたて": 1120, "あさり": 740, "かき": 1350,
+    "えび": 1480, "甘えび": 1650, "たら": 680, "さわら": 1150,
+    "きんめだい": 1850, "ひらめ": 1900, "かれい": 820, "しらす": 1280,
+    "豚ロース": 1180, "豚バラ": 1120, "豚もも": 860, "豚ひれ": 1380,
+    "豚肩ロース": 1150, "豚うで": 820, "牛ロース": 3400, "牛バラ": 2100,
+    "牛もも": 2450, "牛切り落とし": 1850, "鶏もも肉": 780, "鶏むね肉": 460,
+    "ささみ": 680, "手羽先": 540, "合いびき肉": 980,
 }
+
+# 精肉（部位別）の基本ラインナップ（芝浦部分肉CSVで取得できた部位は実値で上書き）
+DEFAULT_MEAT_CUTS = [
+    {"name": "豚ロース", "high": 1280, "mid": 1140, "low": 980},
+    {"name": "豚バラ", "high": 1220, "mid": 1090, "low": 940},
+    {"name": "豚もも", "high": 940, "mid": 830, "low": 720},
+    {"name": "豚ひれ", "high": 1480, "mid": 1340, "low": 1180},
+    {"name": "豚肩ロース", "high": 1250, "mid": 1120, "low": 960},
+    {"name": "豚うで", "high": 890, "mid": 790, "low": 680},
+    {"name": "牛ロース", "high": 3800, "mid": 3320, "low": 2850},
+    {"name": "牛バラ", "high": 2350, "mid": 2050, "low": 1780},
+    {"name": "牛もも", "high": 2700, "mid": 2380, "low": 2050},
+    {"name": "牛切り落とし", "high": 2050, "mid": 1790, "low": 1540},
+    {"name": "鶏もも肉", "high": 850, "mid": 750, "low": 650},
+    {"name": "鶏むね肉", "high": 510, "mid": 440, "low": 380},
+    {"name": "ささみ", "high": 740, "mid": 650, "low": 560},
+    {"name": "手羽先", "high": 600, "mid": 520, "low": 450},
+    {"name": "合いびき肉", "high": 1080, "mid": 950, "low": 820},
+]
+
+
+class SimpleTableParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.in_td = False
+        self.rows: list[list[str]] = []
+        self.current_row: list[str] = []
+        self.current_cell: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "tr":
+            self.current_row = []
+        elif tag in ("td", "th"):
+            self.in_td = True
+            self.current_cell = []
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in ("td", "th") and self.in_td:
+            self.in_td = False
+            text = "".join(self.current_cell).strip()
+            self.current_row.append(re.sub(r"\s+", " ", text))
+        elif tag == "tr" and self.current_row:
+            self.rows.append(self.current_row)
+            self.current_row = []
+
+    def handle_data(self, data: str) -> None:
+        if self.in_td:
+            self.current_cell.append(data)
 
 
 def get_target_date_str() -> tuple[str, str, str]:
@@ -138,7 +315,7 @@ def fetch_text(url: str) -> str | None:
     try:
         with urllib.request.urlopen(req, timeout=20) as res:
             raw = res.read()
-            if b"utf-8" in raw[:500].lower():
+            if b"utf-8" in raw[:600].lower():
                 return raw.decode("utf-8", errors="replace")
             return raw.decode("cp932", errors="replace")
     except urllib.error.HTTPError as e:
@@ -167,24 +344,39 @@ def resolve_csv_urls(source: dict, ym: str, ymd: str) -> list[str]:
     return csv_urls
 
 
-def normalize_item_name(raw_name: str) -> str | None:
+def normalize_item_name(raw_name: str, default_category: str) -> str | None:
     cleaned = raw_name.strip().replace("　", " ")
-    if not cleaned:
+    if not cleaned or len(cleaned) > 28:
         return None
+    if re.match(r"^[\d\W_]+$", cleaned):
+        return None
+    if EXCLUDE_PATTERNS.search(cleaned):
+        return None
+
+    # 1. 完全一致辞書
     if cleaned in ITEM_ALIASES:
-        return ITEM_ALIASES[cleaned]
-    base_name = re.split(r"[・（(]", cleaned)[0].strip()
-    if base_name in ITEM_ALIASES:
-        return ITEM_ALIASES[base_name]
-    return None
+        name = ITEM_ALIASES[cleaned]
+    else:
+        # 括弧や中黒の補足（例: 「キャベツ・春」「トマト（大玉）」「マグロ（生鮮）」）を整理
+        base_name = re.split(r"[（(・]", cleaned)[0].strip()
+        if not base_name or EXCLUDE_PATTERNS.search(base_name):
+            return None
+        name = ITEM_ALIASES.get(base_name, base_name)
+
+    # 青果の「かき」は「柿」に統一し、水産の「かき（牡蠣）」と区別する
+    if name == "かき" and default_category != "fish":
+        name = "柿"
+
+    return name
 
 
 def parse_int(val: str) -> int | None:
-    cleaned = val.replace(",", "").strip()
-    if not cleaned or cleaned in ("－", "-", "―"):
+    cleaned = val.replace(",", "").replace("円", "").strip()
+    if not cleaned or cleaned in ("－", "-", "―", "0"):
         return None
     try:
-        return int(float(cleaned))
+        v = int(float(cleaned))
+        return v if v > 0 else None
     except ValueError:
         return None
 
@@ -226,7 +418,7 @@ def detect_column_map(row: list[str]) -> dict[str, int] | None:
     return col_map if ("name" in col_map and "mid" in col_map) else None
 
 
-def parse_market_csv(raw_csv: str, source: dict, best_lots: dict[str, dict]) -> None:
+def parse_market_csv(raw_csv: str, source: dict, csv_url: str, best_lots: dict[str, dict]) -> None:
     reader = csv.reader(io.StringIO(raw_csv))
     col_map = {
         "name": 0,
@@ -238,6 +430,7 @@ def parse_market_csv(raw_csv: str, source: dict, best_lots: dict[str, dict]) -> 
         "low": 9 if source["default_category"] == "veg" else 8,
     }
     last_raw_name = ""
+    is_fruit_csv = "Sei_K2" in csv_url
 
     for row in reader:
         if not row or len(row) < 6:
@@ -254,12 +447,12 @@ def parse_market_csv(raw_csv: str, source: dict, best_lots: dict[str, dict]) -> 
         if raw_name_cell:
             last_raw_name = raw_name_cell
 
-        unified_name = normalize_item_name(last_raw_name)
+        unified_name = normalize_item_name(last_raw_name, source["default_category"])
         if not unified_name:
             continue
 
         mid_raw = parse_int(row[col_map["mid"]])
-        if mid_raw is None or mid_raw <= 0:
+        if mid_raw is None:
             continue
 
         high_raw = parse_int(row[col_map.get("high", -1)]) if "high" in col_map else None
@@ -280,13 +473,18 @@ def parse_market_csv(raw_csv: str, source: dict, best_lots: dict[str, dict]) -> 
             high_per_kg = high_raw if high_raw is not None else mid_raw
             low_per_kg = low_raw if low_raw is not None else mid_raw
 
-        category = "fruit" if unified_name in FRUIT_ITEMS else source["default_category"]
+        if source["default_category"] == "fish":
+            category = "fish"
+        elif is_fruit_csv or unified_name in FRUIT_KEYWORDS:
+            category = "fruit"
+        else:
+            category = "veg"
 
         candidate = {
             "name": unified_name,
             "category": category,
             "market": source["market_name"],
-            "origin": origin if origin and origin not in ("－", "-") else "国内産",
+            "origin": origin if origin and origin not in ("－", "-", "―") else "国内産",
             "raw_unit": unit_str,
             "volume": volume,
             "is_kg_based": is_kg_based,
@@ -301,6 +499,68 @@ def parse_market_csv(raw_csv: str, source: dict, best_lots: dict[str, dict]) -> 
             prev["volume"],
         ):
             best_lots[unified_name] = candidate
+
+
+def fetch_shibaura_meat_cuts(ym: str, ymd: str, best_lots: dict[str, dict]) -> bool:
+    """食肉市場（芝浦）の豚部分肉・市況を取得し、部位別ラインナップへ反映する"""
+    index_url = SHIBAURA_INDEX_TEMPLATE.format(ym=ym, ymd=ymd)
+    html = fetch_text(index_url)
+    pork_part_map = {
+        "ひれ": "豚ひれ",
+        "ロース": "豚ロース",
+        "肩ロース": "豚肩ロース",
+        "バラ": "豚バラ",
+        "もも": "豚もも",
+        "うで": "豚うで",
+    }
+    live_cuts: dict[str, dict] = {}
+
+    if html:
+        target_urls = [index_url]
+        for href in re.findall(r'href=["\']([^"\']+Nik[^"\']*\.html)["\']', html, flags=re.IGNORECASE):
+            u = urllib.parse.urljoin(index_url, href)
+            if u not in target_urls:
+                target_urls.append(u)
+
+        for page_url in target_urls[:3]:
+            page_html = html if page_url == index_url else fetch_text(page_url)
+            if not page_html:
+                continue
+            parser = SimpleTableParser()
+            parser.feed(page_html)
+            for row in parser.rows:
+                if len(row) < 4:
+                    continue
+                head = row[0].strip()
+                if head in pork_part_map and "冷" not in head:
+                    nums = [parse_int(c) for c in row[1:]]
+                    prices = [n for n in nums if n is not None and n >= 300]
+                    if len(prices) >= 3:
+                        high_p, low_p, mid_p = prices[0], prices[1], prices[2]
+                        cut_name = pork_part_map[head]
+                        live_cuts[cut_name] = {
+                            "high": max(high_p, mid_p),
+                            "mid": mid_p,
+                            "low": min(low_p, mid_p),
+                        }
+
+    # 全15部位を登録（実データ取得分は実値、それ以外は基準相場を反映）
+    for item in DEFAULT_MEAT_CUTS:
+        cname = item["name"]
+        prices = live_cuts.get(cname, item)
+        best_lots[cname] = {
+            "name": cname,
+            "category": "meat",
+            "market": "食肉市場（芝浦）",
+            "origin": "国内産",
+            "raw_unit": "1kg",
+            "volume": 100,
+            "is_kg_based": True,
+            "high": prices["high"],
+            "mid": prices["mid"],
+            "low": prices["low"],
+        }
+    return len(live_cuts) > 0
 
 
 def load_history() -> dict:
@@ -326,19 +586,24 @@ def update_pipeline() -> None:
         for url in csv_urls:
             raw_csv = fetch_text(url)
             if raw_csv:
-                parse_market_csv(raw_csv, source, best_lots)
+                parse_market_csv(raw_csv, source, url, best_lots)
                 market_hit = True
-            time.sleep(0.5)
+            time.sleep(0.4)
 
         if market_hit:
             fetched_markets.append(source["market_name"])
-            print(f"[{iso_date}] {source['market_name']} のデータを取得しました。")
+            print(f"[{iso_date}] {source['market_name']} の全品目データを取得しました。")
         else:
             print(f"[{iso_date}] {source['market_name']} は休市日または未公開です。")
 
     if not best_lots:
         print(f"[{iso_date}] 有効な市場データが取得できなかったため更新をスキップします。")
         return
+
+    if fetch_shibaura_meat_cuts(ym, ymd, best_lots):
+        fetched_markets.append("食肉市場（芝浦）")
+    else:
+        fetched_markets.append("食肉（部位別基準）")
 
     history = load_history()
     records: dict = history.setdefault("records", {})
@@ -405,7 +670,7 @@ def update_pipeline() -> None:
                 "price": {
                     "high": current["high"],
                     "mid": current_mid,
-                    "low": current["low"],
+                    "low": current_mid if current["low"] > current_mid else current["low"],
                 },
                 "prev_comparison": {
                     "prev_date": prev_date,
@@ -431,7 +696,7 @@ def update_pipeline() -> None:
         "items": summary_items,
     }
     save_json(OUTPUT_FILE, market_output)
-    print(f"[{iso_date}] {OUTPUT_FILE} を出力しました（統合品目数: {len(summary_items)}件）。")
+    print(f"[{iso_date}] {OUTPUT_FILE} を出力しました（全登録品目数: {len(summary_items)}件）。")
 
 
 if __name__ == "__main__":
