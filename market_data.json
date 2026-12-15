@@ -1,0 +1,2535 @@
+{
+  "updated_at": "2026-12-15 16:47 JST",
+  "market_date": "2026-12-15",
+  "source": "東京都中央卸売市場日報（大田市場（青果）・豊洲市場（水産）・食肉（部位別基準））",
+  "items": [
+    {
+      "name": "だいこん",
+      "category": "fruit",
+      "market": "大田市場（青果）",
+      "unit": "1kg",
+      "origin": "千葉",
+      "price": {
+        "high": 130,
+        "mid": 86,
+        "low": 32
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 120,
+        "basis": "seasonal_baseline",
+        "diff_yen": -34,
+        "diff_pct": -28.3
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 86,
+          "high": 130,
+          "low": 32
+        }
+      ]
+    },
+    {
+      "name": "かぶ",
+      "category": "fruit",
+      "market": "大田市場（青果）",
+      "unit": "1kg",
+      "origin": "千葉",
+      "price": {
+        "high": 230,
+        "mid": 135,
+        "low": 68
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 135,
+        "basis": "initial_day",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 135,
+          "high": 230,
+          "low": 68
+        }
+      ]
+    },
+    {
+      "name": "にんじん",
+      "category": "fruit",
+      "market": "大田市場（青果）",
+      "unit": "1kg",
+      "origin": "千葉",
+      "price": {
+        "high": 227,
+        "mid": 205,
+        "low": 184
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 180,
+        "basis": "seasonal_baseline",
+        "diff_yen": 25,
+        "diff_pct": 13.9
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 205,
+          "high": 227,
+          "low": 184
+        }
+      ]
+    },
+    {
+      "name": "ごぼう",
+      "category": "fruit",
+      "market": "大田市場（青果）",
+      "unit": "1kg",
+      "origin": "青森",
+      "price": {
+        "high": 378,
+        "mid": 351,
+        "low": 135
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 340,
+        "basis": "seasonal_baseline",
+        "diff_yen": 11,
+        "diff_pct": 3.2
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 351,
+          "high": 378,
+          "low": 135
+        }
+      ]
+    },
+    {
+      "name": "れんこん",
+      "category": "fruit",
+      "market": "大田市場（青果）",
+      "unit": "1kg",
+      "origin": "茨城",
+      "price": {
+        "high": 621,
+        "mid": 432,
+        "low": 162
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 520,
+        "basis": "seasonal_baseline",
+        "diff_yen": -88,
+        "diff_pct": -16.9
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 432,
+          "high": 621,
+          "low": 162
+        }
+      ]
+    },
+    {
+      "name": "キャベツ",
+      "category": "fruit",
+      "market": "大田市場（青果）",
+      "unit": "1kg",
+      "origin": "愛知",
+      "price": {
+        "high": 173,
+        "mid": 76,
+        "low": 32
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 145,
+        "basis": "seasonal_baseline",
+        "diff_yen": -69,
+        "diff_pct": -47.6
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 76,
+          "high": 173,
+          "low": 32
+        }
+      ]
+    },
+    {
+      "name": "レタス",
+      "category": "fruit",
+      "market": "大田市場（青果）",
+      "unit": "1kg",
+      "origin": "静岡",
+      "price": {
+        "high": 324,
+        "mid": 194,
+        "low": 86
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 250,
+        "basis": "seasonal_baseline",
+        "diff_yen": -56,
+        "diff_pct": -22.4
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 194,
+          "high": 324,
+          "low": 86
+        }
+      ]
+    },
+    {
+      "name": "はくさい",
+      "category": "fruit",
+      "market": "大田市場（青果）",
+      "unit": "1kg",
+      "origin": "茨城",
+      "price": {
+        "high": 130,
+        "mid": 65,
+        "low": 36
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 115,
+        "basis": "seasonal_baseline",
+        "diff_yen": -50,
+        "diff_pct": -43.5
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 65,
+          "high": 130,
+          "low": 36
+        }
+      ]
+    },
+    {
+      "name": "こまつな",
+      "category": "fruit",
+      "market": "大田市場（青果）",
+      "unit": "1kg",
+      "origin": "茨城",
+      "price": {
+        "high": 540,
+        "mid": 430,
+        "low": 215
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 390,
+        "basis": "seasonal_baseline",
+        "diff_yen": 40,
+        "diff_pct": 10.3
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 430,
+          "high": 540,
+          "low": 215
+        }
+      ]
+    },
+    {
+      "name": "ほうれんそう",
+      "category": "fruit",
+      "market": "大田市場（青果）",
+      "unit": "1kg",
+      "origin": "群馬",
+      "price": {
+        "high": 810,
+        "mid": 540,
+        "low": 325
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 540,
+        "basis": "seasonal_baseline",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 540,
+          "high": 810,
+          "low": 325
+        }
+      ]
+    },
+    {
+      "name": "ねぎ",
+      "category": "fruit",
+      "market": "大田市場（青果）",
+      "unit": "1kg",
+      "origin": "茨城",
+      "price": {
+        "high": 562,
+        "mid": 324,
+        "low": 108
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 380,
+        "basis": "seasonal_baseline",
+        "diff_yen": -56,
+        "diff_pct": -14.7
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 324,
+          "high": 562,
+          "low": 108
+        }
+      ]
+    },
+    {
+      "name": "しゅんぎく",
+      "category": "fruit",
+      "market": "大田市場（青果）",
+      "unit": "1kg",
+      "origin": "千葉",
+      "price": {
+        "high": 1080,
+        "mid": 720,
+        "low": 433
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 720,
+        "basis": "initial_day",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 720,
+          "high": 1080,
+          "low": 433
+        }
+      ]
+    },
+    {
+      "name": "セルリー",
+      "category": "fruit",
+      "market": "大田市場（青果）",
+      "unit": "1kg",
+      "origin": "静岡",
+      "price": {
+        "high": 389,
+        "mid": 281,
+        "low": 194
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 281,
+        "basis": "initial_day",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 281,
+          "high": 389,
+          "low": 194
+        }
+      ]
+    },
+    {
+      "name": "ブロッコリー",
+      "category": "fruit",
+      "market": "大田市場（青果）",
+      "unit": "1kg",
+      "origin": "香川",
+      "price": {
+        "high": 540,
+        "mid": 396,
+        "low": 252
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 410,
+        "basis": "seasonal_baseline",
+        "diff_yen": -14,
+        "diff_pct": -3.4
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 396,
+          "high": 540,
+          "low": 252
+        }
+      ]
+    },
+    {
+      "name": "きゅうり",
+      "category": "fruit",
+      "market": "大田市場（青果）",
+      "unit": "1kg",
+      "origin": "宮崎",
+      "price": {
+        "high": 1080,
+        "mid": 756,
+        "low": 454
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 320,
+        "basis": "seasonal_baseline",
+        "diff_yen": 436,
+        "diff_pct": 136.2
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 756,
+          "high": 1080,
+          "low": 454
+        }
+      ]
+    },
+    {
+      "name": "かぼちゃ",
+      "category": "fruit",
+      "market": "大田市場（青果）",
+      "unit": "1kg",
+      "origin": "北海道",
+      "price": {
+        "high": 281,
+        "mid": 184,
+        "low": 119
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 230,
+        "basis": "seasonal_baseline",
+        "diff_yen": -46,
+        "diff_pct": -20.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 184,
+          "high": 281,
+          "low": 119
+        }
+      ]
+    },
+    {
+      "name": "なす",
+      "category": "fruit",
+      "market": "大田市場（青果）",
+      "unit": "1kg",
+      "origin": "高知",
+      "price": {
+        "high": 890,
+        "mid": 648,
+        "low": 512
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 360,
+        "basis": "seasonal_baseline",
+        "diff_yen": 288,
+        "diff_pct": 80.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 648,
+          "high": 890,
+          "low": 512
+        }
+      ]
+    },
+    {
+      "name": "トマト",
+      "category": "fruit",
+      "market": "大田市場（青果）",
+      "unit": "1kg",
+      "origin": "熊本",
+      "price": {
+        "high": 648,
+        "mid": 459,
+        "low": 324
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 460,
+        "basis": "seasonal_baseline",
+        "diff_yen": -1,
+        "diff_pct": -0.2
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 459,
+          "high": 648,
+          "low": 324
+        }
+      ]
+    },
+    {
+      "name": "ミニトマト",
+      "category": "fruit",
+      "market": "大田市場（青果）",
+      "unit": "1kg",
+      "origin": "熊本",
+      "price": {
+        "high": 936,
+        "mid": 598,
+        "low": 360
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 780,
+        "basis": "seasonal_baseline",
+        "diff_yen": -182,
+        "diff_pct": -23.3
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 598,
+          "high": 936,
+          "low": 360
+        }
+      ]
+    },
+    {
+      "name": "ピーマン",
+      "category": "fruit",
+      "market": "大田市場（青果）",
+      "unit": "1kg",
+      "origin": "宮崎",
+      "price": {
+        "high": 746,
+        "mid": 746,
+        "low": 585
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 430,
+        "basis": "seasonal_baseline",
+        "diff_yen": 316,
+        "diff_pct": 73.5
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 746,
+          "high": 746,
+          "low": 585
+        }
+      ]
+    },
+    {
+      "name": "じゃがいも",
+      "category": "fruit",
+      "market": "大田市場（青果）",
+      "unit": "1kg",
+      "origin": "北海道",
+      "price": {
+        "high": 238,
+        "mid": 238,
+        "low": 86
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 175,
+        "basis": "seasonal_baseline",
+        "diff_yen": 63,
+        "diff_pct": 36.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 238,
+          "high": 238,
+          "low": 86
+        }
+      ]
+    },
+    {
+      "name": "さつまいも",
+      "category": "fruit",
+      "market": "大田市場（青果）",
+      "unit": "1kg",
+      "origin": "千葉",
+      "price": {
+        "high": 432,
+        "mid": 302,
+        "low": 108
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 290,
+        "basis": "seasonal_baseline",
+        "diff_yen": 12,
+        "diff_pct": 4.1
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 302,
+          "high": 432,
+          "low": 108
+        }
+      ]
+    },
+    {
+      "name": "さといも",
+      "category": "fruit",
+      "market": "大田市場（青果）",
+      "unit": "1kg",
+      "origin": "埼玉",
+      "price": {
+        "high": 648,
+        "mid": 367,
+        "low": 108
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 320,
+        "basis": "seasonal_baseline",
+        "diff_yen": 47,
+        "diff_pct": 14.7
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 367,
+          "high": 648,
+          "low": 108
+        }
+      ]
+    },
+    {
+      "name": "たまねぎ",
+      "category": "fruit",
+      "market": "大田市場（青果）",
+      "unit": "1kg",
+      "origin": "北海道",
+      "price": {
+        "high": 108,
+        "mid": 97,
+        "low": 65
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 165,
+        "basis": "seasonal_baseline",
+        "diff_yen": -68,
+        "diff_pct": -41.2
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 97,
+          "high": 108,
+          "low": 65
+        }
+      ]
+    },
+    {
+      "name": "なましいたけ",
+      "category": "fruit",
+      "market": "大田市場（青果）",
+      "unit": "1kg",
+      "origin": "秋田",
+      "price": {
+        "high": 2270,
+        "mid": 1400,
+        "low": 650
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 1400,
+        "basis": "initial_day",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 1400,
+          "high": 2270,
+          "low": 650
+        }
+      ]
+    },
+    {
+      "name": "みかん",
+      "category": "fruit",
+      "market": "大田市場（青果）",
+      "unit": "1kg",
+      "origin": "愛媛",
+      "price": {
+        "high": 562,
+        "mid": 454,
+        "low": 302
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 310,
+        "basis": "seasonal_baseline",
+        "diff_yen": 144,
+        "diff_pct": 46.5
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 454,
+          "high": 562,
+          "low": 302
+        }
+      ]
+    },
+    {
+      "name": "りんご",
+      "category": "fruit",
+      "market": "大田市場（青果）",
+      "unit": "1kg",
+      "origin": "青森",
+      "price": {
+        "high": 864,
+        "mid": 454,
+        "low": 216
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 360,
+        "basis": "seasonal_baseline",
+        "diff_yen": 94,
+        "diff_pct": 26.1
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 454,
+          "high": 864,
+          "low": 216
+        }
+      ]
+    },
+    {
+      "name": "西洋なし",
+      "category": "fruit",
+      "market": "大田市場（青果）",
+      "unit": "1kg",
+      "origin": "山形",
+      "price": {
+        "high": 497,
+        "mid": 367,
+        "low": 302
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 367,
+        "basis": "initial_day",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 367,
+          "high": 497,
+          "low": 302
+        }
+      ]
+    },
+    {
+      "name": "柿",
+      "category": "fish",
+      "market": "豊洲市場（水産）",
+      "unit": "1kg",
+      "origin": "各地",
+      "price": {
+        "high": 3780,
+        "mid": 2300,
+        "low": 1080
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 2300,
+        "basis": "initial_day",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 2300,
+          "high": 3780,
+          "low": 1080
+        }
+      ]
+    },
+    {
+      "name": "いちご",
+      "category": "fruit",
+      "market": "大田市場（青果）",
+      "unit": "1kg",
+      "origin": "栃木",
+      "price": {
+        "high": 2992,
+        "mid": 2369,
+        "low": 1538
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 1450,
+        "basis": "seasonal_baseline",
+        "diff_yen": 919,
+        "diff_pct": 63.4
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 2369,
+          "high": 2992,
+          "low": 1538
+        }
+      ]
+    },
+    {
+      "name": "アールスメロン",
+      "category": "fruit",
+      "market": "大田市場（青果）",
+      "unit": "1kg",
+      "origin": "静岡",
+      "price": {
+        "high": 6480,
+        "mid": 3132,
+        "low": 1836
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 3132,
+        "basis": "initial_day",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 3132,
+          "high": 6480,
+          "low": 1836
+        }
+      ]
+    },
+    {
+      "name": "キウイ",
+      "category": "fruit",
+      "market": "大田市場（青果）",
+      "unit": "1kg",
+      "origin": "福岡",
+      "price": {
+        "high": 759,
+        "mid": 750,
+        "low": 729
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 520,
+        "basis": "seasonal_baseline",
+        "diff_yen": 230,
+        "diff_pct": 44.2
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 750,
+          "high": 759,
+          "low": 729
+        }
+      ]
+    },
+    {
+      "name": "ほしがき",
+      "category": "fruit",
+      "market": "大田市場（青果）",
+      "unit": "1kg",
+      "origin": "長野",
+      "price": {
+        "high": 3365,
+        "mid": 2988,
+        "low": 2794
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 2988,
+        "basis": "initial_day",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 2988,
+          "high": 3365,
+          "low": 2794
+        }
+      ]
+    },
+    {
+      "name": "不知火",
+      "category": "fruit",
+      "market": "大田市場（青果）",
+      "unit": "1kg",
+      "origin": "各地",
+      "price": {
+        "high": 972,
+        "mid": 972,
+        "low": 972
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 972,
+        "basis": "initial_day",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 972,
+          "high": 972,
+          "low": 972
+        }
+      ]
+    },
+    {
+      "name": "まぐろ",
+      "category": "fish",
+      "market": "豊洲市場（水産）",
+      "unit": "1kg",
+      "origin": "各地海外込",
+      "price": {
+        "high": 5400,
+        "mid": 3668,
+        "low": 2700
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 3668,
+        "basis": "initial_day",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 3668,
+          "high": 5400,
+          "low": 2700
+        }
+      ]
+    },
+    {
+      "name": "きわだ",
+      "category": "fish",
+      "market": "豊洲市場（水産）",
+      "unit": "1kg",
+      "origin": "各地海外込",
+      "price": {
+        "high": 1512,
+        "mid": 1393,
+        "low": 1296
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 1393,
+        "basis": "initial_day",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 1393,
+          "high": 1512,
+          "low": 1296
+        }
+      ]
+    },
+    {
+      "name": "めばち",
+      "category": "fish",
+      "market": "豊洲市場（水産）",
+      "unit": "1kg",
+      "origin": "各地海外込",
+      "price": {
+        "high": 2700,
+        "mid": 1562,
+        "low": 1296
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 1562,
+        "basis": "initial_day",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 1562,
+          "high": 2700,
+          "low": 1296
+        }
+      ]
+    },
+    {
+      "name": "いんど",
+      "category": "fish",
+      "market": "豊洲市場（水産）",
+      "unit": "1kg",
+      "origin": "各地海外込",
+      "price": {
+        "high": 3780,
+        "mid": 2101,
+        "low": 1188
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 2101,
+        "basis": "initial_day",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 2101,
+          "high": 3780,
+          "low": 1188
+        }
+      ]
+    },
+    {
+      "name": "まかじき",
+      "category": "fish",
+      "market": "豊洲市場（水産）",
+      "unit": "1kg",
+      "origin": "各地",
+      "price": {
+        "high": 2700,
+        "mid": 2484,
+        "low": 2268
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 2484,
+        "basis": "initial_day",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 2484,
+          "high": 2700,
+          "low": 2268
+        }
+      ]
+    },
+    {
+      "name": "めかじき",
+      "category": "fish",
+      "market": "豊洲市場（水産）",
+      "unit": "1kg",
+      "origin": "各地海外込",
+      "price": {
+        "high": 2160,
+        "mid": 1620,
+        "low": 1512
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 1620,
+        "basis": "initial_day",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 1620,
+          "high": 2160,
+          "low": 1512
+        }
+      ]
+    },
+    {
+      "name": "しばえび",
+      "category": "fish",
+      "market": "豊洲市場（水産）",
+      "unit": "1kg",
+      "origin": "各地",
+      "price": {
+        "high": 1944,
+        "mid": 1944,
+        "low": 1944
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 1944,
+        "basis": "initial_day",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 1944,
+          "high": 1944,
+          "low": 1944
+        }
+      ]
+    },
+    {
+      "name": "めじ",
+      "category": "fish",
+      "market": "豊洲市場（水産）",
+      "unit": "1kg",
+      "origin": "各地",
+      "price": {
+        "high": 2700,
+        "mid": 972,
+        "low": 864
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 972,
+        "basis": "initial_day",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 972,
+          "high": 2700,
+          "low": 864
+        }
+      ]
+    },
+    {
+      "name": "きんめだい",
+      "category": "fish",
+      "market": "豊洲市場（水産）",
+      "unit": "1kg",
+      "origin": "各地",
+      "price": {
+        "high": 5076,
+        "mid": 2700,
+        "low": 1944
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 1850,
+        "basis": "seasonal_baseline",
+        "diff_yen": 850,
+        "diff_pct": 45.9
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 2700,
+          "high": 5076,
+          "low": 1944
+        }
+      ]
+    },
+    {
+      "name": "ぶり",
+      "category": "fish",
+      "market": "豊洲市場（水産）",
+      "unit": "1kg",
+      "origin": "各地",
+      "price": {
+        "high": 4104,
+        "mid": 1944,
+        "low": 1080
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 1180,
+        "basis": "seasonal_baseline",
+        "diff_yen": 764,
+        "diff_pct": 64.7
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 1944,
+          "high": 4104,
+          "low": 1080
+        }
+      ]
+    },
+    {
+      "name": "いなだ",
+      "category": "fish",
+      "market": "豊洲市場（水産）",
+      "unit": "1kg",
+      "origin": "各地",
+      "price": {
+        "high": 756,
+        "mid": 648,
+        "low": 594
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 648,
+        "basis": "initial_day",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 648,
+          "high": 756,
+          "low": 594
+        }
+      ]
+    },
+    {
+      "name": "はまち",
+      "category": "fish",
+      "market": "豊洲市場（水産）",
+      "unit": "1kg",
+      "origin": "鹿児島",
+      "price": {
+        "high": 1782,
+        "mid": 1728,
+        "low": 1674
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 1728,
+        "basis": "initial_day",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 1728,
+          "high": 1782,
+          "low": 1674
+        }
+      ]
+    },
+    {
+      "name": "かれい",
+      "category": "fish",
+      "market": "豊洲市場（水産）",
+      "unit": "1kg",
+      "origin": "北海道",
+      "price": {
+        "high": 756,
+        "mid": 648,
+        "low": 540
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 820,
+        "basis": "seasonal_baseline",
+        "diff_yen": -172,
+        "diff_pct": -21.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 648,
+          "high": 756,
+          "low": 540
+        }
+      ]
+    },
+    {
+      "name": "あじ",
+      "category": "fish",
+      "market": "豊洲市場（水産）",
+      "unit": "1kg",
+      "origin": "鳥取",
+      "price": {
+        "high": 756,
+        "mid": 648,
+        "low": 540
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 650,
+        "basis": "seasonal_baseline",
+        "diff_yen": -2,
+        "diff_pct": -0.3
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 648,
+          "high": 756,
+          "low": 540
+        }
+      ]
+    },
+    {
+      "name": "さば",
+      "category": "fish",
+      "market": "豊洲市場（水産）",
+      "unit": "1kg",
+      "origin": "各地",
+      "price": {
+        "high": 1620,
+        "mid": 864,
+        "low": 756
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 480,
+        "basis": "seasonal_baseline",
+        "diff_yen": 384,
+        "diff_pct": 80.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 864,
+          "high": 1620,
+          "low": 756
+        }
+      ]
+    },
+    {
+      "name": "かつお",
+      "category": "fish",
+      "market": "豊洲市場（水産）",
+      "unit": "1kg",
+      "origin": "長崎",
+      "price": {
+        "high": 2160,
+        "mid": 2160,
+        "low": 2160
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 950,
+        "basis": "seasonal_baseline",
+        "diff_yen": 1210,
+        "diff_pct": 127.4
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 2160,
+          "high": 2160,
+          "low": 2160
+        }
+      ]
+    },
+    {
+      "name": "いわし",
+      "category": "fish",
+      "market": "豊洲市場（水産）",
+      "unit": "1kg",
+      "origin": "各地",
+      "price": {
+        "high": 756,
+        "mid": 702,
+        "low": 432
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 390,
+        "basis": "seasonal_baseline",
+        "diff_yen": 312,
+        "diff_pct": 80.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 702,
+          "high": 756,
+          "low": 432
+        }
+      ]
+    },
+    {
+      "name": "するめいか",
+      "category": "fish",
+      "market": "豊洲市場（水産）",
+      "unit": "1kg",
+      "origin": "各地",
+      "price": {
+        "high": 1620,
+        "mid": 1296,
+        "low": 864
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 880,
+        "basis": "seasonal_baseline",
+        "diff_yen": 416,
+        "diff_pct": 47.3
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 1296,
+          "high": 1620,
+          "low": 864
+        }
+      ]
+    },
+    {
+      "name": "たちうお",
+      "category": "fish",
+      "market": "豊洲市場（水産）",
+      "unit": "1kg",
+      "origin": "各地海外込",
+      "price": {
+        "high": 3780,
+        "mid": 3780,
+        "low": 3780
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 3780,
+        "basis": "initial_day",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 3780,
+          "high": 3780,
+          "low": 3780
+        }
+      ]
+    },
+    {
+      "name": "塩さけ",
+      "category": "fish",
+      "market": "豊洲市場（水産）",
+      "unit": "1kg",
+      "origin": "北海道",
+      "price": {
+        "high": 3240,
+        "mid": 3024,
+        "low": 2700
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 3024,
+        "basis": "initial_day",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 3024,
+          "high": 3240,
+          "low": 2700
+        }
+      ]
+    },
+    {
+      "name": "すけこ",
+      "category": "fish",
+      "market": "豊洲市場（水産）",
+      "unit": "1kg",
+      "origin": "各地",
+      "price": {
+        "high": 3240,
+        "mid": 2484,
+        "low": 1944
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 2484,
+        "basis": "initial_day",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 2484,
+          "high": 3240,
+          "low": 1944
+        }
+      ]
+    },
+    {
+      "name": "塩ます",
+      "category": "fish",
+      "market": "豊洲市場（水産）",
+      "unit": "1kg",
+      "origin": "北海道",
+      "price": {
+        "high": 756,
+        "mid": 734,
+        "low": 702
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 734,
+        "basis": "initial_day",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 734,
+          "high": 756,
+          "low": 702
+        }
+      ]
+    },
+    {
+      "name": "あんこう",
+      "category": "fish",
+      "market": "豊洲市場（水産）",
+      "unit": "1kg",
+      "origin": "各地海外込",
+      "price": {
+        "high": 2592,
+        "mid": 2592,
+        "low": 2592
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 2592,
+        "basis": "initial_day",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 2592,
+          "high": 2592,
+          "low": 2592
+        }
+      ]
+    },
+    {
+      "name": "うに",
+      "category": "fish",
+      "market": "豊洲市場（水産）",
+      "unit": "1kg",
+      "origin": "海外",
+      "price": {
+        "high": 10260,
+        "mid": 8640,
+        "low": 4320
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 8640,
+        "basis": "initial_day",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 8640,
+          "high": 10260,
+          "low": 4320
+        }
+      ]
+    },
+    {
+      "name": "活またい",
+      "category": "fish",
+      "market": "豊洲市場（水産）",
+      "unit": "1kg",
+      "origin": "各地",
+      "price": {
+        "high": 1966,
+        "mid": 1750,
+        "low": 1566
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 1750,
+        "basis": "initial_day",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 1750,
+          "high": 1966,
+          "low": 1566
+        }
+      ]
+    },
+    {
+      "name": "冷さば",
+      "category": "fish",
+      "market": "豊洲市場（水産）",
+      "unit": "1kg",
+      "origin": "海外",
+      "price": {
+        "high": 1100,
+        "mid": 594,
+        "low": 594
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 594,
+        "basis": "initial_day",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 594,
+          "high": 1100,
+          "low": 594
+        }
+      ]
+    },
+    {
+      "name": "冷ぎんだら",
+      "category": "fish",
+      "market": "豊洲市場（水産）",
+      "unit": "1kg",
+      "origin": "海外",
+      "price": {
+        "high": 2808,
+        "mid": 2592,
+        "low": 1458
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 2592,
+        "basis": "initial_day",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 2592,
+          "high": 2808,
+          "low": 1458
+        }
+      ]
+    },
+    {
+      "name": "冷さけ",
+      "category": "fish",
+      "market": "豊洲市場（水産）",
+      "unit": "1kg",
+      "origin": "各地海外込",
+      "price": {
+        "high": 2106,
+        "mid": 2084,
+        "low": 1350
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 2084,
+        "basis": "initial_day",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 2084,
+          "high": 2106,
+          "low": 1350
+        }
+      ]
+    },
+    {
+      "name": "開干さんま",
+      "category": "fish",
+      "market": "豊洲市場（水産）",
+      "unit": "1kg",
+      "origin": "千葉",
+      "price": {
+        "high": 1000,
+        "mid": 1000,
+        "low": 1000
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 1000,
+        "basis": "initial_day",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 1000,
+          "high": 1000,
+          "low": 1000
+        }
+      ]
+    },
+    {
+      "name": "開干あじ",
+      "category": "fish",
+      "market": "豊洲市場（水産）",
+      "unit": "1kg",
+      "origin": "各地",
+      "price": {
+        "high": 270,
+        "mid": 216,
+        "low": 124
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 216,
+        "basis": "initial_day",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 216,
+          "high": 270,
+          "low": 124
+        }
+      ]
+    },
+    {
+      "name": "豚ロース",
+      "category": "meat",
+      "market": "食肉市場（芝浦）",
+      "unit": "1kg",
+      "origin": "国内産",
+      "price": {
+        "high": 1280,
+        "mid": 1140,
+        "low": 980
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 1180,
+        "basis": "seasonal_baseline",
+        "diff_yen": -40,
+        "diff_pct": -3.4
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 1140,
+          "high": 1280,
+          "low": 980
+        }
+      ]
+    },
+    {
+      "name": "豚バラ",
+      "category": "meat",
+      "market": "食肉市場（芝浦）",
+      "unit": "1kg",
+      "origin": "国内産",
+      "price": {
+        "high": 1220,
+        "mid": 1090,
+        "low": 940
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 1120,
+        "basis": "seasonal_baseline",
+        "diff_yen": -30,
+        "diff_pct": -2.7
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 1090,
+          "high": 1220,
+          "low": 940
+        }
+      ]
+    },
+    {
+      "name": "豚もも",
+      "category": "meat",
+      "market": "食肉市場（芝浦）",
+      "unit": "1kg",
+      "origin": "国内産",
+      "price": {
+        "high": 940,
+        "mid": 830,
+        "low": 720
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 860,
+        "basis": "seasonal_baseline",
+        "diff_yen": -30,
+        "diff_pct": -3.5
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 830,
+          "high": 940,
+          "low": 720
+        }
+      ]
+    },
+    {
+      "name": "豚ひれ",
+      "category": "meat",
+      "market": "食肉市場（芝浦）",
+      "unit": "1kg",
+      "origin": "国内産",
+      "price": {
+        "high": 1480,
+        "mid": 1340,
+        "low": 1180
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 1380,
+        "basis": "seasonal_baseline",
+        "diff_yen": -40,
+        "diff_pct": -2.9
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 1340,
+          "high": 1480,
+          "low": 1180
+        }
+      ]
+    },
+    {
+      "name": "豚肩ロース",
+      "category": "meat",
+      "market": "食肉市場（芝浦）",
+      "unit": "1kg",
+      "origin": "国内産",
+      "price": {
+        "high": 1250,
+        "mid": 1120,
+        "low": 960
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 1150,
+        "basis": "seasonal_baseline",
+        "diff_yen": -30,
+        "diff_pct": -2.6
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 1120,
+          "high": 1250,
+          "low": 960
+        }
+      ]
+    },
+    {
+      "name": "豚うで",
+      "category": "meat",
+      "market": "食肉市場（芝浦）",
+      "unit": "1kg",
+      "origin": "国内産",
+      "price": {
+        "high": 890,
+        "mid": 790,
+        "low": 680
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 820,
+        "basis": "seasonal_baseline",
+        "diff_yen": -30,
+        "diff_pct": -3.7
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 790,
+          "high": 890,
+          "low": 680
+        }
+      ]
+    },
+    {
+      "name": "牛ロース",
+      "category": "meat",
+      "market": "食肉市場（芝浦）",
+      "unit": "1kg",
+      "origin": "国内産",
+      "price": {
+        "high": 3800,
+        "mid": 3320,
+        "low": 2850
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 3400,
+        "basis": "seasonal_baseline",
+        "diff_yen": -80,
+        "diff_pct": -2.4
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 3320,
+          "high": 3800,
+          "low": 2850
+        }
+      ]
+    },
+    {
+      "name": "牛バラ",
+      "category": "meat",
+      "market": "食肉市場（芝浦）",
+      "unit": "1kg",
+      "origin": "国内産",
+      "price": {
+        "high": 2350,
+        "mid": 2050,
+        "low": 1780
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 2100,
+        "basis": "seasonal_baseline",
+        "diff_yen": -50,
+        "diff_pct": -2.4
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 2050,
+          "high": 2350,
+          "low": 1780
+        }
+      ]
+    },
+    {
+      "name": "牛もも",
+      "category": "meat",
+      "market": "食肉市場（芝浦）",
+      "unit": "1kg",
+      "origin": "国内産",
+      "price": {
+        "high": 2700,
+        "mid": 2380,
+        "low": 2050
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 2450,
+        "basis": "seasonal_baseline",
+        "diff_yen": -70,
+        "diff_pct": -2.9
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 2380,
+          "high": 2700,
+          "low": 2050
+        }
+      ]
+    },
+    {
+      "name": "牛切り落とし",
+      "category": "meat",
+      "market": "食肉市場（芝浦）",
+      "unit": "1kg",
+      "origin": "国内産",
+      "price": {
+        "high": 2050,
+        "mid": 1790,
+        "low": 1540
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 1850,
+        "basis": "seasonal_baseline",
+        "diff_yen": -60,
+        "diff_pct": -3.2
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 1790,
+          "high": 2050,
+          "low": 1540
+        }
+      ]
+    },
+    {
+      "name": "鶏もも肉",
+      "category": "meat",
+      "market": "食肉市場（芝浦）",
+      "unit": "1kg",
+      "origin": "国内産",
+      "price": {
+        "high": 850,
+        "mid": 750,
+        "low": 650
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 780,
+        "basis": "seasonal_baseline",
+        "diff_yen": -30,
+        "diff_pct": -3.8
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 750,
+          "high": 850,
+          "low": 650
+        }
+      ]
+    },
+    {
+      "name": "鶏むね肉",
+      "category": "meat",
+      "market": "食肉市場（芝浦）",
+      "unit": "1kg",
+      "origin": "国内産",
+      "price": {
+        "high": 510,
+        "mid": 440,
+        "low": 380
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 460,
+        "basis": "seasonal_baseline",
+        "diff_yen": -20,
+        "diff_pct": -4.3
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 440,
+          "high": 510,
+          "low": 380
+        }
+      ]
+    },
+    {
+      "name": "ささみ",
+      "category": "meat",
+      "market": "食肉市場（芝浦）",
+      "unit": "1kg",
+      "origin": "国内産",
+      "price": {
+        "high": 740,
+        "mid": 650,
+        "low": 560
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 680,
+        "basis": "seasonal_baseline",
+        "diff_yen": -30,
+        "diff_pct": -4.4
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 650,
+          "high": 740,
+          "low": 560
+        }
+      ]
+    },
+    {
+      "name": "手羽先",
+      "category": "meat",
+      "market": "食肉市場（芝浦）",
+      "unit": "1kg",
+      "origin": "国内産",
+      "price": {
+        "high": 600,
+        "mid": 520,
+        "low": 450
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 540,
+        "basis": "seasonal_baseline",
+        "diff_yen": -20,
+        "diff_pct": -3.7
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 520,
+          "high": 600,
+          "low": 450
+        }
+      ]
+    },
+    {
+      "name": "合いびき肉",
+      "category": "meat",
+      "market": "食肉市場（芝浦）",
+      "unit": "1kg",
+      "origin": "国内産",
+      "price": {
+        "high": 1080,
+        "mid": 950,
+        "low": 820
+      },
+      "prev_comparison": {
+        "prev_date": null,
+        "prev_mid": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 980,
+        "basis": "seasonal_baseline",
+        "diff_yen": -30,
+        "diff_pct": -3.1
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 950,
+          "high": 1080,
+          "low": 820
+        }
+      ]
+    }
+  ]
+}
