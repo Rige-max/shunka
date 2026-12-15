@@ -254,6 +254,9 @@ FRUIT_KEYWORDS = {
     "はっさく", "ぶんたん", "ぽんかん", "デコポン", "せとか", "甘夏",
     "夏みかん", "ネーブル", "かぼす", "すだち", "ライム", "アボカド",
     "洋なし", "ラ・フランス", "パパイヤ", "ドラゴンフルーツ", "プルーン",
+    "あんず", "うめ", "すもも", "やまもも", "かりん", "あけび", "ライチ",
+    "マンゴスチン", "パッションフルーツ", "たんかん", "はるみ", "清見",
+    "不知火", "日向夏", "河内晩柑", "甘平", "紅まどんな", "はるか", "ぎんなん",
 }
 
 EXCLUDE_PATTERNS = re.compile(
@@ -479,9 +482,16 @@ def parse_market_rows(
     for row in rows:
         if not row:
             continue
-        row_text = "".join(row)
-        if "果実" in row_text and len(row) <= 3:
+        clean_header = "".join(row).strip()
+        if len(row) <= 3 and "野菜" not in clean_header and re.match(
+            r"^[【\[〔（(]?\s*果実(?:類|の部)?\s*[】\]〕）)]?$", clean_header
+        ):
             is_fruit_section = True
+            continue
+        if len(row) <= 3 and re.match(
+            r"^[【\[〔（(]?\s*野菜(?:類|の部)?\s*[】\]〕）)]?$", clean_header
+        ):
+            is_fruit_section = False
             continue
         if len(row) < 6:
             continue
