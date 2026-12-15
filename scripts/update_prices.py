@@ -264,25 +264,37 @@ EXCLUDE_PATTERNS = re.compile(
     r"|(?:合計|小計|総計|計（|計\()"
 )
 
+# 東京都中央卸売市場の年間基準卸売価格（円/kg）
 NORMAL_PRICES_PER_KG = {
-    "キャベツ": 145, "だいこん": 120, "はくさい": 115, "トマト": 460,
-    "ミニトマト": 780, "レタス": 250, "ほうれんそう": 540, "ねぎ": 380,
-    "たまねぎ": 165, "じゃがいも": 175, "にんじん": 180, "きゅうり": 320,
-    "なす": 360, "ピーマン": 430, "ブロッコリー": 410, "こまつな": 390,
-    "ごぼう": 340, "さといも": 320, "さつまいも": 290, "れんこん": 520,
-    "かぼちゃ": 230, "アスパラガス": 980, "しいたけ": 890, "えのきたけ": 260,
-    "ぶなしめじ": 310, "まいたけ": 580, "エリンギ": 480, "もやし": 95,
-    "みかん": 310, "りんご": 360, "いちご": 1450, "バナナ": 210,
-    "キウイ": 520, "ぶり": 1180, "サーモン": 1520, "まだい": 1250,
-    "するめいか": 880, "たこ": 1450, "さば": 480, "あじ": 650,
-    "さんま": 780, "いわし": 390, "かつお": 950, "本まぐろ": 3600,
-    "めばちまぐろ": 1950, "キハダ": 1480, "ほたて": 1120, "あさり": 740,
-    "かき": 1350, "えび": 1480, "甘えび": 1650, "たら": 680,
-    "さわら": 1150, "きんめだい": 1850, "ひらめ": 1900, "かれい": 820,
-    "しらす": 1280, "豚ロース": 1180, "豚バラ": 1120, "豚もも": 860,
+    "キャベツ": 135, "だいこん": 125, "はくさい": 120, "トマト": 470,
+    "ミニトマト": 780, "レタス": 270, "ほうれんそう": 620, "ねぎ": 390,
+    "たまねぎ": 150, "じゃがいも": 170, "にんじん": 165, "きゅうり": 370,
+    "なす": 380, "ピーマン": 460, "ブロッコリー": 460, "こまつな": 420,
+    "ごぼう": 340, "さといも": 350, "さつまいも": 295, "れんこん": 560,
+    "かぼちゃ": 235, "アスパラガス": 960, "しいたけ": 900, "えのきたけ": 265,
+    "ぶなしめじ": 320, "まいたけ": 560, "エリンギ": 480, "もやし": 92,
+    "みかん": 330, "りんご": 380, "いちご": 1600, "バナナ": 215,
+    "キウイ": 540, "ぶり": 1250, "サーモン": 1580, "まだい": 1280,
+    "するめいか": 860, "たこ": 1620, "さば": 520, "あじ": 680,
+    "さんま": 760, "いわし": 370, "かつお": 980, "本まぐろ": 3850,
+    "めばちまぐろ": 2080, "キハダ": 1550, "ほたて": 1080, "あさり": 780,
+    "かき": 1520, "えび": 1520, "甘えび": 1600, "たら": 640,
+    "さわら": 1180, "きんめだい": 2050, "ひらめ": 2100, "かれい": 860,
+    "しらす": 1320, "豚ロース": 1180, "豚バラ": 1120, "豚もも": 860,
     "豚ひれ": 1380, "豚肩ロース": 1150, "豚うで": 820, "牛ロース": 3400,
     "牛バラ": 2100, "牛もも": 2450, "牛切り落とし": 1850, "鶏もも肉": 780,
     "鶏むね肉": 460, "ささみ": 680, "手羽先": 540, "合いびき肉": 980,
+}
+
+WINTER_SEASONAL_VEG = {
+    "キャベツ", "はくさい", "だいこん", "ほうれんそう", "こまつな",
+    "みずな", "しゅんぎく", "ブロッコリー", "カリフラワー", "ねぎ",
+    "かぶ", "ごぼう", "れんこん", "さといも", "たまねぎ",
+}
+
+SUMMER_SEASONAL_VEG = {
+    "トマト", "ミニトマト", "きゅうり", "なす", "ピーマン",
+    "オクラ", "とうもろこし", "えだまめ", "かぼちゃ", "ズッキーニ",
 }
 
 DEFAULT_MEAT_CUTS = [
@@ -302,6 +314,24 @@ DEFAULT_MEAT_CUTS = [
     {"name": "手羽先", "high": 600, "mid": 520, "low": 450},
     {"name": "合いびき肉", "high": 1080, "mid": 950, "low": 820},
 ]
+
+
+def get_seasonal_normal_price(name: str, month: int) -> int | None:
+    base = NORMAL_PRICES_PER_KG.get(name)
+    if base is None:
+        return None
+    factor = 1.0
+    if name in WINTER_SEASONAL_VEG:
+        if month in (12, 1, 2):
+            factor = 0.82
+        elif month in (7, 8, 9):
+            factor = 1.18
+    elif name in SUMMER_SEASONAL_VEG:
+        if month in (12, 1, 2):
+            factor = 1.18
+        elif month in (6, 7, 8, 9):
+            factor = 0.84
+    return round(base * factor)
 
 
 class SimpleTableParser(HTMLParser):
@@ -468,7 +498,7 @@ def detect_column_map(row: list[str]) -> dict[str, int] | None:
 
 
 def parse_market_rows(
-    rows: list[list[str]], source: dict, hint_url: str, best_lots: dict[str, dict]
+    rows: list[list[str]], source: dict, hint_url: str, lots_map: dict[str, list[dict]]
 ) -> int:
     if source["default_category"] == "vegetable":
         col_map = {"name": 0, "volume": 3, "origin": 5, "unit": 6, "high": 7, "mid": 8, "low": 9}
@@ -537,13 +567,17 @@ def parse_market_rows(
             mid_per_kg = round(mid_raw / weight_kg)
             high_per_kg = round((high_raw if high_raw is not None else mid_raw) / weight_kg)
             low_per_kg = round((low_raw if low_raw is not None else mid_raw) / weight_kg)
+            total_weight = (volume if volume > 0 else 1) * weight_kg
         else:
             is_kg_based = False
             mid_per_kg = mid_raw
             high_per_kg = high_raw if high_raw is not None else mid_raw
             low_per_kg = low_raw if low_raw is not None else mid_raw
+            total_weight = float(volume if volume > 0 else 1)
 
         if mid_per_kg <= 0:
+            continue
+        if is_kg_based and (mid_per_kg < 15 or mid_per_kg > 30000):
             continue
 
         if source["default_category"] == "fish":
@@ -560,21 +594,52 @@ def parse_market_rows(
             "origin": origin if origin and origin not in ("－", "-", "―") else "国内産",
             "raw_unit": unit_str,
             "volume": volume,
+            "total_weight": total_weight,
             "is_kg_based": is_kg_based,
             "high": high_per_kg,
             "mid": mid_per_kg,
             "low": low_per_kg,
         }
 
-        prev = best_lots.get(unified_name)
-        if prev is None or (candidate["is_kg_based"], candidate["volume"]) > (
-            prev["is_kg_based"],
-            prev["volume"],
-        ):
-            best_lots[unified_name] = candidate
-            added_count += 1
+        lots_map.setdefault(unified_name, []).append(candidate)
+        added_count += 1
 
     return added_count
+
+
+def aggregate_market_lots(lots_map: dict[str, list[dict]]) -> dict[str, dict]:
+    aggregated: dict[str, dict] = {}
+    for name, lots in lots_map.items():
+        if not lots:
+            continue
+        kg_lots = [x for x in lots if x["is_kg_based"]]
+        target_lots = kg_lots if kg_lots else lots
+
+        primary = max(target_lots, key=lambda x: x["total_weight"])
+        total_w = sum(x["total_weight"] for x in target_lots)
+
+        if total_w > 0:
+            avg_mid = round(sum(x["mid"] * x["total_weight"] for x in target_lots) / total_w)
+            avg_high = round(sum(x["high"] * x["total_weight"] for x in target_lots) / total_w)
+            avg_low = round(sum(x["low"] * x["total_weight"] for x in target_lots) / total_w)
+        else:
+            avg_mid = primary["mid"]
+            avg_high = primary["high"]
+            avg_low = primary["low"]
+
+        aggregated[name] = {
+            "name": name,
+            "category": primary["category"],
+            "market": primary["market"],
+            "origin": primary["origin"],
+            "raw_unit": primary["raw_unit"],
+            "volume": round(total_w),
+            "is_kg_based": primary["is_kg_based"],
+            "high": max(avg_high, avg_mid),
+            "mid": avg_mid,
+            "low": min(avg_low, avg_mid),
+        }
+    return aggregated
 
 
 def fetch_shibaura_meat_cuts(ym: str, ymd: str, best_lots: dict[str, dict]) -> bool:
@@ -659,7 +724,7 @@ def update_pipeline() -> None:
     chosen_iso = now_jst.strftime("%Y-%m-%d")
 
     for ym, ymd, iso_date in get_candidate_dates():
-        day_lots: dict[str, dict] = {}
+        day_lots_map: dict[str, list[dict]] = {}
         day_markets: list[str] = []
 
         for source in MARKET_SOURCES:
@@ -668,7 +733,7 @@ def update_pipeline() -> None:
                 raw_csv = fetch_text(url)
                 if raw_csv:
                     rows = list(csv.reader(io.StringIO(raw_csv)))
-                    source_count += parse_market_rows(rows, source, url, day_lots)
+                    source_count += parse_market_rows(rows, source, url, day_lots_map)
                 time.sleep(0.15)
 
             if source_count == 0:
@@ -678,17 +743,17 @@ def update_pipeline() -> None:
                     if raw_html:
                         parser = SimpleTableParser()
                         parser.feed(raw_html)
-                        source_count += parse_market_rows(parser.rows, source, html_url, day_lots)
+                        source_count += parse_market_rows(parser.rows, source, html_url, day_lots_map)
                     time.sleep(0.15)
 
             if source_count > 0:
                 day_markets.append(source["market_name"])
 
-        if day_lots:
-            best_lots = day_lots
+        if day_lots_map:
+            best_lots = aggregate_market_lots(day_lots_map)
             fetched_markets = day_markets
             chosen_ym, chosen_ymd, chosen_iso = ym, ymd, iso_date
-            print(f"[{iso_date}] {', '.join(day_markets)} から {len(day_lots)}品目を取得しました。")
+            print(f"[{iso_date}] {', '.join(day_markets)} から {len(best_lots)}品目を加重平均で集計しました。")
             break
 
     if not best_lots:
@@ -712,6 +777,7 @@ def update_pipeline() -> None:
 
     save_json(HISTORY_FILE, history)
 
+    chosen_month = int(chosen_iso.split("-")[1])
     summary_items = []
     for name, current in best_lots.items():
         current_mid = current["mid"]
@@ -729,8 +795,9 @@ def update_pipeline() -> None:
             diff_prev_yen = 0
             diff_prev_pct = 0.0
 
-        if name in NORMAL_PRICES_PER_KG:
-            normal_mid = NORMAL_PRICES_PER_KG[name]
+        seasonal_normal = get_seasonal_normal_price(name, chosen_month)
+        if seasonal_normal is not None:
+            normal_mid = seasonal_normal
             normal_basis = "seasonal_baseline"
         elif past_dates:
             past_mids = [records[d][name]["mid"] for d in past_dates]
@@ -763,7 +830,7 @@ def update_pipeline() -> None:
                 "price": {
                     "high": current["high"],
                     "mid": current_mid,
-                    "low": current_mid if current["low"] > current_mid else current["low"],
+                    "low": current["low"],
                 },
                 "prev_comparison": {
                     "prev_date": prev_date,
