@@ -17,7 +17,7 @@ MARKET_SOURCES = [
     {
         "id": "ota_veg",
         "market_name": "大田市場（青果）",
-        "default_category": "veg",
+        "default_category": "vegetable",
         "index_url_template": f"{NIPPO_ORIGIN}/SN/{{ym}}/{{ymd}}/Sei/SN_Sei_Oota_index.html",
         "html_table_templates": [
             f"{NIPPO_ORIGIN}/SN/{{ym}}/{{ymd}}/Sei/SN_Sei_Oota.html",
@@ -30,7 +30,7 @@ MARKET_SOURCES = [
     {
         "id": "toyosu_veg",
         "market_name": "豊洲市場（青果）",
-        "default_category": "veg",
+        "default_category": "vegetable",
         "index_url_template": f"{NIPPO_ORIGIN}/SN/{{ym}}/{{ymd}}/Sei/SN_Sei_Toyosu_index.html",
         "html_table_templates": [
             f"{NIPPO_ORIGIN}/SN/{{ym}}/{{ymd}}/Sei/SN_Sei_Toyosu.html",
@@ -470,7 +470,7 @@ def detect_column_map(row: list[str]) -> dict[str, int] | None:
 def parse_market_rows(
     rows: list[list[str]], source: dict, hint_url: str, best_lots: dict[str, dict]
 ) -> int:
-    if source["default_category"] == "veg":
+    if source["default_category"] == "vegetable":
         col_map = {"name": 0, "volume": 3, "origin": 5, "unit": 6, "high": 7, "mid": 8, "low": 9}
     else:
         col_map = {"name": 0, "volume": 3, "origin": 4, "high": 6, "mid": 7, "low": 8}
@@ -551,7 +551,7 @@ def parse_market_rows(
         elif is_fruit_section or unified_name in FRUIT_KEYWORDS:
             category = "fruit"
         else:
-            category = "veg"
+            category = "vegetable"
 
         candidate = {
             "name": unified_name,
