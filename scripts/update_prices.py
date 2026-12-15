@@ -4,47 +4,54 @@ import json
 import os
 import re
 import time
-import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
+
+# ここにVercelでコピーしたURLを貼り付ける（例: "https://shunka-xxxx.vercel.app"）
+PROXY_BASE_URL = "https://shunka-tmnq.vercel.app"
+
+NIPPO_ORIGIN = "https://www.shijou-nippo.metro.tokyo.lg.jp"
 
 MARKET_SOURCES = [
     {
         "id": "ota_veg",
         "market_name": "大田市場（青果）",
         "default_category": "veg",
-        "index_url_template": "https://www.shijou-nippo.metro.tokyo.lg.jp/SN/{ym}/{ymd}/Sei/SN_Sei_Oota_index.html",
+        "index_url_template": f"{NIPPO_ORIGIN}/SN/{{ym}}/{{ymd}}/Sei/SN_Sei_Oota_index.html",
         "html_table_templates": [
-            "https://www.shijou-nippo.metro.tokyo.lg.jp/SN/{ym}/{ymd}/Sei/SN_Sei_Oota.html",
+            f"{NIPPO_ORIGIN}/SN/{{ym}}/{{ymd}}/Sei/SN_Sei_Oota.html",
         ],
         "fallback_csv_templates": [
-            "https://www.shijou-nippo.metro.tokyo.lg.jp/SN/{ym}/{ymd}/Sei/Sei_K1.csv",
-            "https://www.shijou-nippo.metro.tokyo.lg.jp/SN/{ym}/{ymd}/Sei/Sei_K2.csv",
+            f"{NIPPO_ORIGIN}/SN/{{ym}}/{{ymd}}/Sei/Sei_K1.csv",
+            f"{NIPPO_ORIGIN}/SN/{{ym}}/{{ymd}}/Sei/Sei_K2.csv",
         ],
     },
     {
         "id": "toyosu_fish",
         "market_name": "豊洲市場（水産）",
         "default_category": "fish",
-        "index_url_template": "https://www.shijou-nippo.metro.tokyo.lg.jp/SN/{ym}/{ymd}/Sui/SN_Sui_Toyosu_index.html",
+        "index_url_template": f"{NIPPO_ORIGIN}/SN/{{ym}}/{{ymd}}/Sui/SN_Sui_Toyosu_index.html",
         "html_table_templates": [
-            "https://www.shijou-nippo.metro.tokyo.lg.jp/SN/{ym}/{ymd}/Sui/SN_Sui_Toyosu.html",
+            f"{NIPPO_ORIGIN}/SN/{{ym}}/{{ymd}}/Sui/SN_Sui_Toyosu.html",
         ],
         "fallback_csv_templates": [
-            "https://www.shijou-nippo.metro.tokyo.lg.jp/SN/{ym}/{ymd}/Sui/Sui_K1.csv",
-            "https://www.shijou-nippo.metro.tokyo.lg.jp/SN/{ym}/{ymd}/Sui/Sui_K2.csv",
+            f"{NIPPO_ORIGIN}/SN/{{ym}}/{{ymd}}/Sui/Sui_K1.csv",
+            f"{NIPPO_ORIGIN}/SN/{{ym}}/{{ymd}}/Sui/Sui_K2.csv",
         ],
     },
 ]
 
-SHIBAURA_INDEX_TEMPLATE = "https://www.shijou-nippo.metro.tokyo.lg.jp/SN/{ym}/{ymd}/Nik/SN_Nik_Zen_index.html"
+SHIBAURA_INDEX_TEMPLATE = f"{NIPPO_ORIGIN}/SN/{{ym}}/{{ymd}}/Nik/SN_Nik_Zen_index.html"
 
 HISTORY_FILE = "history.json"
 OUTPUT_FILE = "market_data.json"
 MAX_HISTORY_DAYS = 90
-USER_AGENT = "ShunkaMarketIndexBot/2.2 (daily-batch)"
+BROWSER_UA = (
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) "
+    "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+)
 
 ITEM_ALIASES = {
     "キャベツ": "キャベツ",
@@ -311,26 +318,33 @@ def get_candidate_dates() -> list[tuple[str, str, str]]:
 
     now = datetime.now(jst)
     candidates = []
-    for offset in range(6):
+    for offset in range(5):
         dt = now - timedelta(days=offset)
         candidates.append((dt.strftime("%Y%m"), dt.strftime("%Y%m%d"), dt.strftime("%Y-%m-%d")))
     return candidates
 
 
-def fetch_text(url: str) -> str | None:
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+def fetch_text(url: str, timeout: int = 12) -> str | None:
+    proxy = os.environ.get("PROXY_BASE_URL", "").strip() or PROXY_BASE_URL.strip()
+    target_url = url
+    if proxy and url.startswith(NIPPO_ORIGIN):
+        rel_path = url[len(NIPPO_ORIGIN) :]
+        encoded_path = urllib.parse.quote(rel_path, safe="/")
+        target_url = f"{proxy.rstrip('/')}/api/nippo?path={encoded_path}"
+
+    headers = {
+        "User-Agent": BROWSER_UA,
+        "Accept": "text/html,application/xhtml+xml,text/csv,*/*;q=0.8",
+        "Accept-Language": "ja,en-US;q=0.9,en;q=0.8",
+    }
+    req = urllib.request.Request(target_url, headers=headers)
     try:
-        with urllib.request.urlopen(req, timeout=20) as res:
+        with urllib.request.urlopen(req, timeout=timeout) as res:
             raw = res.read()
             if b"utf-8" in raw[:800].lower():
                 return raw.decode("utf-8", errors="replace")
             return raw.decode("cp932", errors="replace")
-    except urllib.error.HTTPError as e:
-        if e.code != 404:
-            print(f"[WARN] HTTP {e.code}: {url}")
-        return None
-    except Exception as e:
-        print(f"[WARN] 取得失敗 ({url}): {e}")
+    except Exception:
         return None
 
 
@@ -374,9 +388,11 @@ def normalize_item_name(raw_name: str, default_category: str) -> str | None:
     return name
 
 
-def parse_int(val: str) -> int | None:
-    cleaned = val.replace(",", "").replace("円", "").strip()
-    if not cleaned or cleaned in ("－", "-", "―", "0"):
+def parse_int(val: object) -> int | None:
+    if val is None:
+        return None
+    cleaned = str(val).replace(",", "").replace("円", "").strip()
+    if not cleaned or cleaned in ("－", "-", "―", "0", "None"):
         return None
     try:
         v = int(float(cleaned))
@@ -542,7 +558,7 @@ def fetch_shibaura_meat_cuts(ym: str, ymd: str, best_lots: dict[str, dict]) -> b
             if u not in target_urls:
                 target_urls.append(u)
 
-        for page_url in target_urls[:3]:
+        for page_url in target_urls[:2]:
             page_html = html if page_url == index_url else fetch_text(page_url)
             if not page_html:
                 continue
@@ -595,9 +611,13 @@ def save_json(filepath: str, data: dict) -> None:
 
 
 def update_pipeline() -> None:
+    jst = timezone(timedelta(hours=9), "JST")
+    now_jst = datetime.now(jst)
     best_lots: dict[str, dict] = {}
     fetched_markets: list[str] = []
-    chosen_ym, chosen_ymd, chosen_iso = "", "", ""
+    chosen_ym = now_jst.strftime("%Y%m")
+    chosen_ymd = now_jst.strftime("%Y%m%d")
+    chosen_iso = now_jst.strftime("%Y-%m-%d")
 
     for ym, ymd, iso_date in get_candidate_dates():
         day_lots: dict[str, dict] = {}
@@ -605,15 +625,13 @@ def update_pipeline() -> None:
 
         for source in MARKET_SOURCES:
             source_count = 0
-            # 1. CSVからの取得を試行
             for url in resolve_csv_urls(source, ym, ymd):
                 raw_csv = fetch_text(url)
                 if raw_csv:
                     rows = list(csv.reader(io.StringIO(raw_csv)))
                     source_count += parse_market_rows(rows, source, url, day_lots)
-                time.sleep(0.3)
+                time.sleep(0.2)
 
-            # 2. CSVで取れなければ日報HTML表から直接取得
             if source_count == 0:
                 for html_tpl in source.get("html_table_templates", []):
                     html_url = html_tpl.format(ym=ym, ymd=ymd)
@@ -622,7 +640,7 @@ def update_pipeline() -> None:
                         parser = SimpleTableParser()
                         parser.feed(raw_html)
                         source_count += parse_market_rows(parser.rows, source, html_url, day_lots)
-                    time.sleep(0.3)
+                    time.sleep(0.2)
 
             if source_count > 0:
                 day_markets.append(source["market_name"])
@@ -635,7 +653,7 @@ def update_pipeline() -> None:
             break
 
     if not best_lots:
-        print("直近の開市日データが見つからなかったため更新をスキップします。")
+        print("有効な市場データが取得できなかったため更新をスキップします。")
         return
 
     if fetch_shibaura_meat_cuts(chosen_ym, chosen_ymd, best_lots):
@@ -655,9 +673,7 @@ def update_pipeline() -> None:
 
     save_json(HISTORY_FILE, history)
 
-    jst = timezone(timedelta(hours=9), "JST")
     summary_items = []
-
     for name, current in best_lots.items():
         current_mid = current["mid"]
         item_dates = [d for d in sorted_dates if name in records[d]]
@@ -726,9 +742,9 @@ def update_pipeline() -> None:
             }
         )
 
-    market_label = "・".join(fetched_markets) if fetched_markets else "大田市場・豊洲市場"
+    market_label = "・".join(dict.fromkeys(fetched_markets)) if fetched_markets else "大田市場・豊洲市場"
     market_output = {
-        "updated_at": datetime.now(jst).strftime("%Y-%m-%d %H:%M JST"),
+        "updated_at": now_jst.strftime("%Y-%m-%d %H:%M JST"),
         "market_date": chosen_iso,
         "source": f"東京都中央卸売市場日報（{market_label}）",
         "items": summary_items,
