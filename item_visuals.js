@@ -69,18 +69,10 @@
     if (/うに|いくら|たらこ|明太子|かずのこ|しらこ|あんきも/.test(n)) {
       return { paths: PATHS.roe, unit: "1パック（約80g）" };
     }
-    if (/しらす|ちりめん/.test(n)) {
-      return { paths: PATHS.shirasu, unit: "1パック（約80g）" };
-    }
-    if (/サーモン|さけ|しゃけ|ます/.test(n)) {
-      return { paths: PATHS.salmon, unit: "1パック（2切れ）" };
-    }
-    if (/うなぎ|あなご|はも|たちうお|どじょう/.test(n)) {
-      return { paths: PATHS.fish_long, unit: "1パック（1〜2切れ）" };
-    }
-    if (/ひらめ|かれい|かわはぎ|うまづらはぎ/.test(n)) {
-      return { paths: PATHS.fish_flat, unit: "1パック（2切れ）" };
-    }
+    if (/しらす|ちりめん/.test(n)) return { paths: PATHS.shirasu, unit: "1パック（約80g）" };
+    if (/サーモン|さけ|しゃけ|ます/.test(n)) return { paths: PATHS.salmon, unit: "1パック（2切れ）" };
+    if (/うなぎ|あなご|はも|たちうお|どじょう/.test(n)) return { paths: PATHS.fish_long, unit: "1パック（1〜2切れ）" };
+    if (/ひらめ|かれい|かわはぎ|うまづらはぎ/.test(n)) return { paths: PATHS.fish_flat, unit: "1パック（2切れ）" };
     if (/まぐろ|マグロ|キハダ|びんとろ|きんめだい|のどぐろ|れんこだい|いとより|ほうぼう|きんき/.test(n)) {
       return { paths: PATHS.fish_red, unit: "1パック（2切れ）" };
     }
@@ -114,30 +106,77 @@
     return null;
   }
 
-  const ORIGIN_PREFIX = /^[・•\s]*(?:北海道|青森|岩手|宮城|秋田|山形|福島|茨城|栃木|群馬|埼玉|千葉|東京|神奈川|新潟|富山|石川|福井|山梨|長野|岐阜|静岡|愛知|三重|滋賀|京都|大阪|兵庫|奈良|和歌山|鳥取|島根|岡山|広島|山口|徳島|香川|愛媛|高知|福岡|佐賀|長崎|熊本|大分|宮崎|鹿児島|沖縄|国内産|海外|輸入|国産)/;
-  const SKIP_WORDS = /市場|最注目|買いどき|安定|高値|市場卸値|店頭目安|平年比|前日比|卸売中値|チャート|レシピ|メモ|¥|%|★|☆/;
-
-  function findItemName(card) {
-    const headings = card.querySelectorAll("h1, h2, h3, h4");
-    for (const el of headings) {
+  function findItemNameInCard(card) {
+    const allEls = card.querySelectorAll("div, p, span, h1, h2, h3, h4, strong");
+    for (const el of allEls) {
       const txt = (el.textContent || "").trim();
-      if (!txt || txt.length > 24 || SKIP_WORDS.test(txt) || ORIGIN_PREFIX.test(txt)) continue;
-      return txt;
+      if (txt.includes("市場（") && txt.length < 30 && el.nextElementSibling) {
+        const nextTxt = (el.nextElementSibling.textContent || "").trim();
+        if (nextTxt && nextTxt.length <= 24) return nextTxt;
+      }
     }
 
-    const leaves = card.querySelectorAll("div, p, span, strong");
-    for (const el of leaves) {
-      if (el.closest("button")) continue;
-      if (el.children.length > 0) continue;
+    const skip = /市場|最注目|買いどき|安定|高値|市場卸値|店頭目安|平年比|前日比|卸売中値|チャート|レシピ|メモ|生産地|¥|%|★|☆|北海道|青森|岩手|宮城|秋田|山形|福島|茨城|栃木|群馬|埼玉|千葉|東京|神奈川|新潟|富山|石川|福井|山梨|長野|岐阜|静岡|愛知|三重|滋賀|京都|大阪|兵庫|奈良|和歌山|鳥取|島根|岡山|広島|山口|徳島|香川|愛媛|高知|福岡|佐賀|長崎|熊本|大分|宮崎|鹿児島|沖縄|国内産|海外|輸入|国産/;
+    for (const el of allEls) {
+      if (el.closest("button") || el.children.length > 0) continue;
       const txt = (el.textContent || "").trim();
-      if (!txt || txt.length > 24 || SKIP_WORDS.test(txt) || ORIGIN_PREFIX.test(txt)) continue;
-      const fs = parseFloat(window.getComputedStyle(el).fontSize) || 0;
-      if (fs >= 15) return txt;
+      if (!txt || txt.length > 24 || skip.test(txt)) continue;
+      return txt;
     }
     return null;
   }
 
+  function fixHeaderAndLineBreaks() {
+    const header = document.querySelector("header");
+    if (header) {
+      header.querySelectorAll("div, span, h1, p").forEach((el) => {
+        const txt = (el.textContent || "").trim();
+        if (txt === "旬価" || txt === "旬 価") {
+          el.style.whiteSpace = "nowrap";
+          el.style.wordBreak = "keep-all";
+          el.style.fontSize = "16px";
+        }
+        if (txt === "SHUNKA" || txt.startsWith("東京都中央卸売市場")) {
+          if (window.innerWidth < 430) {
+            el.style.display = "none";
+          }
+        }
+      });
+      header.querySelectorAll("button, a").forEach((btn) => {
+        const txt = (btn.textContent || "").trim();
+        if (/連携済|メモ/.test(txt)) {
+          btn.style.whiteSpace = "nowrap";
+          btn.style.fontSize = "12px";
+          btn.style.paddingLeft = "10px";
+          btn.style.paddingRight = "10px";
+        }
+      });
+    }
+
+    document.querySelectorAll("button, div, span, p").forEach((el) => {
+      if (el.children.length > 1) return;
+      const txt = (el.textContent || "").trim();
+      if (!txt) return;
+
+      if (/^(?:注目ピックアップ|全品目一覧)/.test(txt)) {
+        el.style.whiteSpace = "nowrap";
+        el.style.wordBreak = "keep-all";
+        el.style.fontSize = "12.5px";
+        el.style.paddingLeft = "6px";
+        el.style.paddingRight = "6px";
+      }
+
+      if (/^(?:市況日付|買いどき\s*\d+\/\d+品目|お気に入り\s*\(\d+\))$/.test(txt)) {
+        el.style.whiteSpace = "nowrap";
+        el.style.wordBreak = "keep-all";
+        el.style.fontSize = "11.5px";
+      }
+    });
+  }
+
   function syncAll() {
+    fixHeaderAndLineBreaks();
+
     document.querySelectorAll("input[placeholder]").forEach((inp) => {
       const ph = inp.getAttribute("placeholder") || "";
       if (ph.includes("105品目")) {
@@ -149,15 +188,20 @@
       const txt = card.textContent || "";
       const isItemCard = txt.includes("市場卸値") && txt.includes("スーパー店頭目安");
       const isHeroCard = txt.includes("本日の最注目") && txt.includes("卸売中値");
-      if (!isItemCard && !isHeroCard) return;
+      const isModalCard = txt.includes("本日の市場卸値レンジ") && txt.includes("店頭目安価格");
+      if (!isItemCard && !isHeroCard && !isModalCard) return;
 
       const hasNestedCard = Array.from(card.querySelectorAll("div, article, section")).some((ch) => {
         const t = ch.textContent || "";
-        return (t.includes("市場卸値") && t.includes("スーパー店頭目安")) || (t.includes("本日の最注目") && t.includes("卸売中値"));
+        return (
+          (t.includes("市場卸値") && t.includes("スーパー店頭目安")) ||
+          (t.includes("本日の最注目") && t.includes("卸売中値")) ||
+          (t.includes("本日の市場卸値レンジ") && t.includes("店頭目安価格"))
+        );
       });
       if (hasNestedCard) return;
 
-      const itemName = findItemName(card);
+      const itemName = findItemNameInCard(card);
       if (!itemName) return;
 
       const isMarine = txt.includes("水産");
@@ -177,7 +221,7 @@
         break;
       }
 
-      if (isItemCard && resolved.unit) {
+      if ((isItemCard || isModalCard) && resolved.unit) {
         const walker = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
         let node;
         while ((node = walker.nextNode())) {
