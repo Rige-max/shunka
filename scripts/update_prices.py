@@ -9,7 +9,6 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 
-# ここにVercelでコピーしたURLを貼り付ける（例: "https://shunka-xxxx.vercel.app"）
 PROXY_BASE_URL = "https://shunka-tmnq.vercel.app"
 
 NIPPO_ORIGIN = "https://www.shijou-nippo.metro.tokyo.lg.jp"
@@ -29,6 +28,16 @@ MARKET_SOURCES = [
         ],
     },
     {
+        "id": "toyosu_veg",
+        "market_name": "豊洲市場（青果）",
+        "default_category": "veg",
+        "index_url_template": f"{NIPPO_ORIGIN}/SN/{{ym}}/{{ymd}}/Sei/SN_Sei_Toyosu_index.html",
+        "html_table_templates": [
+            f"{NIPPO_ORIGIN}/SN/{{ym}}/{{ymd}}/Sei/SN_Sei_Toyosu.html",
+        ],
+        "fallback_csv_templates": [],
+    },
+    {
         "id": "toyosu_fish",
         "market_name": "豊洲市場（水産）",
         "default_category": "fish",
@@ -40,6 +49,16 @@ MARKET_SOURCES = [
             f"{NIPPO_ORIGIN}/SN/{{ym}}/{{ymd}}/Sui/Sui_K1.csv",
             f"{NIPPO_ORIGIN}/SN/{{ym}}/{{ymd}}/Sui/Sui_K2.csv",
         ],
+    },
+    {
+        "id": "ota_fish",
+        "market_name": "大田市場（水産）",
+        "default_category": "fish",
+        "index_url_template": f"{NIPPO_ORIGIN}/SN/{{ym}}/{{ymd}}/Sui/SN_Sui_Oota_index.html",
+        "html_table_templates": [
+            f"{NIPPO_ORIGIN}/SN/{{ym}}/{{ymd}}/Sui/SN_Sui_Oota.html",
+        ],
+        "fallback_csv_templates": [],
     },
 ]
 
@@ -421,7 +440,7 @@ def parse_weight_kg(unit_str: str) -> float | None:
 
 def detect_column_map(row: list[str]) -> dict[str, int] | None:
     joined = "".join(row)
-    if "品名" not in joined or "中値" not in joined:
+    if "品名" not in joined or ("中値" not in joined and "高値" not in joined):
         return None
     col_map: dict[str, int] = {}
     for idx, cell in enumerate(row):
@@ -440,7 +459,7 @@ def detect_column_map(row: list[str]) -> dict[str, int] | None:
             col_map["mid"] = idx
         elif c.startswith("安値"):
             col_map["low"] = idx
-    return col_map if ("name" in col_map and "mid" in col_map) else None
+    return col_map if ("name" in col_map and ("mid" in col_map or "high" in col_map)) else None
 
 
 def parse_market_rows(
@@ -481,12 +500,20 @@ def parse_market_rows(
         if not unified_name:
             continue
 
-        mid_raw = parse_int(row[col_map["mid"]])
-        if mid_raw is None:
-            continue
-
         high_raw = parse_int(row[col_map["high"]]) if "high" in col_map else None
+        mid_raw = parse_int(row[col_map["mid"]]) if "mid" in col_map else None
         low_raw = parse_int(row[col_map["low"]]) if "low" in col_map else None
+
+        if mid_raw is None:
+            if high_raw is not None and low_raw is not None:
+                mid_raw = round((high_raw + low_raw) / 2)
+            elif high_raw is not None:
+                mid_raw = high_raw
+            elif low_raw is not None:
+                mid_raw = low_raw
+            else:
+                continue
+
         volume = parse_int(row[col_map["volume"]]) if "volume" in col_map else 0
         volume = volume or 0
         origin = row[col_map["origin"]].strip() if "origin" in col_map else ""
@@ -630,7 +657,7 @@ def update_pipeline() -> None:
                 if raw_csv:
                     rows = list(csv.reader(io.StringIO(raw_csv)))
                     source_count += parse_market_rows(rows, source, url, day_lots)
-                time.sleep(0.2)
+                time.sleep(0.15)
 
             if source_count == 0:
                 for html_tpl in source.get("html_table_templates", []):
@@ -640,7 +667,7 @@ def update_pipeline() -> None:
                         parser = SimpleTableParser()
                         parser.feed(raw_html)
                         source_count += parse_market_rows(parser.rows, source, html_url, day_lots)
-                    time.sleep(0.2)
+                    time.sleep(0.15)
 
             if source_count > 0:
                 day_markets.append(source["market_name"])
