@@ -15,7 +15,7 @@ MARKET_SOURCES = [
         "id": "ota_veg",
         "market_name": "大田市場（青果）",
         "default_category": "veg",
-        "index_url_template": "https://www.shijou-nippo.metro.tokyo.lg.jp/SN/{ym}/{ymd}/Sei/SN_Sei_Ota_index.html",
+        "index_url_template": "https://www.shijou-nippo.metro.tokyo.lg.jp/SN/{ym}/{ymd}/Sei/SN_Sei_Oota_index.html",
         "fallback_csv_templates": [
             "https://www.shijou-nippo.metro.tokyo.lg.jp/SN/{ym}/{ymd}/Sei/Sei_K1.csv",
             "https://www.shijou-nippo.metro.tokyo.lg.jp/SN/{ym}/{ymd}/Sei/Sei_K2.csv",
@@ -38,9 +38,8 @@ SHIBAURA_INDEX_TEMPLATE = "https://www.shijou-nippo.metro.tokyo.lg.jp/SN/{ym}/{y
 HISTORY_FILE = "history.json"
 OUTPUT_FILE = "market_data.json"
 MAX_HISTORY_DAYS = 90
-USER_AGENT = "ShunkaMarketIndexBot/2.0 (daily-batch)"
+USER_AGENT = "ShunkaMarketIndexBot/2.1 (daily-batch)"
 
-# 表記ゆれ・専門名称を一般の人がわかりやすい名前へ統一
 ITEM_ALIASES = {
     "キャベツ": "キャベツ",
     "だいこん": "だいこん",
@@ -223,13 +222,11 @@ FRUIT_KEYWORDS = {
     "洋なし", "ラ・フランス", "パパイヤ", "ドラゴンフルーツ", "プルーン",
 }
 
-# CSV内の集計行・不要行を除外するためのキーワード
 EXCLUDE_PATTERNS = re.compile(
     r"^(?:計|合計|小計|総計|野菜計|果実計|鮮魚計|冷凍計|塩干計|その他|雑|品名|備考|類計|輸入計)"
     r"|(?:合計|小計|総計|計（|計\()"
 )
 
-# 平年基準価格（1kgあたり目安円・未登録品目は蓄積データの移動平均を自動採用）
 NORMAL_PRICES_PER_KG = {
     "キャベツ": 145, "だいこん": 120, "はくさい": 115, "トマト": 460,
     "ミニトマト": 780, "レタス": 250, "ほうれんそう": 540, "ねぎ": 380,
@@ -251,7 +248,6 @@ NORMAL_PRICES_PER_KG = {
     "ささみ": 680, "手羽先": 540, "合いびき肉": 980,
 }
 
-# 精肉（部位別）の基本ラインナップ（芝浦部分肉CSVで取得できた部位は実値で上書き）
 DEFAULT_MEAT_CUTS = [
     {"name": "豚ロース", "high": 1280, "mid": 1140, "low": 980},
     {"name": "豚バラ", "high": 1220, "mid": 1090, "low": 940},
@@ -353,17 +349,14 @@ def normalize_item_name(raw_name: str, default_category: str) -> str | None:
     if EXCLUDE_PATTERNS.search(cleaned):
         return None
 
-    # 1. 完全一致辞書
     if cleaned in ITEM_ALIASES:
         name = ITEM_ALIASES[cleaned]
     else:
-        # 括弧や中黒の補足（例: 「キャベツ・春」「トマト（大玉）」「マグロ（生鮮）」）を整理
         base_name = re.split(r"[（(・]", cleaned)[0].strip()
         if not base_name or EXCLUDE_PATTERNS.search(base_name):
             return None
         name = ITEM_ALIASES.get(base_name, base_name)
 
-    # 青果の「かき」は「柿」に統一し、水産の「かき（牡蠣）」と区別する
     if name == "かき" and default_category != "fish":
         name = "柿"
 
@@ -383,8 +376,14 @@ def parse_int(val: str) -> int | None:
 
 def parse_weight_kg(unit_str: str) -> float | None:
     u = unit_str.strip().lower().replace("ｋｇ", "kg").replace("ｇ", "g")
+    if not u:
+        return 1.0
     if u in ("kg", "キロ", "1キロ"):
         return 1.0
+    # 青果CSVの単位列はキロ単位の数値のみ（例: "10" -> 10kg）で記載される
+    if re.match(r"^\d+(?:\.\d+)?$", u):
+        val = float(u)
+        return val if val > 0 else None
     m_kg = re.match(r"^(\d+(?:\.\d+)?)\s*(?:kg|キロ)$", u)
     if m_kg:
         return float(m_kg.group(1))
@@ -409,26 +408,22 @@ def detect_column_map(row: list[str]) -> dict[str, int] | None:
             col_map["origin"] = idx
         elif c == "単位":
             col_map["unit"] = idx
-        elif c == "高値":
+        elif c.startswith("高値"):
             col_map["high"] = idx
-        elif c == "中値":
+        elif c.startswith("中値"):
             col_map["mid"] = idx
-        elif c == "安値":
+        elif c.startswith("安値"):
             col_map["low"] = idx
     return col_map if ("name" in col_map and "mid" in col_map) else None
 
 
 def parse_market_csv(raw_csv: str, source: dict, csv_url: str, best_lots: dict[str, dict]) -> None:
     reader = csv.reader(io.StringIO(raw_csv))
-    col_map = {
-        "name": 0,
-        "volume": 3,
-        "origin": 5 if source["default_category"] == "veg" else 4,
-        "unit": 6 if source["default_category"] == "veg" else 5,
-        "high": 7 if source["default_category"] == "veg" else 6,
-        "mid": 8 if source["default_category"] == "veg" else 7,
-        "low": 9 if source["default_category"] == "veg" else 8,
-    }
+    if source["default_category"] == "veg":
+        col_map = {"name": 0, "volume": 3, "origin": 5, "unit": 6, "high": 7, "mid": 8, "low": 9}
+    else:
+        col_map = {"name": 0, "volume": 3, "origin": 4, "high": 6, "mid": 7, "low": 8}
+
     last_raw_name = ""
     is_fruit_csv = "Sei_K2" in csv_url
 
@@ -455,11 +450,13 @@ def parse_market_csv(raw_csv: str, source: dict, csv_url: str, best_lots: dict[s
         if mid_raw is None:
             continue
 
-        high_raw = parse_int(row[col_map.get("high", -1)]) if "high" in col_map else None
-        low_raw = parse_int(row[col_map.get("low", -1)]) if "low" in col_map else None
-        volume = parse_int(row[col_map.get("volume", -1)]) or 0
+        high_raw = parse_int(row[col_map["high"]]) if "high" in col_map else None
+        low_raw = parse_int(row[col_map["low"]]) if "low" in col_map else None
+        volume = parse_int(row[col_map["volume"]]) if "volume" in col_map else 0
+        volume = volume or 0
         origin = row[col_map["origin"]].strip() if "origin" in col_map else ""
-        unit_str = row[col_map["unit"]].strip() if "unit" in col_map else "1kg"
+        # 水産CSVには単位列がなく全品目1kg単価
+        unit_str = row[col_map["unit"]].strip() if "unit" in col_map else "1"
 
         weight_kg = parse_weight_kg(unit_str)
         if weight_kg is not None and weight_kg > 0:
@@ -472,6 +469,9 @@ def parse_market_csv(raw_csv: str, source: dict, csv_url: str, best_lots: dict[s
             mid_per_kg = mid_raw
             high_per_kg = high_raw if high_raw is not None else mid_raw
             low_per_kg = low_raw if low_raw is not None else mid_raw
+
+        if mid_per_kg <= 0:
+            continue
 
         if source["default_category"] == "fish":
             category = "fish"
@@ -502,7 +502,6 @@ def parse_market_csv(raw_csv: str, source: dict, csv_url: str, best_lots: dict[s
 
 
 def fetch_shibaura_meat_cuts(ym: str, ymd: str, best_lots: dict[str, dict]) -> bool:
-    """食肉市場（芝浦）の豚部分肉・市況を取得し、部位別ラインナップへ反映する"""
     index_url = SHIBAURA_INDEX_TEMPLATE.format(ym=ym, ymd=ymd)
     html = fetch_text(index_url)
     pork_part_map = {
@@ -544,7 +543,6 @@ def fetch_shibaura_meat_cuts(ym: str, ymd: str, best_lots: dict[str, dict]) -> b
                             "low": min(low_p, mid_p),
                         }
 
-    # 全15部位を登録（実データ取得分は実値、それ以外は基準相場を反映）
     for item in DEFAULT_MEAT_CUTS:
         cname = item["name"]
         prices = live_cuts.get(cname, item)
@@ -553,7 +551,7 @@ def fetch_shibaura_meat_cuts(ym: str, ymd: str, best_lots: dict[str, dict]) -> b
             "category": "meat",
             "market": "食肉市場（芝浦）",
             "origin": "国内産",
-            "raw_unit": "1kg",
+            "raw_unit": "1",
             "volume": 100,
             "is_kg_based": True,
             "high": prices["high"],
