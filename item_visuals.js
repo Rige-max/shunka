@@ -1,5 +1,17 @@
 (function () {
   const FRUIT_RE = /みかん|りんご|いちご|バナナ|キウイ|ぶどう|マスカット|巨峰|なし|ラ・フランス|もも|メロン|すいか|柿|がき|かき|くり|ゆず|レモン|グレープフルーツ|オレンジ|パイナップル|マンゴー|ブルーベリー|さくらんぼ|びわ|いちじく|ざくろ|きんかん|いよかん|はっさく|ぶんたん|ぽんかん|デコポン|でこぽん|せとか|甘夏|夏みかん|ネーブル|かぼす|すだち|ライム|アボカド|パパイヤ|ドラゴンフルーツ|プルーン|あんず|うめ|すもも|やまもも|かりん|あけび|ライチ|マンゴスチン|パッションフルーツ|たんかん|はるみ|清見|不知火|日向夏|河内晩柑|甘平|紅まどんな|はるか|ぎんなん/;
+  const ONION_RE = /^(?:たまねぎ|玉ねぎ|新玉ねぎ)(?:[（(].*[）)])?$/;
+
+  const ONION_SVG_INNER = `
+    <path d="M32 13C30 18 16 23 16 37C16 46 23 52 32 52C41 52 48 46 48 37C48 23 34 18 32 13Z" fill="#E8C396" stroke="#1A211E" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M32 13V9M30 9L32 11L34 9" stroke="#7D9E88" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M32 16C25 22 22 30 23 43C24 47 27 50 32 52" fill="none" stroke="#1A211E" stroke-width="1.1" opacity="0.45" stroke-linecap="round"/>
+    <path d="M32 16C39 22 42 30 41 43C40 47 37 50 32 52" fill="none" stroke="#1A211E" stroke-width="1.1" opacity="0.45" stroke-linecap="round"/>
+    <path d="M32 15V52" fill="none" stroke="#1A211E" stroke-width="1.1" opacity="0.35" stroke-linecap="round"/>
+    <path d="M29 52L28 55M32 52V55M35 52L36 55" stroke="#1A211E" stroke-width="1.2" stroke-linecap="round"/>
+  `;
+
+  const ONION_ADVICE = "【目利き】皮がよく乾燥してツヤがあり、首の部分がキュッと締まって硬く重みのあるものが良品です。【保存】新玉ねぎ以外は風通しの良い冷暗所で保存し、カット後はラップで包んで野菜室へ。";
 
   // 市場データ読込時に「野菜・果物の分類」と「キハダ表記」を自動補正
   const origFetch = window.fetch;
@@ -29,8 +41,35 @@
     return res;
   };
 
-  // 検索欄・たまねぎの単位・タブの1行表示だけを軽く調整
-  function patchText() {
+  function applyOnionVisual(container) {
+    const svgs = container.querySelectorAll("svg");
+    for (const svg of svgs) {
+      if (svg.closest("button")) continue;
+      if (svg.dataset.onionPatched !== "1") {
+        svg.dataset.onionPatched = "1";
+        svg.setAttribute("viewBox", "0 0 64 64");
+        svg.setAttribute("fill", "none");
+        svg.innerHTML = ONION_SVG_INNER;
+      }
+      break;
+    }
+
+    const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.nodeValue) {
+        if (/1束（3本）|1束|1袋（約500g）/.test(node.nodeValue)) {
+          node.nodeValue = node.nodeValue.replace(/1束（3本）|1束|1袋（約500g）/g, "1個目安");
+        }
+        if (node.nodeValue.includes("白い部分が長く巻きが締まっており")) {
+          node.nodeValue = ONION_ADVICE;
+        }
+      }
+    }
+  }
+
+  function patchAll() {
+    // 1. 検索欄とスコープボタンの表記調整
     document.querySelectorAll("input[placeholder]").forEach((inp) => {
       const ph = inp.getAttribute("placeholder") || "";
       if (ph.includes("105品目")) {
@@ -38,35 +77,58 @@
       }
     });
 
-    document.querySelectorAll("article").forEach((card) => {
-      const h3 = card.querySelector("h3");
-      if (!h3) return;
-      const name = (h3.textContent || "").trim();
-      if (name === "たまねぎ") {
-        const walker = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
-        let node;
-        while ((node = walker.nextNode())) {
-          if (node.nodeValue && /1袋（約500g）|1束（3本）|1束/.test(node.nodeValue)) {
-            node.nodeValue = node.nodeValue.replace(/1袋（約500g）|1束（3本）|1束/g, "1個目安");
-          }
-        }
-      }
-    });
-
     const pBtn = document.getElementById("scope-btn-pickup");
     const aBtn = document.getElementById("scope-btn-all");
     if (pBtn) pBtn.style.whiteSpace = "nowrap";
     if (aBtn) aBtn.style.whiteSpace = "nowrap";
+
+    // 2. 相場ボードの一覧カード
+    document.querySelectorAll("article").forEach((card) => {
+      const h3 = card.querySelector("h3");
+      if (!h3) return;
+      const name = (h3.textContent || "").trim();
+      if (ONION_RE.test(name)) {
+        applyOnionVisual(card);
+      }
+    });
+
+    // 3. トップの「本日の最注目 買いどき食材」カード
+    const bestCard = document.getElementById("summary-best-card");
+    const bestName = document.getElementById("summary-best-name");
+    if (bestCard && bestName && ONION_RE.test((bestName.textContent || "").trim())) {
+      applyOnionVisual(bestCard);
+    }
+
+    // 4. 詳細モーダル・PC詳細パネル
+    ["detail-modal-body", "desktop-inspector-body"].forEach((id) => {
+      const panel = document.getElementById(id);
+      if (!panel) return;
+      const h2 = panel.querySelector("h2");
+      if (h2 && ONION_RE.test((h2.textContent || "").trim())) {
+        applyOnionVisual(panel);
+      }
+    });
+
+    // 5. 買い物・仕入れメモ内の行
+    const memoBody = document.getElementById("memo-list-body");
+    if (memoBody) {
+      memoBody.querySelectorAll(":scope > div").forEach((row) => {
+        const titleEl = row.querySelector(".font-bold.text-ink");
+        if (titleEl && ONION_RE.test((titleEl.textContent || "").trim())) {
+          applyOnionVisual(row);
+        }
+      });
+    }
   }
 
-  const observer = new MutationObserver(patchText);
+  const observer = new MutationObserver(patchAll);
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", () => {
-      patchText();
+      patchAll();
       observer.observe(document.body, { childList: true, subtree: true });
     });
   } else {
-    patchText();
+    patchAll();
     observer.observe(document.body, { childList: true, subtree: true });
   }
 })();
