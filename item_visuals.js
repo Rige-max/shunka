@@ -2,6 +2,9 @@
   const FRUIT_RE = /みかん|りんご|いちご|バナナ|キウイ|ぶどう|マスカット|巨峰|なし|ラ・フランス|もも|メロン|すいか|柿|がき|かき|くり|ゆず|レモン|グレープフルーツ|オレンジ|パイナップル|マンゴー|ブルーベリー|さくらんぼ|びわ|いちじく|ざくろ|きんかん|いよかん|はっさく|ぶんたん|ぽんかん|デコポン|でこぽん|せとか|甘夏|夏みかん|ネーブル|かぼす|すだち|ライム|アボカド|パパイヤ|ドラゴンフルーツ|プルーン|あんず|うめ|すもも|やまもも|かりん|あけび|ライチ|マンゴスチン|パッションフルーツ|たんかん|はるみ|清見|不知火|日向夏|河内晩柑|甘平|紅まどんな|はるか|ぎんなん/;
   const ONION_RE = /^(?:たまねぎ|玉ねぎ|新玉ねぎ)(?:[（(].*[）)])?$/;
   const BURI_RE = /^(?:寒ぶり|寒ブリ|ぶり|ブリ)$/;
+  const NATIVE_RECIPE_HEADING_RE = /この食材.*レシピ|使ったレシピ|関連レシピ|レシピ提案|おすすめレシピ/;
+  const RECIPE_ACTION_RE = /(?:もっと見る|すべて見る|一覧(?:を|へ)?|タブ(?:を|へ)?|レシピ提案を開く|レシピへ)/;
+  const NON_RECIPE_STOP_RE = /目利き|保存のコツ|保存方法|買い物メモ|仕入れメモ|メモに追加|メモに登録|お気に入り|価格推移|市場卸値|店頭目安|前週比|前日比|閉じる|出典|免責|東京都中央卸売市場/;
 
   const ONION_SVG_INNER = `
     <path d="M32 13C30 18 16 23 16 37C16 46 23 52 32 52C41 52 48 46 48 37C48 23 34 18 32 13Z" fill="#E8C396" stroke="#1A211E" stroke-width="1.4" stroke-linejoin="round"/>
@@ -162,12 +165,31 @@
   }
 
   function normalizeLookupKey(raw) {
-    let name = String(raw || "").trim();
+    const name = String(raw || "").trim();
     if (BURI_RE.test(name)) return "ぶり";
     if (ONION_RE.test(name)) return "たまねぎ";
     if (/^(?:セルリー|セロリー)$/.test(name)) return "セロリ";
     if (/^キワダ$|^きわだ$/.test(name)) return "キハダ";
     return name;
+  }
+
+  function normRecipeTitle(str) {
+    return String(str || "")
+      .replace(/[（(][^）)]*[）)]/g, "")
+      .replace(/^(?:定番|簡単|時短|絶品|旬の|おすすめ|おうち|手作り|とろとろ|ホクホク|ほくほく|シャキシャキ|濃厚|さっぱり|やみつき|本格)\s*(?:の)?/, "")
+      .replace(/[\s　・、。!！?？\-―〜~／/]/g, "")
+      .replace(/[のと]/g, "")
+      .toLowerCase();
+  }
+
+  function isSameRecipeTitle(a, b) {
+    const na = normRecipeTitle(a);
+    const nb = normRecipeTitle(b);
+    if (!na || !nb) return false;
+    if (na === nb) return true;
+    const shorter = na.length <= nb.length ? na : nb;
+    const longer = na.length > nb.length ? na : nb;
+    return shorter.length >= 6 && longer.includes(shorter);
   }
 
   function guessCategory(name) {
@@ -264,7 +286,7 @@
     const svgs = container.querySelectorAll("svg");
     for (const svg of svgs) {
       if (svg.closest("button")) continue;
-      if (svg.closest("[data-shunka-tips-panel], [data-shunka-recipe-panel]")) continue;
+      if (svg.closest("[data-shunka-tips-panel], [data-shunka-recipe-panel], [data-shunka-orig-recipes]")) continue;
       if (svg.dataset.onionPatched !== "1") {
         svg.dataset.onionPatched = "1";
         svg.setAttribute("viewBox", "0 0 64 64");
@@ -277,7 +299,7 @@
     const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, {
       acceptNode: function (node) {
         const el = node.parentElement;
-        if (el && el.closest && el.closest("[data-shunka-tips-panel], [data-shunka-recipe-panel]")) {
+        if (el && el.closest && el.closest("[data-shunka-tips-panel], [data-shunka-recipe-panel], [data-shunka-orig-recipes]")) {
           return NodeFilter.FILTER_REJECT;
         }
         return NodeFilter.FILTER_ACCEPT;
@@ -309,7 +331,7 @@
           if (tag === "SCRIPT" || tag === "STYLE" || tag === "TEXTAREA") {
             return NodeFilter.FILTER_REJECT;
           }
-          if (el.closest && el.closest("#shunka-heinen-note, [data-shunka-tips-panel], [data-shunka-recipe-panel]")) {
+          if (el.closest && el.closest("#shunka-heinen-note, [data-shunka-tips-panel], [data-shunka-recipe-panel], [data-shunka-orig-recipes]")) {
             return NodeFilter.FILTER_REJECT;
           }
           if (!node.nodeValue || !node.nodeValue.includes("平年")) {
@@ -359,7 +381,7 @@
     if (!hideWeek && !hidePrev) return;
 
     container.querySelectorAll("span, div, p").forEach((el) => {
-      if (el.closest("[data-shunka-tips-panel], [data-shunka-recipe-panel]")) return;
+      if (el.closest("[data-shunka-tips-panel], [data-shunka-recipe-panel], [data-shunka-orig-recipes]")) return;
       if (el.children.length > 1) return;
       const txt = (el.textContent || "").trim();
       if (txt.length > 18) return;
@@ -396,9 +418,8 @@
   }
 
   function extractAdviceInfo(panel) {
-    // 1. 1つの要素内に【目利き】と【保存】がまとまっている場合
     const candidates = Array.from(panel.querySelectorAll("p, div, li, span, section")).filter((el) => {
-      if (el.closest("[data-shunka-tips-panel], [data-shunka-recipe-panel]")) return false;
+      if (el.closest("[data-shunka-tips-panel], [data-shunka-recipe-panel], [data-shunka-orig-recipes]")) return false;
       const t = (el.textContent || "").trim();
       return t.length >= 10 && t.length <= 500 && parseCombinedAdvice(t) !== null;
     });
@@ -417,9 +438,8 @@
       }
     }
 
-    // 2. 目利きと保存が隣接した2要素に分かれている場合
     const nodes = Array.from(panel.querySelectorAll("p, div, li")).filter((el) => {
-      if (el.closest("[data-shunka-tips-panel], [data-shunka-recipe-panel]")) return false;
+      if (el.closest("[data-shunka-tips-panel], [data-shunka-recipe-panel], [data-shunka-orig-recipes]")) return false;
       if (el.children.length > 2) return false;
       const t = (el.textContent || "").trim();
       return t.length >= 6 && t.length <= 260;
@@ -455,6 +475,207 @@
     return null;
   }
 
+  function hasNonRecipeSectionContent(parent) {
+    if (!parent) return true;
+    if (parent.matches && parent.matches("[data-shunka-tips-panel], [data-shunka-recipe-panel], [data-shunka-orig-advice]")) {
+      return true;
+    }
+    if (parent.querySelector("h2, canvas, input, textarea, [data-shunka-tips-panel], [data-shunka-orig-advice]")) {
+      return true;
+    }
+    const labels = parent.querySelectorAll("h3, h4, h5, button, label, div, p, span");
+    for (const el of labels) {
+      if (el.children.length > 2) continue;
+      if (el.closest("[data-shunka-tips-panel], [data-shunka-recipe-panel]")) continue;
+      const t = (el.textContent || "").replace(/\s+/g, " ").trim();
+      if (t.length > 0 && t.length <= 28 && NON_RECIPE_STOP_RE.test(t)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function extractLeafTexts(el) {
+    const out = [];
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      const t = (node.nodeValue || "").replace(/\s+/g, " ").trim();
+      if (t) out.push(t);
+    }
+    return out;
+  }
+
+  function extractRecipeCardData(el) {
+    const UI_NOISE_RE = /^(?:詳細|詳細を見る|開く|見る|レシピを見る|タップで詳細|›|»|>|→|↗|\+)+$/;
+    let title = "";
+    let titleEl = null;
+
+    const titleCandidates = el.querySelectorAll("h3, h4, h5, strong, .font-bold, .font-semibold");
+    for (const c of titleCandidates) {
+      const t = (c.textContent || "").replace(/[›»→↗]+$/g, "").replace(/\s+/g, " ").trim();
+      if (t.length >= 2 && t.length <= 42 && !UI_NOISE_RE.test(t) && !/^(?:時短|人気|定番|おすすめ|簡単|節約|\d+分)$/.test(t)) {
+        title = t;
+        titleEl = c;
+        break;
+      }
+    }
+
+    const leaves = extractLeafTexts(el)
+      .map((s) => s.replace(/[›»→↗]+$/g, "").trim())
+      .filter((s) => s.length > 0 && !UI_NOISE_RE.test(s));
+
+    if (!title) {
+      const fallback = leaves.find((s) => s.length >= 2 && s.length <= 42 && !/^(?:時短|人気|定番|おすすめ|簡単|節約|\d+分)$/.test(s));
+      if (!fallback) return null;
+      title = fallback;
+    }
+
+    const metaParts = [];
+    const seen = new Set();
+    const titleNorm = title.replace(/\s+/g, "");
+    leaves.forEach((part) => {
+      if (titleEl && part.replace(/\s+/g, "") === titleNorm) return;
+      if (part === title) return;
+      if (/^(?:レシピ詳細|詳細レシピ)$/.test(part)) return;
+      if (seen.has(part)) return;
+      seen.add(part);
+      metaParts.push(part);
+    });
+
+    const note = metaParts.join(" ・ ").slice(0, 72);
+    return { title: title, note: note, clickEl: el };
+  }
+
+  function extractNativeRecipeSection(panel) {
+    const headings = Array.from(panel.querySelectorAll("h3, h4, h5, div, p, span")).filter((el) => {
+      if (el.closest("[data-shunka-tips-panel], [data-shunka-recipe-panel], #shunka-heinen-note")) return false;
+      if (el.closest("button, a")) return false;
+      if (el.children.length > 4) return false;
+      const t = (el.textContent || "").replace(/\s+/g, " ").trim();
+      if (t.length < 4 || t.length > 36) return false;
+      if (/[。]/.test(t) || /(?:できます|ください|ましょう|表示され)/.test(t)) return false;
+      return NATIVE_RECIPE_HEADING_RE.test(t);
+    });
+
+    const deepest = headings.filter((el) => !headings.some((other) => other !== el && el.contains(other)));
+    if (deepest.length === 0) return null;
+
+    const headingEl = deepest[0];
+    let cur = headingEl;
+    let steps = 0;
+    while (cur.parentElement && cur.parentElement !== panel && steps < 4) {
+      const parent = cur.parentElement;
+      if (hasNonRecipeSectionContent(parent)) break;
+      cur = parent;
+      steps += 1;
+    }
+
+    const hideEls = [cur];
+
+    // 見出しヘッダー自体にレシピ本体が含まれていないフラット構造でも、直後の兄弟要素群をまとめて回収する
+    function hasBodyContent(root) {
+      const nonHeadingText = (root.textContent || "").replace(/\s+/g, " ").trim();
+      const headText = (headingEl.textContent || "").replace(/\s+/g, " ").trim();
+      if (nonHeadingText.length > headText.length + 18) return true;
+      if (root.querySelector("article, ul, ol, [data-recipe-id], [data-recipe]")) return true;
+      return /該当|ありません|未登録|登録されて/.test(nonHeadingText);
+    }
+
+    if (!hasBodyContent(cur)) {
+      let next = cur.nextElementSibling;
+      let hop = 0;
+      while (next && hop < 5) {
+        if (next.matches("[data-shunka-tips-panel], [data-shunka-recipe-panel], [data-shunka-orig-advice]")) break;
+        if (hasNonRecipeSectionContent(next)) break;
+        const nt = (next.textContent || "").replace(/\s+/g, " ").trim();
+        if (!nt) {
+          next = next.nextElementSibling;
+          hop += 1;
+          continue;
+        }
+        hideEls.push(next);
+        if (hasBodyContent(next) && /grid|flex|space-y|rounded|border/.test(next.className || "")) break;
+        next = next.nextElementSibling;
+        hop += 1;
+      }
+    }
+
+    const rawClickables = [];
+    const seen = new Set();
+    hideEls.forEach((root) => {
+      root.querySelectorAll('button, a, [onclick], [role="button"], .cursor-pointer, [data-recipe-id], [data-recipe]').forEach((el) => {
+        if (el.closest("[data-shunka-tips-panel], [data-shunka-recipe-panel]")) return;
+        if (seen.has(el)) return;
+        seen.add(el);
+        rawClickables.push(el);
+      });
+    });
+
+    const singleClickables = rawClickables.filter((el) => {
+      const tag = el.tagName;
+      if (tag === "BUTTON" || tag === "A") return true;
+      const innerControls = el.querySelectorAll("button, a, [onclick]").length;
+      return innerControls < 2;
+    });
+    const topClickables = singleClickables.filter(
+      (el) => !singleClickables.some((other) => other !== el && other.contains(el))
+    );
+
+    const recipes = [];
+    let actionEl = null;
+    let actionLabel = "";
+
+    topClickables.forEach((el) => {
+      const t = (el.textContent || "").replace(/\s+/g, " ").trim();
+      if (!t || t.length > 240) return;
+      if (!actionEl && t.length <= 24 && RECIPE_ACTION_RE.test(t)) {
+        actionEl = el;
+        actionLabel = t.replace(/[›»→↗]+$/g, "").trim();
+        return;
+      }
+      const data = extractRecipeCardData(el);
+      if (data && !recipes.some((r) => isSameRecipeTitle(r.title, data.title))) {
+        recipes.push(data);
+      }
+    });
+
+    // クリック要素として拾えなかった場合、カード風の要素からフォールバック抽出
+    if (recipes.length === 0) {
+      const cardRoots = [];
+      hideEls.forEach((root) => {
+        if (root === headingEl) return;
+        root.querySelectorAll("article, li, [class*='rounded']").forEach((el) => {
+          if (el.tagName === "SPAN") return;
+          if (el.contains(headingEl)) return;
+          if (actionEl && (el === actionEl || el.contains(actionEl))) return;
+          const t = (el.textContent || "").replace(/\s+/g, " ").trim();
+          if (t.length < 4 || t.length > 200) return;
+          if (/該当|ありません|未登録|登録されて|見つかりません/.test(t)) return;
+          if (!el.querySelector("h3, h4, h5, strong, .font-bold, .font-semibold") && t.length < 10) return;
+          cardRoots.push(el);
+        });
+      });
+      const leafCards = cardRoots.filter(
+        (el) => !cardRoots.some((other) => other !== el && el.contains(other))
+      );
+      leafCards.forEach((el) => {
+        const data = extractRecipeCardData(el);
+        if (data && !recipes.some((r) => isSameRecipeTitle(r.title, data.title))) {
+          recipes.push(data);
+        }
+      });
+    }
+
+    return {
+      els: hideEls,
+      anchor: hideEls[0],
+      recipes: recipes,
+      actionEl: actionEl,
+      actionLabel: actionLabel
+    };
+  }
+
   function formatTipBody(text) {
     const cleaned = String(text || "").trim();
     if (!cleaned) return "";
@@ -479,6 +700,19 @@
     );
   }
 
+  function findGridRecipeClickTarget(title) {
+    const grid = document.getElementById("recipes-grid");
+    if (!grid) return null;
+    for (const card of grid.querySelectorAll(":scope > *")) {
+      const titleEl = card.querySelector("h3, h4");
+      if (!titleEl) continue;
+      if (isSameRecipeTitle(titleEl.textContent, title)) {
+        return card.querySelector("button, a") || card;
+      }
+    }
+    return null;
+  }
+
   function collectAppRecipes(lookupKey) {
     const grid = document.getElementById("recipes-grid");
     if (!grid) return [];
@@ -494,46 +728,77 @@
           matched = true;
         }
       });
-      if (matched && !found.includes(title)) {
-        found.push(title);
+      if (matched && !found.some((r) => isSameRecipeTitle(r.title, title))) {
+        const clickTarget = card.querySelector("button, a") || card;
+        found.push({ title: title, note: "アプリ内のレシピ提案に掲載", clickEl: clickTarget });
       }
     });
     return found;
   }
 
-  function getRecipesForItem(rawName) {
+  function getMergedRecipes(rawName, nativeInfo) {
     const key = normalizeLookupKey(rawName);
     const shortKey = key.replace(/[（(].*$/, "").trim();
-    const curated = RECIPE_DICT[key] || RECIPE_DICT[shortKey] || null;
-    const appTitles = collectAppRecipes(key);
+    const curated = RECIPE_DICT[key] || RECIPE_DICT[shortKey] || [];
     const items = [];
-    const seen = new Set();
 
-    if (curated) {
-      curated.forEach((pair) => {
-        if (!seen.has(pair[0])) {
-          seen.add(pair[0]);
-          items.push({ title: pair[0], note: pair[1] });
-        }
+    function findCuratedNote(title) {
+      const hit = curated.find((pair) => isSameRecipeTitle(pair[0], title));
+      return hit ? hit[1] : "";
+    }
+
+    // 1. 元の「この食材を使ったレシピ提案」にある詳細レシピを最優先で先頭に統合
+    if (nativeInfo && nativeInfo.recipes.length > 0) {
+      nativeInfo.recipes.forEach((nr) => {
+        items.push({
+          title: nr.title,
+          note: nr.note || findCuratedNote(nr.title) || "詳しい材料・作り方を見る",
+          clickEl: nr.clickEl,
+          hasDetail: true
+        });
       });
     }
 
-    appTitles.forEach((title) => {
-      if (!seen.has(title) && items.length < 4) {
-        seen.add(title);
-        items.push({ title: title, note: "アプリ内のレシピ提案にも掲載" });
+    // 2. #recipes-grid 側で見つかり、まだ入っていない詳細レシピを追加
+    collectAppRecipes(key).forEach((ar) => {
+      if (!items.some((x) => isSameRecipeTitle(x.title, ar.title))) {
+        items.push({
+          title: ar.title,
+          note: findCuratedNote(ar.title) || ar.note,
+          clickEl: ar.clickEl,
+          hasDetail: Boolean(ar.clickEl)
+        });
+      }
+    });
+
+    // 3. 定番おすすめレシピ辞書（上で重複していないものだけ追加）
+    curated.forEach((pair) => {
+      if (!items.some((x) => isSameRecipeTitle(x.title, pair[0]))) {
+        items.push({
+          title: pair[0],
+          note: pair[1],
+          clickEl: null,
+          hasDetail: false
+        });
       }
     });
 
     if (items.length > 0) {
-      return { heading: "おすすめレシピ", items: items };
+      return {
+        heading: "おすすめレシピ",
+        items: items,
+        actionEl: nativeInfo ? nativeInfo.actionEl : null,
+        actionLabel: nativeInfo ? nativeInfo.actionLabel : ""
+      };
     }
 
     const cat = guessCategory(key);
     const fallback = FALLBACK_COOKING[cat] || FALLBACK_COOKING.veg;
     return {
       heading: "おすすめの食べ方",
-      items: fallback.map((pair) => ({ title: pair[0], note: pair[1] }))
+      items: fallback.map((pair) => ({ title: pair[0], note: pair[1], clickEl: null, hasDetail: false })),
+      actionEl: nativeInfo ? nativeInfo.actionEl : null,
+      actionLabel: nativeInfo ? nativeInfo.actionLabel : ""
     };
   }
 
@@ -558,30 +823,79 @@
     );
   }
 
-  function buildRecipeCard(recipeData, key, extraTopMargin) {
+  function buildRecipeCard(recipeData, sig, extraTopMargin) {
     const card = document.createElement("div");
     card.setAttribute("data-shunka-recipe-panel", "1");
-    card.setAttribute("data-shunka-key", key);
+    card.setAttribute("data-shunka-key", sig);
     card.style.cssText =
       "background:#FCF5F2;border:1px solid #ECDAD2;border-left:3.5px solid #C46243;border-radius:10px;padding:11px 13px;" +
       (extraTopMargin ? "margin-top:12px;" : "");
 
-    const rowsHtml = recipeData.items
-      .map(
-        (item) =>
-          '<div style="background:#FFFFFF;border:1px solid #F0E3DC;border-radius:8px;padding:7px 10px;">' +
-            '<div style="font-size:12.5px;font-weight:700;color:#1A211E;line-height:1.4;">' + escapeHtml(item.title) + "</div>" +
-            '<div style="font-size:11px;color:#626B66;line-height:1.45;margin-top:2px;">' + escapeHtml(item.note) + "</div>" +
-          "</div>"
-      )
-      .join("");
+    const hasAnyDetail = recipeData.items.some((item) => item.hasDetail);
 
-    card.innerHTML =
+    const header = document.createElement("div");
+    header.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;";
+    header.innerHTML =
       '<div style="display:flex;align-items:center;gap:6px;">' +
         '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C46243" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M4 11h16v4a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-4Z"/><path d="M2 11h20"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>' +
         '<span style="font-size:12px;font-weight:700;color:#994429;letter-spacing:0.02em;">' + escapeHtml(recipeData.heading) + "</span>" +
       "</div>" +
-      '<div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;">' + rowsHtml + "</div>";
+      (hasAnyDetail
+        ? '<span style="font-size:10px;color:#994429;opacity:0.85;">「詳細レシピ」はタップで開閉</span>'
+        : "");
+    card.appendChild(header);
+
+    const list = document.createElement("div");
+    list.style.cssText = "display:flex;flex-direction:column;gap:6px;margin-top:8px;";
+
+    recipeData.items.forEach((item) => {
+      if (item.hasDetail && item.clickEl) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.style.cssText =
+          "width:100%;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;" +
+          "background:#FFFFFF;border:1px solid #E8CFC4;border-radius:8px;padding:8px 10px;appearance:none;-webkit-appearance:none;";
+        btn.innerHTML =
+          '<div style="min-width:0;flex:1;">' +
+            '<div style="font-size:12.5px;font-weight:700;color:#1A211E;line-height:1.4;">' + escapeHtml(item.title) + "</div>" +
+            '<div style="font-size:11px;color:#626B66;line-height:1.45;margin-top:2px;">' + escapeHtml(item.note) + "</div>" +
+          "</div>" +
+          '<span style="flex-shrink:0;white-space:nowrap;font-size:10.5px;font-weight:700;color:#994429;background:#F8E7E0;border:1px solid #EBCFC3;border-radius:999px;padding:3px 8px;">詳細レシピ ›</span>';
+        btn.addEventListener("click", function () {
+          try {
+            const target = document.contains(item.clickEl)
+              ? item.clickEl
+              : findGridRecipeClickTarget(item.title);
+            if (target) target.click();
+          } catch (e) {}
+        });
+        list.appendChild(btn);
+      } else {
+        const row = document.createElement("div");
+        row.style.cssText = "background:#FFFFFF;border:1px solid #F0E3DC;border-radius:8px;padding:7px 10px;";
+        row.innerHTML =
+          '<div style="font-size:12.5px;font-weight:700;color:#1A211E;line-height:1.4;">' + escapeHtml(item.title) + "</div>" +
+          '<div style="font-size:11px;color:#626B66;line-height:1.45;margin-top:2px;">' + escapeHtml(item.note) + "</div>";
+        list.appendChild(row);
+      }
+    });
+
+    card.appendChild(list);
+
+    if (recipeData.actionEl && recipeData.actionLabel) {
+      const actionBtn = document.createElement("button");
+      actionBtn.type = "button";
+      actionBtn.style.cssText =
+        "width:100%;margin-top:8px;padding:6px 10px;border-radius:8px;border:1px dashed #DFC2B5;background:transparent;" +
+        "font-size:11px;font-weight:700;color:#994429;cursor:pointer;text-align:center;";
+      actionBtn.textContent = recipeData.actionLabel + " ›";
+      actionBtn.addEventListener("click", function () {
+        try {
+          recipeData.actionEl.click();
+        } catch (e) {}
+      });
+      card.appendChild(actionBtn);
+    }
 
     return card;
   }
@@ -601,7 +915,7 @@
 
     const headings = anchorParent.querySelectorAll("h3, h4, div, p, span");
     for (const h of headings) {
-      if (h.closest("[data-shunka-tips-panel], [data-shunka-recipe-panel]")) continue;
+      if (h.closest("[data-shunka-tips-panel], [data-shunka-recipe-panel], [data-shunka-orig-recipes]")) continue;
       if (h.dataset.shunkaOrigAdvice === "1") continue;
       if (h.children.length > 2) continue;
       const t = (h.textContent || "").trim();
@@ -615,7 +929,11 @@
   function patchDetailTipsAndRecipes(panel, name) {
     if (!panel || !name) return;
     const info = extractAdviceInfo(panel);
-    const sig = info ? name + "|" + info.raw : name + "|__no_advice__";
+    const nativeInfo = extractNativeRecipeSection(panel);
+    const nativeSig = nativeInfo
+      ? nativeInfo.recipes.map((r) => r.title).join(",") + "|" + (nativeInfo.actionLabel || "")
+      : "__no_native__";
+    const sig = name + "|" + (info ? info.raw : "__no_advice__") + "|" + nativeSig;
 
     const existingTips = panel.querySelector("[data-shunka-tips-panel='1']");
     const existingRecipe = panel.querySelector("[data-shunka-recipe-panel='1']");
@@ -632,8 +950,20 @@
       el.style.display = "";
       delete el.dataset.shunkaOrigAdvice;
     });
+    panel.querySelectorAll("[data-shunka-orig-recipes='1']").forEach((el) => {
+      el.style.display = "";
+      delete el.dataset.shunkaOrigRecipes;
+    });
 
-    const recipeData = getRecipesForItem(name);
+    // 元の「この食材を使ったレシピ提案」枠を統合先へ集約するため非表示にする
+    if (nativeInfo) {
+      nativeInfo.els.forEach((el) => {
+        el.style.display = "none";
+        el.dataset.shunkaOrigRecipes = "1";
+      });
+    }
+
+    const recipeData = getMergedRecipes(name, nativeInfo);
 
     if (info) {
       info.els.forEach((el) => {
@@ -659,6 +989,9 @@
         const recipeCard = buildRecipeCard(recipeData, sig, false);
         wrapper.appendChild(recipeCard);
       }
+    } else if (nativeInfo) {
+      const recipeCard = buildRecipeCard(recipeData, sig, true);
+      nativeInfo.anchor.insertAdjacentElement("afterend", recipeCard);
     } else if ((panel.textContent || "").trim().length > 20) {
       const recipeCard = buildRecipeCard(recipeData, sig, true);
       panel.appendChild(recipeCard);
@@ -723,7 +1056,7 @@
       patchComparisonBadges(bestCard, cleanBest);
     }
 
-    // 5. 詳細モーダル・PC詳細パネル（目利き・保存の別枠化 ＆ おすすめレシピ追加）
+    // 5. 詳細モーダル・PC詳細パネル（目利き・保存の別枠化 ＆ レシピ提案の統合）
     ["detail-modal-body", "desktop-inspector-body"].forEach((id) => {
       const panel = document.getElementById(id);
       if (!panel) return;
@@ -771,14 +1104,26 @@
     });
   }
 
-  const observer = new MutationObserver(patchAll);
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => {
+  let isPatching = false;
+  const observer = new MutationObserver(runPatch);
+
+  function runPatch() {
+    if (isPatching) return;
+    isPatching = true;
+    observer.disconnect();
+    try {
       patchAll();
-      observer.observe(document.body, { childList: true, subtree: true });
-    });
+    } finally {
+      if (document.body) {
+        observer.observe(document.body, { childList: true, subtree: true });
+      }
+      isPatching = false;
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", runPatch);
   } else {
-    patchAll();
-    observer.observe(document.body, { childList: true, subtree: true });
+    runPatch();
   }
 })();
