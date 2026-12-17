@@ -1503,7 +1503,6 @@
     if (!base) return "";
     const cat = guessCategory(base);
 
-    // 魚カテゴリの「かき／カキ／牡蠣」は牡蠣（かき）、それ以外は柿
     if (/^(?:かき|カキ|牡蠣|生かき|むきかき)$/.test(base)) {
       return cat === "fish" ? "かき" : "柿";
     }
@@ -1594,7 +1593,6 @@
               } else if (nc && nc.basis === "prev_week" && nc.ref_date) {
                 hasWeek = true;
               } else {
-                // update_prices.py 反映前の固定基準値は前週比に誤表示されないよう無効化
                 nextNormal = {
                   normal_mid: currentMid,
                   basis: "insufficient_data",
@@ -1631,6 +1629,349 @@
     }
     return res;
   };
+
+  // ヘッダー調整：「12-17 連携済」→「更新」、タイトル見切れ防止
+  function patchHeader() {
+    const header = document.querySelector("header");
+    if (!header) return;
+    const isNarrow = window.innerWidth < 640;
+
+    const buttons = Array.from(header.querySelectorAll("button"));
+    let syncBtn = buttons.find((b) => b.dataset.shunkaSyncBtn === "1") || null;
+    if (!syncBtn) {
+      syncBtn =
+        buttons.find((b) => {
+          const t = (b.textContent || "").replace(/\s+/g, " ").trim();
+          return /連携済|連携中|未連携|取得済|取得中|更新中|\d{1,2}[\/\-]\d{1,2}\s*連携/.test(t);
+        }) || null;
+    }
+
+    if (syncBtn) {
+      syncBtn.dataset.shunkaSyncBtn = "1";
+
+      // 丸ドット（空の装飾要素）を非表示
+      syncBtn.querySelectorAll("span, i").forEach((el) => {
+        if (el.children.length > 0) return;
+        const txt = (el.textContent || "").trim();
+        if (txt === "" || /^[●•・]$/.test(txt)) {
+          el.style.display = "none";
+        }
+      });
+
+      const tw = document.createTreeWalker(syncBtn, NodeFilter.SHOW_TEXT);
+      let tNode;
+      let labelSet = false;
+      while ((tNode = tw.nextNode())) {
+        const raw = (tNode.nodeValue || "").trim();
+        if (!raw || /^[↻↺⟳]+$/.test(raw)) continue;
+        if (/^[●•・]+$/.test(raw)) {
+          if (tNode.nodeValue !== "") tNode.nodeValue = "";
+          continue;
+        }
+        const isLoading = /連携中|更新中|取得中|読込中|読み込み中/.test(raw);
+        const nextLabel = isLoading ? "更新中" : "更新";
+        if (!labelSet) {
+          if (tNode.nodeValue !== nextLabel) tNode.nodeValue = nextLabel;
+          labelSet = true;
+        } else if (/連携|済|\d{1,2}[\/\-]\d{1,2}/.test(raw)) {
+          tNode.nodeValue = "";
+        }
+      }
+      if (!labelSet) {
+        const span = document.createElement("span");
+        span.textContent = "更新";
+        syncBtn.insertBefore(span, syncBtn.firstChild);
+      }
+
+      syncBtn.style.whiteSpace = "nowrap";
+      syncBtn.style.flexShrink = "0";
+      syncBtn.style.minWidth = "0";
+      syncBtn.style.width = "auto";
+      syncBtn.style.display = "inline-flex";
+      syncBtn.style.alignItems = "center";
+      syncBtn.style.justifyContent = "center";
+      syncBtn.style.gap = isNarrow ? "4px" : "5px";
+      syncBtn.style.paddingLeft = isNarrow ? "10px" : "12px";
+      syncBtn.style.paddingRight = isNarrow ? "10px" : "12px";
+      syncBtn.style.fontSize = isNarrow ? "12px" : "12.5px";
+      syncBtn.querySelectorAll("span").forEach((sp) => {
+        sp.style.whiteSpace = "nowrap";
+      });
+    }
+
+    const memoBtn = buttons.find((b) => (b.textContent || "").includes("メモ")) || null;
+    if (memoBtn) {
+      memoBtn.style.whiteSpace = "nowrap";
+      memoBtn.style.flexShrink = "0";
+      memoBtn.style.display = "inline-flex";
+      memoBtn.style.alignItems = "center";
+      memoBtn.style.gap = isNarrow ? "4px" : "6px";
+      memoBtn.style.paddingLeft = isNarrow ? "9px" : "";
+      memoBtn.style.paddingRight = isNarrow ? "9px" : "";
+      memoBtn.style.fontSize = isNarrow ? "12px" : "";
+    }
+
+    if (syncBtn && memoBtn) {
+      let btnGroup = syncBtn.parentElement;
+      while (btnGroup && btnGroup !== header && !btnGroup.contains(memoBtn)) {
+        btnGroup = btnGroup.parentElement;
+      }
+      if (btnGroup && btnGroup !== header && !(btnGroup.textContent || "").includes("旬価")) {
+        btnGroup.style.display = "flex";
+        btnGroup.style.alignItems = "center";
+        btnGroup.style.flexShrink = "0";
+        btnGroup.style.gap = isNarrow ? "6px" : "8px";
+      }
+    }
+
+    let topRow = null;
+    if (syncBtn) {
+      let cur = syncBtn.parentElement;
+      while (cur && cur !== header.parentElement) {
+        if ((cur.textContent || "").includes("旬価")) {
+          topRow = cur;
+          break;
+        }
+        cur = cur.parentElement;
+      }
+    }
+
+    if (topRow) {
+      topRow.style.display = "flex";
+      topRow.style.alignItems = "center";
+      topRow.style.justifyContent = "space-between";
+      topRow.style.gap = isNarrow ? "8px" : "12px";
+      topRow.style.flexWrap = "nowrap";
+      topRow.style.paddingLeft = isNarrow ? "12px" : "";
+      topRow.style.paddingRight = isNarrow ? "12px" : "";
+
+      const brand = Array.from(topRow.children).find((ch) => (ch.textContent || "").includes("旬価"));
+      if (brand) {
+        brand.style.flex = "1 1 0%";
+        brand.style.minWidth = "0";
+        brand.style.maxWidth = "none";
+        brand.style.display = "flex";
+        brand.style.alignItems = "center";
+        brand.style.gap = isNarrow ? "7px" : "10px";
+
+        Array.from(brand.children).forEach((ch) => {
+          if (!(ch.textContent || "").includes("旬価") && ch.querySelector("svg")) {
+            ch.style.flexShrink = "0";
+            ch.style.width = isNarrow ? "36px" : "";
+            ch.style.height = isNarrow ? "36px" : "";
+          }
+        });
+
+        const textWrap = Array.from(brand.children).find((ch) => (ch.textContent || "").includes("旬価")) || brand;
+        if (textWrap !== brand) {
+          textWrap.style.flex = "1 1 0%";
+          textWrap.style.minWidth = "0";
+          textWrap.style.maxWidth = "none";
+          textWrap.style.overflow = "hidden";
+        }
+
+        const brandEls = Array.from(textWrap.querySelectorAll("h1, h2, span, div, p"));
+        const shunkaMain =
+          brandEls.find((el) => {
+            const t = (el.textContent || "").replace(/\s+/g, "").trim();
+            return t === "旬価" && !Array.from(el.children).some((c) => (c.textContent || "").trim() === "旬価");
+          }) ||
+          brandEls.find((el) => {
+            const own = Array.from(el.childNodes)
+              .filter((n) => n.nodeType === 3)
+              .map((n) => n.nodeValue || "")
+              .join("")
+              .trim();
+            return own === "旬価";
+          }) ||
+          null;
+        const shunkaEn =
+          brandEls.find(
+            (el) => /^SHUNKA$/i.test((el.textContent || "").replace(/\s+/g, "").trim()) && el.children.length === 0
+          ) || null;
+
+        if (shunkaMain) {
+          shunkaMain.style.whiteSpace = "nowrap";
+          shunkaMain.style.flexShrink = "0";
+          shunkaMain.style.wordBreak = "keep-all";
+          shunkaMain.style.fontSize = isNarrow ? "17px" : "";
+          shunkaMain.style.lineHeight = isNarrow ? "1.15" : "";
+        }
+        if (shunkaEn) {
+          shunkaEn.style.whiteSpace = "nowrap";
+          shunkaEn.style.flexShrink = "0";
+          shunkaEn.style.fontSize = isNarrow ? "10px" : "";
+          shunkaEn.style.letterSpacing = isNarrow ? "0.06em" : "";
+          shunkaEn.style.lineHeight = isNarrow ? "1.15" : "";
+        }
+        if (shunkaMain && shunkaEn) {
+          let titleLine = shunkaMain.contains(shunkaEn) ? shunkaMain : shunkaMain.parentElement;
+          while (titleLine && titleLine !== brand && !titleLine.contains(shunkaEn)) {
+            titleLine = titleLine.parentElement;
+          }
+          if (titleLine && titleLine !== brand && !/東京|中央卸売/.test(titleLine.textContent || "")) {
+            titleLine.style.display = "flex";
+            titleLine.style.alignItems = "baseline";
+            titleLine.style.flexWrap = "nowrap";
+            titleLine.style.whiteSpace = "nowrap";
+            titleLine.style.gap = isNarrow ? "5px" : "6px";
+            titleLine.style.minWidth = "0";
+            titleLine.style.overflow = "hidden";
+          }
+        }
+
+        const subEl =
+          brandEls.find((el) => {
+            if (el.children.length > 1) return false;
+            const t = (el.textContent || "").trim();
+            return /東京|中央卸売/.test(t) && !t.includes("旬価");
+          }) || null;
+        if (subEl) {
+          subEl.style.display = "block";
+          subEl.style.whiteSpace = "nowrap";
+          subEl.style.overflow = "hidden";
+          subEl.style.textOverflow = "ellipsis";
+          subEl.style.maxWidth = "none";
+          subEl.style.fontSize = isNarrow ? "10px" : "";
+          subEl.style.lineHeight = isNarrow ? "1.3" : "";
+        }
+      }
+    }
+  }
+
+  // 市況概況カード上部：「市況日付」を1行目、「買いどき」と「お気に入り」を2行目に整える
+  function patchOverviewCardMeta() {
+    const topicEl = document.getElementById("summary-topic-text");
+    if (!topicEl || !topicEl.parentElement) return;
+    const card = topicEl.parentElement;
+
+    let metaRow = topicEl.previousElementSibling;
+    if (!metaRow || !(metaRow.textContent || "").includes("市況日付")) {
+      metaRow =
+        Array.from(card.children).find(
+          (ch) => ch !== topicEl && !ch.contains(topicEl) && (ch.textContent || "").includes("市況日付")
+        ) || null;
+    }
+    if (!metaRow) return;
+
+    const allEls = Array.from(metaRow.querySelectorAll("div, span, p, button, a, strong"));
+    const findDeepest = (pred) => {
+      const hits = allEls.filter(pred);
+      return hits.filter((el) => !hits.some((other) => other !== el && el.contains(other)))[0] || null;
+    };
+
+    const dateInner =
+      findDeepest((el) => {
+        const t = (el.textContent || "").replace(/\s+/g, "").trim();
+        return t.includes("市況日付") && /\d{4}[\/\-]\d{2}[\/\-]\d{2}|\d{1,2}[\/\-]\d{1,2}/.test(t);
+      }) || findDeepest((el) => (el.textContent || "").includes("市況日付"));
+
+    const buyInner =
+      findDeepest((el) => {
+        const t = (el.textContent || "").replace(/\s+/g, "").trim();
+        return t.includes("買いどき") && (t.includes("品目") || /\d+\/\d+/.test(t));
+      }) || findDeepest((el) => (el.textContent || "").includes("買いどき"));
+
+    const favInner =
+      findDeepest((el) => {
+        const t = (el.textContent || "").replace(/\s+/g, "").trim();
+        return t.includes("お気に入り") && (/[（(]\d+[）)]/.test(t) || el.tagName === "BUTTON" || el.tagName === "A");
+      }) || findDeepest((el) => (el.textContent || "").includes("お気に入り"));
+
+    if (!dateInner && !buyInner && !favInner) return;
+
+    function climb(el, others) {
+      if (!el) return null;
+      let cur = el;
+      while (cur.parentElement && cur.parentElement !== metaRow) {
+        const parent = cur.parentElement;
+        if (others.some((o) => o && parent.contains(o))) break;
+        cur = parent;
+      }
+      return cur;
+    }
+
+    const dateBox = climb(dateInner, [buyInner, favInner]);
+    const buyBox = climb(buyInner, [dateInner, favInner]);
+    const favBox = climb(favInner, [dateInner, buyInner]);
+
+    const preventWrap = (el, fontSize) => {
+      if (!el) return;
+      el.style.whiteSpace = "nowrap";
+      el.style.wordBreak = "keep-all";
+      if (fontSize) el.style.fontSize = fontSize;
+      el.querySelectorAll("span, strong, b, button, a").forEach((ch) => {
+        ch.style.whiteSpace = "nowrap";
+      });
+    };
+
+    preventWrap(dateBox, "12px");
+    if (dateBox) {
+      dateBox.style.display = "flex";
+      dateBox.style.alignItems = "center";
+      dateBox.style.lineHeight = "1.4";
+      dateBox.style.maxWidth = "none";
+    }
+
+    preventWrap(buyBox, "11.5px");
+    if (buyBox) {
+      buyBox.style.display = "inline-flex";
+      buyBox.style.alignItems = "center";
+      buyBox.style.padding = "3px 10px";
+      buyBox.style.lineHeight = "1.4";
+      buyBox.style.flex = "0 0 auto";
+      buyBox.style.maxWidth = "none";
+    }
+
+    preventWrap(favBox, "11.5px");
+    if (favBox) {
+      favBox.style.display = "inline-flex";
+      favBox.style.alignItems = "center";
+      favBox.style.lineHeight = "1.4";
+      favBox.style.flex = "0 0 auto";
+      favBox.style.maxWidth = "none";
+    }
+
+    if (dateBox && buyBox && favBox) {
+      if (
+        dateBox.parentElement === metaRow &&
+        buyBox.parentElement === favBox.parentElement &&
+        buyBox.parentElement !== metaRow
+      ) {
+        const secondRow = buyBox.parentElement;
+        metaRow.style.display = "flex";
+        metaRow.style.flexDirection = "column";
+        metaRow.style.alignItems = "stretch";
+        metaRow.style.gap = "7px";
+        dateBox.style.order = "1";
+        secondRow.style.order = "2";
+        secondRow.style.display = "flex";
+        secondRow.style.alignItems = "center";
+        secondRow.style.justifyContent = "space-between";
+        secondRow.style.gap = "8px";
+        secondRow.style.flexWrap = "nowrap";
+        secondRow.style.width = "100%";
+      } else {
+        [dateBox, buyBox, favBox].forEach((box) => {
+          let p = box.parentElement;
+          while (p && p !== metaRow) {
+            p.style.display = "contents";
+            p = p.parentElement;
+          }
+        });
+        metaRow.style.display = "flex";
+        metaRow.style.flexWrap = "wrap";
+        metaRow.style.alignItems = "center";
+        metaRow.style.justifyContent = "space-between";
+        metaRow.style.gap = "7px 10px";
+        dateBox.style.flex = "1 0 100%";
+        dateBox.style.order = "1";
+        buyBox.style.order = "2";
+        favBox.style.order = "3";
+      }
+      metaRow.style.marginBottom = "2px";
+    }
+  }
 
   function applyOnionVisual(container) {
     const svgs = container.querySelectorAll("svg");
@@ -1840,7 +2181,6 @@
       const t = (el.textContent || "").replace(/\s+/g, " ").trim();
       if (!t || t.length > 34) continue;
       if (HARD_STOP_RE.test(t)) return true;
-      // 「1人前目安 約¥150 (前週比 約¥15 おトク)」のようなレシピ価格目安行は停止対象にしない
       if (SOFT_STOP_RE.test(t) && !/1人前目安|おトク|お得|約\s*[¥￥]/.test(t) && !el.closest("button, a")) {
         return true;
       }
@@ -1998,7 +2338,6 @@
         seen.add(el);
         rawClickables.push(el);
       });
-      // root自体がbutton/aのケースにも対応
       if (
         root.matches &&
         root.matches('button, a, [onclick], [role="button"], .cursor-pointer, [data-recipe-id], [data-recipe]') &&
@@ -2037,7 +2376,6 @@
       }
     });
 
-    // 見出しなしで下に残ってしまったレシピ提案ボタン（「1人前目安…」など）も確実に回収・非表示化
     const existingSet = new Set(hideEls);
     const appTitles = getAllAppRecipeTitles();
     const orphanCandidates = Array.from(
@@ -2089,7 +2427,6 @@
       }
     });
 
-    // 非表示化したボタンの親コンテナが空枠だけになる場合、余白ごと非表示にする
     const checkedParents = new Set();
     hideEls.slice().forEach((el) => {
       let parent = el.parentElement;
@@ -2203,7 +2540,6 @@
       return hit ? hit[1] : "";
     }
 
-    // 1. 元の詳細画面にあったレシピ（1人前目安などのコスト情報・詳細クリック付き）を最優先で先頭に配置
     if (nativeInfo && nativeInfo.recipes.length > 0) {
       nativeInfo.recipes.forEach((nr) => {
         items.push({
@@ -2215,7 +2551,6 @@
       });
     }
 
-    // 2. #recipes-grid 側で見つかり、まだ入っていない詳細レシピを追加
     collectAppRecipes(rawName, key).forEach((ar) => {
       if (!items.some((x) => isSameRecipeTitle(x.title, ar.title))) {
         items.push({
@@ -2227,7 +2562,6 @@
       }
     });
 
-    // 3. 定番おすすめレシピ辞書（重複しないものを追加）
     curated.forEach((pair) => {
       if (!items.some((x) => isSameRecipeTitle(x.title, pair[0]))) {
         items.push({
@@ -2400,7 +2734,6 @@
       return;
     }
 
-    // 差し替え前に前回の追加要素と非表示状態をリセット
     panel.querySelectorAll("[data-shunka-tips-panel='1'], [data-shunka-recipe-panel='1']").forEach((el) => el.remove());
     panel.querySelectorAll("[data-shunka-orig-advice='1']").forEach((el) => {
       el.style.display = "";
@@ -2411,7 +2744,6 @@
       delete el.dataset.shunkaOrigRecipes;
     });
 
-    // 元のレシピ提案枠（重複ボタン・空枠含む）を統合先へ集約するため非表示にする
     if (nativeInfo) {
       nativeInfo.els.forEach((el) => {
         el.style.display = "none";
@@ -2468,7 +2800,13 @@
     // 1. 「平年比」などの文言を「前週比」へ一括置換
     replaceWordings();
 
-    // 2. 検索欄とスコープボタンの表記調整
+    // 2. ヘッダー（「12-17 連携済」→「更新」＆タイトル見切れ解消）
+    patchHeader();
+
+    // 3. 市況概況カード上部（市況日付を1行目、買いどき・お気に入りを2行目へ）
+    patchOverviewCardMeta();
+
+    // 4. 検索欄とスコープボタンの表記調整
     document.querySelectorAll("input[placeholder]").forEach((inp) => {
       const ph = inp.getAttribute("placeholder") || "";
       if (ph.includes("105品目")) {
@@ -2481,7 +2819,7 @@
     if (pBtn) pBtn.style.whiteSpace = "nowrap";
     if (aBtn) aBtn.style.whiteSpace = "nowrap";
 
-    // 3. 相場ボードの一覧カード
+    // 5. 相場ボードの一覧カード
     document.querySelectorAll("article").forEach((card) => {
       const h3 = card.querySelector("h3");
       if (!h3) return;
@@ -2496,7 +2834,7 @@
       patchComparisonBadges(card, name);
     });
 
-    // 4. トップの「本日の最注目 買いどき食材」カード
+    // 6. トップの「本日の最注目 買いどき食材」カード
     const bestCard = document.getElementById("summary-best-card");
     const bestName = document.getElementById("summary-best-name");
     if (bestCard && bestName) {
@@ -2512,7 +2850,7 @@
       patchComparisonBadges(bestCard, cleanBest);
     }
 
-    // 5. 詳細モーダル・PC詳細パネル（目利き・保存の別枠化 ＆ レシピ統合・重複削除）
+    // 7. 詳細モーダル・PC詳細パネル（目利き・保存の別枠化 ＆ レシピ統合・重複削除）
     ["detail-modal-body", "desktop-inspector-body"].forEach((id) => {
       const panel = document.getElementById(id);
       if (!panel) return;
@@ -2530,7 +2868,7 @@
       patchDetailTipsAndRecipes(panel, name);
     });
 
-    // 6. 買い物・仕入れメモ内の行
+    // 8. 買い物・仕入れメモ内の行
     const memoBody = document.getElementById("memo-list-body");
     if (memoBody) {
       memoBody.querySelectorAll(":scope > div").forEach((row) => {
@@ -2548,7 +2886,7 @@
       });
     }
 
-    // 7. レシピ画面の食材バッジ表記統一
+    // 9. レシピ画面の食材バッジ表記統一
     ["recipes-grid", "recipe-modal-body"].forEach((id) => {
       const area = document.getElementById(id);
       if (!area) return;
@@ -2582,4 +2920,5 @@
   } else {
     runPatch();
   }
+  window.addEventListener("resize", runPatch);
 })();
