@@ -154,6 +154,8 @@ ITEM_ALIASES = {
     "アボカド": "アボカド",
     "ブリ": "ぶり",
     "ワラサ": "ぶり",
+    "寒ぶり": "ぶり",
+    "寒ブリ": "ぶり",
     "カンパチ": "かんぱち",
     "ヒラマサ": "ひらまさ",
     "サケ": "サーモン",
@@ -265,40 +267,6 @@ EXCLUDE_PATTERNS = re.compile(
     r"|(?:合計|小計|総計|計（|計\()"
 )
 
-# 東京都中央卸売市場の年間基準卸売価格（円/kg）
-NORMAL_PRICES_PER_KG = {
-    "キャベツ": 135, "だいこん": 125, "はくさい": 120, "トマト": 470,
-    "ミニトマト": 780, "レタス": 270, "ほうれんそう": 620, "ねぎ": 390,
-    "たまねぎ": 150, "じゃがいも": 170, "にんじん": 165, "きゅうり": 370,
-    "なす": 380, "ピーマン": 460, "ブロッコリー": 460, "こまつな": 420,
-    "ごぼう": 340, "さといも": 350, "さつまいも": 295, "れんこん": 560,
-    "かぼちゃ": 235, "アスパラガス": 960, "セロリ": 300, "しいたけ": 900,
-    "えのきたけ": 265, "ぶなしめじ": 320, "まいたけ": 560, "エリンギ": 480,
-    "もやし": 92, "みかん": 330, "りんご": 380, "いちご": 1600,
-    "バナナ": 215, "キウイ": 540, "ぶり": 1250, "サーモン": 1580,
-    "まだい": 1280, "するめいか": 860, "たこ": 1620, "さば": 520,
-    "あじ": 680, "さんま": 760, "いわし": 370, "かつお": 980,
-    "本まぐろ": 3850, "めばちまぐろ": 2080, "キハダ": 1550, "ほたて": 1080,
-    "あさり": 780, "かき": 1520, "えび": 1520, "甘えび": 1600,
-    "たら": 640, "さわら": 1180, "きんめだい": 2050, "ひらめ": 2100,
-    "かれい": 860, "しらす": 1320, "豚ロース": 1180, "豚バラ": 1120,
-    "豚もも": 860, "豚ひれ": 1380, "豚肩ロース": 1150, "豚うで": 820,
-    "牛ロース": 3400, "牛バラ": 2100, "牛もも": 2450, "牛切り落とし": 1850,
-    "鶏もも肉": 780, "鶏むね肉": 460, "ささみ": 680, "手羽先": 540,
-    "合いびき肉": 980,
-}
-
-WINTER_SEASONAL_VEG = {
-    "キャベツ", "はくさい", "だいこん", "ほうれんそう", "こまつな",
-    "みずな", "しゅんぎく", "ブロッコリー", "カリフラワー", "ねぎ",
-    "かぶ", "ごぼう", "れんこん", "さといも", "たまねぎ",
-}
-
-SUMMER_SEASONAL_VEG = {
-    "トマト", "ミニトマト", "きゅうり", "なす", "ピーマン",
-    "オクラ", "とうもろこし", "えだまめ", "かぼちゃ", "ズッキーニ",
-}
-
 DEFAULT_MEAT_CUTS = [
     {"name": "豚ロース", "high": 1280, "mid": 1140, "low": 980},
     {"name": "豚バラ", "high": 1220, "mid": 1090, "low": 940},
@@ -316,24 +284,6 @@ DEFAULT_MEAT_CUTS = [
     {"name": "手羽先", "high": 600, "mid": 520, "low": 450},
     {"name": "合いびき肉", "high": 1080, "mid": 950, "low": 820},
 ]
-
-
-def get_seasonal_normal_price(name: str, month: int) -> int | None:
-    base = NORMAL_PRICES_PER_KG.get(name)
-    if base is None:
-        return None
-    factor = 1.0
-    if name in WINTER_SEASONAL_VEG:
-        if month in (12, 1, 2):
-            factor = 0.82
-        elif month in (7, 8, 9):
-            factor = 1.18
-    elif name in SUMMER_SEASONAL_VEG:
-        if month in (12, 1, 2):
-            factor = 1.18
-        elif month in (6, 7, 8, 9):
-            factor = 0.84
-    return round(base * factor)
 
 
 class SimpleTableParser(HTMLParser):
@@ -706,7 +656,7 @@ def fetch_shibaura_meat_cuts(ym: str, ymd: str, best_lots: dict[str, dict]) -> b
 
 def load_history() -> dict:
     if not os.path.exists(HISTORY_FILE):
-        return {"records": {}}
+        return {"records": {}, "monthly_averages": {}}
     with open(HISTORY_FILE, "r", encoding="utf-8") as f:
         return json.load(f)
 
@@ -714,6 +664,32 @@ def load_history() -> dict:
 def save_json(filepath: str, data: dict) -> None:
     with open(filepath, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
+
+
+def update_monthly_averages(history: dict, sorted_dates: list[str], chosen_iso: str) -> None:
+    records = history.get("records", {})
+    monthly_averages = history.setdefault("monthly_averages", {})
+    current_ym = chosen_iso[:7]
+    is_rolling = len(sorted_dates) >= MAX_HISTORY_DAYS
+
+    for ym in sorted({d[:7] for d in sorted_dates}):
+        # 90日枠から押し出されて欠けやすい過去月は、すでに保存済みなら保持する
+        if is_rolling and ym < current_ym and ym in monthly_averages:
+            continue
+        month_dates = [d for d in sorted_dates if d.startswith(ym)]
+        item_prices: dict[str, list[int]] = {}
+        for d in month_dates:
+            for name, entry in records[d].items():
+                mid = entry.get("mid")
+                if isinstance(mid, (int, float)) and mid > 0:
+                    item_prices.setdefault(name, []).append(int(mid))
+        monthly_averages[ym] = {
+            name: {
+                "avg_mid": round(sum(vals) / len(vals)),
+                "days": len(vals),
+            }
+            for name, vals in item_prices.items()
+        }
 
 
 def update_pipeline() -> None:
@@ -777,15 +753,20 @@ def update_pipeline() -> None:
             del records[old_date]
         sorted_dates = sorted(records.keys())
 
+    # 将来の前年同月比向けに月別平均を長期保存
+    update_monthly_averages(history, sorted_dates, chosen_iso)
     save_json(HISTORY_FILE, history)
 
-    chosen_month = int(chosen_iso.split("-")[1])
+    chosen_dt = datetime.strptime(chosen_iso, "%Y-%m-%d").date()
     summary_items = []
+    week_matched_count = 0
+
     for name, current in best_lots.items():
         current_mid = current["mid"]
         item_dates = [d for d in sorted_dates if name in records[d]]
         past_dates = [d for d in item_dates if d < chosen_iso]
 
+        # 前日比（直近の開場日との実測比較）
         if past_dates:
             prev_date = past_dates[-1]
             prev_mid = records[prev_date][name]["mid"]
@@ -797,20 +778,28 @@ def update_pipeline() -> None:
             diff_prev_yen = 0
             diff_prev_pct = 0.0
 
-        seasonal_normal = get_seasonal_normal_price(name, chosen_month)
-        if seasonal_normal is not None:
-            normal_mid = seasonal_normal
-            normal_basis = "seasonal_baseline"
-        elif past_dates:
-            past_mids = [records[d][name]["mid"] for d in past_dates]
-            normal_mid = round(sum(past_mids) / len(past_mids))
-            normal_basis = "rolling_avg"
-        else:
-            normal_mid = current_mid
-            normal_basis = "initial_day"
+        # 前週比（5〜10日前のうち7日前に最も近い開場日との実測比較）
+        week_candidates = []
+        for d in past_dates:
+            d_dt = datetime.strptime(d, "%Y-%m-%d").date()
+            days_ago = (chosen_dt - d_dt).days
+            if 5 <= days_ago <= 10:
+                week_candidates.append((abs(days_ago - 7), d))
 
-        diff_normal_yen = current_mid - normal_mid
-        diff_normal_pct = round((diff_normal_yen / normal_mid) * 100, 1) if normal_mid else 0.0
+        if week_candidates:
+            week_candidates.sort(key=lambda x: (x[0], x[1]))
+            week_date = week_candidates[0][1]
+            week_mid = records[week_date][name]["mid"]
+            diff_week_yen = current_mid - week_mid
+            diff_week_pct = round((diff_week_yen / week_mid) * 100, 1) if week_mid else 0.0
+            week_basis = "prev_week"
+            week_matched_count += 1
+        else:
+            week_date = None
+            week_mid = None
+            diff_week_yen = 0
+            diff_week_pct = 0.0
+            week_basis = "insufficient_data"
 
         chart_series = [
             {
@@ -819,7 +808,7 @@ def update_pipeline() -> None:
                 "high": records[d][name]["high"],
                 "low": records[d][name]["low"],
             }
-            for d in item_dates
+            for d in item_dates[-MAX_HISTORY_DAYS:]
         ]
 
         summary_items.append(
@@ -840,11 +829,20 @@ def update_pipeline() -> None:
                     "diff_yen": diff_prev_yen,
                     "diff_pct": diff_prev_pct,
                 },
+                "week_comparison": {
+                    "ref_date": week_date,
+                    "ref_mid": week_mid,
+                    "basis": week_basis,
+                    "diff_yen": diff_week_yen,
+                    "diff_pct": diff_week_pct,
+                },
+                # 既存の index.html が参照する normal_comparison にも実測の前週比を割り当てる
                 "normal_comparison": {
-                    "normal_mid": normal_mid,
-                    "basis": normal_basis,
-                    "diff_yen": diff_normal_yen,
-                    "diff_pct": diff_normal_pct,
+                    "normal_mid": week_mid if week_mid is not None else current_mid,
+                    "basis": week_basis,
+                    "ref_date": week_date,
+                    "diff_yen": diff_week_yen,
+                    "diff_pct": diff_week_pct,
                 },
                 "history_90d": chart_series,
             }
@@ -858,7 +856,10 @@ def update_pipeline() -> None:
         "items": summary_items,
     }
     save_json(OUTPUT_FILE, market_output)
-    print(f"[{chosen_iso}] {OUTPUT_FILE} を出力しました（全登録品目数: {len(summary_items)}件）。")
+    print(
+        f"[{chosen_iso}] {OUTPUT_FILE} を出力しました"
+        f"（全登録品目数: {len(summary_items)}件 / 前週比算出済み: {week_matched_count}件）。"
+    )
 
 
 if __name__ == "__main__":
