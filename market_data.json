@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17 16:29 JST",
+  "updated_at": "2026-12-17 20:14 JST",
   "market_date": "2026-12-17",
   "source": "東京都中央卸売市場日報（大田市場（青果）・豊洲市場（青果）・豊洲市場（水産）・大田市場（水産）・食肉（部位別基準））",
   "items": [
@@ -20,11 +20,19 @@
         "diff_yen": 5,
         "diff_pct": 5.3
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 102,
-        "basis": "seasonal_baseline",
-        "diff_yen": -3,
-        "diff_pct": -2.9
+        "normal_mid": 99,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -58,11 +66,19 @@
         "diff_yen": -12,
         "diff_pct": -8.6
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 139,
-        "basis": "rolling_avg",
-        "diff_yen": -12,
-        "diff_pct": -8.6
+        "normal_mid": 127,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -96,11 +112,19 @@
         "diff_yen": -19,
         "diff_pct": -10.6
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 165,
-        "basis": "seasonal_baseline",
-        "diff_yen": -5,
-        "diff_pct": -3.0
+        "normal_mid": 160,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -134,11 +158,19 @@
         "diff_yen": 48,
         "diff_pct": 15.2
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 279,
-        "basis": "seasonal_baseline",
-        "diff_yen": 84,
-        "diff_pct": 30.1
+        "normal_mid": 363,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -172,11 +204,19 @@
         "diff_yen": -9,
         "diff_pct": -2.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 459,
-        "basis": "seasonal_baseline",
-        "diff_yen": -12,
-        "diff_pct": -2.6
+        "normal_mid": 447,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -210,11 +250,19 @@
         "diff_yen": -16,
         "diff_pct": -19.3
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 111,
-        "basis": "seasonal_baseline",
-        "diff_yen": -44,
-        "diff_pct": -39.6
+        "normal_mid": 67,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -248,11 +296,19 @@
         "diff_yen": -13,
         "diff_pct": -6.5
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 270,
-        "basis": "seasonal_baseline",
-        "diff_yen": -84,
-        "diff_pct": -31.1
+        "normal_mid": 186,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -286,11 +342,19 @@
         "diff_yen": 2,
         "diff_pct": 2.6
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 98,
-        "basis": "seasonal_baseline",
-        "diff_yen": -19,
-        "diff_pct": -19.4
+        "normal_mid": 79,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -324,11 +388,19 @@
         "diff_yen": -35,
         "diff_pct": -8.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 344,
-        "basis": "seasonal_baseline",
-        "diff_yen": 56,
-        "diff_pct": 16.3
+        "normal_mid": 400,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -362,11 +434,19 @@
         "diff_yen": 50,
         "diff_pct": 9.1
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 508,
-        "basis": "seasonal_baseline",
-        "diff_yen": 94,
-        "diff_pct": 18.5
+        "normal_mid": 602,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -400,11 +480,19 @@
         "diff_yen": -12,
         "diff_pct": -3.5
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 320,
-        "basis": "seasonal_baseline",
-        "diff_yen": 15,
-        "diff_pct": 4.7
+        "normal_mid": 335,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -438,11 +526,19 @@
         "diff_yen": -67,
         "diff_pct": -8.9
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 752,
-        "basis": "rolling_avg",
-        "diff_yen": -67,
-        "diff_pct": -8.9
+        "normal_mid": 685,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -476,11 +572,19 @@
         "diff_yen": -6,
         "diff_pct": -2.1
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 300,
-        "basis": "seasonal_baseline",
-        "diff_yen": -19,
-        "diff_pct": -6.3
+        "normal_mid": 281,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -514,11 +618,19 @@
         "diff_yen": 2,
         "diff_pct": 0.5
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 377,
-        "basis": "seasonal_baseline",
-        "diff_yen": 43,
-        "diff_pct": 11.4
+        "normal_mid": 420,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -552,11 +664,19 @@
         "diff_yen": 111,
         "diff_pct": 15.8
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 437,
-        "basis": "seasonal_baseline",
-        "diff_yen": 378,
-        "diff_pct": 86.5
+        "normal_mid": 815,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -590,11 +710,19 @@
         "diff_yen": 24,
         "diff_pct": 10.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 277,
-        "basis": "seasonal_baseline",
-        "diff_yen": -12,
-        "diff_pct": -4.3
+        "normal_mid": 265,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -628,11 +756,19 @@
         "diff_yen": 39,
         "diff_pct": 6.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 448,
-        "basis": "seasonal_baseline",
-        "diff_yen": 244,
-        "diff_pct": 54.5
+        "normal_mid": 692,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -666,11 +802,19 @@
         "diff_yen": 1,
         "diff_pct": 0.2
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 555,
-        "basis": "seasonal_baseline",
-        "diff_yen": -85,
-        "diff_pct": -15.3
+        "normal_mid": 470,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -704,11 +848,19 @@
         "diff_yen": 15,
         "diff_pct": 2.5
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 920,
-        "basis": "seasonal_baseline",
-        "diff_yen": -294,
-        "diff_pct": -32.0
+        "normal_mid": 626,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -742,11 +894,19 @@
         "diff_yen": 14,
         "diff_pct": 1.9
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 543,
-        "basis": "seasonal_baseline",
-        "diff_yen": 202,
-        "diff_pct": 37.2
+        "normal_mid": 745,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -780,11 +940,19 @@
         "diff_yen": 22,
         "diff_pct": 11.2
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 170,
-        "basis": "seasonal_baseline",
-        "diff_yen": 48,
-        "diff_pct": 28.2
+        "normal_mid": 218,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -818,11 +986,19 @@
         "diff_yen": 40,
         "diff_pct": 14.6
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 295,
-        "basis": "seasonal_baseline",
-        "diff_yen": 19,
-        "diff_pct": 6.4
+        "normal_mid": 314,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -856,11 +1032,19 @@
         "diff_yen": -38,
         "diff_pct": -9.1
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 287,
-        "basis": "seasonal_baseline",
-        "diff_yen": 93,
-        "diff_pct": 32.4
+        "normal_mid": 380,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -894,11 +1078,19 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 123,
-        "basis": "seasonal_baseline",
-        "diff_yen": -36,
-        "diff_pct": -29.3
+        "normal_mid": 87,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -932,11 +1124,19 @@
         "diff_yen": -115,
         "diff_pct": -8.1
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 1415,
-        "basis": "rolling_avg",
-        "diff_yen": -115,
-        "diff_pct": -8.1
+        "normal_mid": 1300,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -970,11 +1170,19 @@
         "diff_yen": -17,
         "diff_pct": -3.8
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 330,
-        "basis": "seasonal_baseline",
-        "diff_yen": 96,
-        "diff_pct": 29.1
+        "normal_mid": 426,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -1008,11 +1216,19 @@
         "diff_yen": 11,
         "diff_pct": 1.1
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 972,
-        "basis": "rolling_avg",
-        "diff_yen": 11,
-        "diff_pct": 1.1
+        "normal_mid": 983,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -1046,11 +1262,19 @@
         "diff_yen": 46,
         "diff_pct": 9.8
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 380,
-        "basis": "seasonal_baseline",
-        "diff_yen": 136,
-        "diff_pct": 35.8
+        "normal_mid": 516,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -1084,11 +1308,19 @@
         "diff_yen": -33,
         "diff_pct": -9.5
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 346,
-        "basis": "rolling_avg",
-        "diff_yen": -33,
-        "diff_pct": -9.5
+        "normal_mid": 313,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -1122,11 +1354,19 @@
         "diff_yen": -220,
         "diff_pct": -27.3
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 806,
-        "basis": "rolling_avg",
-        "diff_yen": -220,
-        "diff_pct": -27.3
+        "normal_mid": 586,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -1160,11 +1400,19 @@
         "diff_yen": -6,
         "diff_pct": -0.3
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 1600,
-        "basis": "seasonal_baseline",
-        "diff_yen": 744,
-        "diff_pct": 46.5
+        "normal_mid": 2344,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -1198,11 +1446,19 @@
         "diff_yen": 372,
         "diff_pct": 20.1
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 1850,
-        "basis": "rolling_avg",
-        "diff_yen": 372,
-        "diff_pct": 20.1
+        "normal_mid": 2222,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -1236,11 +1492,19 @@
         "diff_yen": 39,
         "diff_pct": 5.2
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 540,
-        "basis": "seasonal_baseline",
-        "diff_yen": 249,
-        "diff_pct": 46.1
+        "normal_mid": 789,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -1274,11 +1538,19 @@
         "diff_yen": 366,
         "diff_pct": 12.3
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 2987,
-        "basis": "rolling_avg",
-        "diff_yen": 366,
-        "diff_pct": 12.3
+        "normal_mid": 3353,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -1312,11 +1584,19 @@
         "diff_yen": 1311,
         "diff_pct": 33.3
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 3941,
-        "basis": "rolling_avg",
-        "diff_yen": 1311,
-        "diff_pct": 33.3
+        "normal_mid": 5252,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -1350,11 +1630,19 @@
         "diff_yen": -54,
         "diff_pct": -3.9
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 1550,
-        "basis": "seasonal_baseline",
-        "diff_yen": -211,
-        "diff_pct": -13.6
+        "normal_mid": 1339,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -1388,11 +1676,19 @@
         "diff_yen": 18,
         "diff_pct": 1.1
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 1569,
-        "basis": "rolling_avg",
-        "diff_yen": 18,
-        "diff_pct": 1.1
+        "normal_mid": 1587,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -1426,11 +1722,19 @@
         "diff_yen": -11,
         "diff_pct": -0.5
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 2101,
-        "basis": "rolling_avg",
-        "diff_yen": -11,
-        "diff_pct": -0.5
+        "normal_mid": 2090,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -1464,11 +1768,19 @@
         "diff_yen": -216,
         "diff_pct": -8.7
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 2484,
-        "basis": "rolling_avg",
-        "diff_yen": -216,
-        "diff_pct": -8.7
+        "normal_mid": 2268,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -1502,11 +1814,19 @@
         "diff_yen": -6,
         "diff_pct": -0.4
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 1688,
-        "basis": "rolling_avg",
-        "diff_yen": -6,
-        "diff_pct": -0.4
+        "normal_mid": 1682,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -1540,9 +1860,17 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
         "normal_mid": 1944,
-        "basis": "rolling_avg",
+        "basis": "insufficient_data",
+        "ref_date": null,
         "diff_yen": 0,
         "diff_pct": 0.0
       },
@@ -1578,11 +1906,19 @@
         "diff_yen": 810,
         "diff_pct": 7.7
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 10530,
-        "basis": "rolling_avg",
-        "diff_yen": 810,
-        "diff_pct": 7.7
+        "normal_mid": 11340,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -1616,11 +1952,19 @@
         "diff_yen": 1594,
         "diff_pct": 161.8
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 985,
-        "basis": "rolling_avg",
-        "diff_yen": 1594,
-        "diff_pct": 161.8
+        "normal_mid": 2579,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -1654,11 +1998,19 @@
         "diff_yen": -108,
         "diff_pct": -4.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 1280,
-        "basis": "seasonal_baseline",
-        "diff_yen": 1311,
-        "diff_pct": 102.4
+        "normal_mid": 2591,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -1692,11 +2044,19 @@
         "diff_yen": 1281,
         "diff_pct": 47.3
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 2050,
-        "basis": "seasonal_baseline",
-        "diff_yen": 1942,
-        "diff_pct": 94.7
+        "normal_mid": 3992,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -1730,11 +2090,19 @@
         "diff_yen": -1890,
         "diff_pct": -25.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 7560,
-        "basis": "rolling_avg",
-        "diff_yen": -1890,
-        "diff_pct": -25.0
+        "normal_mid": 5670,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -1768,11 +2136,19 @@
         "diff_yen": 216,
         "diff_pct": 11.1
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 1250,
-        "basis": "seasonal_baseline",
-        "diff_yen": 910,
-        "diff_pct": 72.8
+        "normal_mid": 2160,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -1806,11 +2182,19 @@
         "diff_yen": 54,
         "diff_pct": 8.3
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 648,
-        "basis": "rolling_avg",
-        "diff_yen": 54,
-        "diff_pct": 8.3
+        "normal_mid": 702,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -1844,11 +2228,19 @@
         "diff_yen": -4,
         "diff_pct": -0.2
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 1743,
-        "basis": "rolling_avg",
-        "diff_yen": -4,
-        "diff_pct": -0.2
+        "normal_mid": 1739,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -1882,11 +2274,19 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 2100,
-        "basis": "seasonal_baseline",
-        "diff_yen": 330,
-        "diff_pct": 15.7
+        "normal_mid": 2430,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -1920,11 +2320,19 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 860,
-        "basis": "seasonal_baseline",
-        "diff_yen": -211,
-        "diff_pct": -24.5
+        "normal_mid": 649,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -1958,11 +2366,19 @@
         "diff_yen": 108,
         "diff_pct": 16.6
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 680,
-        "basis": "seasonal_baseline",
-        "diff_yen": 77,
-        "diff_pct": 11.3
+        "normal_mid": 757,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -1996,11 +2412,19 @@
         "diff_yen": -52,
         "diff_pct": -6.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 520,
-        "basis": "seasonal_baseline",
-        "diff_yen": 295,
-        "diff_pct": 56.7
+        "normal_mid": 815,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -2034,11 +2458,19 @@
         "diff_yen": -422,
         "diff_pct": -19.6
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 980,
-        "basis": "seasonal_baseline",
-        "diff_yen": 755,
-        "diff_pct": 77.0
+        "normal_mid": 1735,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -2072,11 +2504,19 @@
         "diff_yen": -54,
         "diff_pct": -7.7
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 370,
-        "basis": "seasonal_baseline",
-        "diff_yen": 279,
-        "diff_pct": 75.4
+        "normal_mid": 649,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -2110,11 +2550,19 @@
         "diff_yen": 108,
         "diff_pct": 18.2
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 594,
-        "basis": "rolling_avg",
-        "diff_yen": 108,
-        "diff_pct": 18.2
+        "normal_mid": 702,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -2148,11 +2596,19 @@
         "diff_yen": -474,
         "diff_pct": -35.4
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 760,
-        "basis": "seasonal_baseline",
-        "diff_yen": 104,
-        "diff_pct": 13.7
+        "normal_mid": 864,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -2186,11 +2642,19 @@
         "diff_yen": 119,
         "diff_pct": 9.3
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 860,
-        "basis": "seasonal_baseline",
-        "diff_yen": 542,
-        "diff_pct": 63.0
+        "normal_mid": 1402,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -2224,11 +2688,19 @@
         "diff_yen": -378,
         "diff_pct": -21.2
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 1782,
-        "basis": "rolling_avg",
-        "diff_yen": -378,
-        "diff_pct": -21.2
+        "normal_mid": 1404,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -2262,9 +2734,17 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
         "normal_mid": 3690,
-        "basis": "rolling_avg",
+        "basis": "insufficient_data",
+        "ref_date": null,
         "diff_yen": 0,
         "diff_pct": 0.0
       },
@@ -2300,9 +2780,17 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
         "normal_mid": 972,
-        "basis": "rolling_avg",
+        "basis": "insufficient_data",
+        "ref_date": null,
         "diff_yen": 0,
         "diff_pct": 0.0
       },
@@ -2338,11 +2826,19 @@
         "diff_yen": 270,
         "diff_pct": 20.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 1350,
-        "basis": "rolling_avg",
-        "diff_yen": 270,
-        "diff_pct": 20.0
+        "normal_mid": 1620,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -2376,11 +2872,19 @@
         "diff_yen": 594,
         "diff_pct": 44.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 1350,
-        "basis": "rolling_avg",
-        "diff_yen": 594,
-        "diff_pct": 44.0
+        "normal_mid": 1944,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -2414,11 +2918,19 @@
         "diff_yen": -54,
         "diff_pct": -1.8
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 1180,
-        "basis": "seasonal_baseline",
-        "diff_yen": 1777,
-        "diff_pct": 150.6
+        "normal_mid": 2957,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -2452,11 +2964,19 @@
         "diff_yen": -4860,
         "diff_pct": -64.3
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 7560,
-        "basis": "rolling_avg",
-        "diff_yen": -4860,
-        "diff_pct": -64.3
+        "normal_mid": 2700,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -2490,11 +3010,19 @@
         "diff_yen": -162,
         "diff_pct": -13.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 1242,
-        "basis": "rolling_avg",
-        "diff_yen": -162,
-        "diff_pct": -13.0
+        "normal_mid": 1080,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -2528,9 +3056,17 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
         "normal_mid": 2052,
-        "basis": "initial_day",
+        "basis": "insufficient_data",
+        "ref_date": null,
         "diff_yen": 0,
         "diff_pct": 0.0
       },
@@ -2560,11 +3096,19 @@
         "diff_yen": -1660,
         "diff_pct": -51.3
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 3233,
-        "basis": "rolling_avg",
-        "diff_yen": -1660,
-        "diff_pct": -51.3
+        "normal_mid": 1573,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -2598,11 +3142,19 @@
         "diff_yen": 270,
         "diff_pct": 13.5
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 1998,
-        "basis": "rolling_avg",
-        "diff_yen": 270,
-        "diff_pct": 13.5
+        "normal_mid": 2268,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -2636,11 +3188,19 @@
         "diff_yen": -2970,
         "diff_pct": -45.8
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 6480,
-        "basis": "rolling_avg",
-        "diff_yen": -2970,
-        "diff_pct": -45.8
+        "normal_mid": 3510,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -2674,11 +3234,19 @@
         "diff_yen": -1080,
         "diff_pct": -28.6
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 3780,
-        "basis": "rolling_avg",
-        "diff_yen": -1080,
-        "diff_pct": -28.6
+        "normal_mid": 2700,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -2712,11 +3280,19 @@
         "diff_yen": -462,
         "diff_pct": -24.6
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 1875,
-        "basis": "rolling_avg",
-        "diff_yen": -462,
-        "diff_pct": -24.6
+        "normal_mid": 1413,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -2750,9 +3326,17 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
         "normal_mid": 1188,
-        "basis": "rolling_avg",
+        "basis": "insufficient_data",
+        "ref_date": null,
         "diff_yen": 0,
         "diff_pct": 0.0
       },
@@ -2788,11 +3372,19 @@
         "diff_yen": 282,
         "diff_pct": 7.7
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 3675,
-        "basis": "rolling_avg",
-        "diff_yen": 282,
-        "diff_pct": 7.7
+        "normal_mid": 3957,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -2826,9 +3418,17 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
         "normal_mid": 5940,
-        "basis": "rolling_avg",
+        "basis": "insufficient_data",
+        "ref_date": null,
         "diff_yen": 0,
         "diff_pct": 0.0
       },
@@ -2864,11 +3464,19 @@
         "diff_yen": -390,
         "diff_pct": -20.9
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 1863,
-        "basis": "rolling_avg",
-        "diff_yen": -390,
-        "diff_pct": -20.9
+        "normal_mid": 1473,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -2902,11 +3510,19 @@
         "diff_yen": 36,
         "diff_pct": 1.4
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 2631,
-        "basis": "rolling_avg",
-        "diff_yen": 36,
-        "diff_pct": 1.4
+        "normal_mid": 2667,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -2940,11 +3556,19 @@
         "diff_yen": 7,
         "diff_pct": 0.5
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 1394,
-        "basis": "rolling_avg",
-        "diff_yen": 7,
-        "diff_pct": 0.5
+        "normal_mid": 1401,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -2978,9 +3602,17 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
         "normal_mid": 1080,
-        "basis": "rolling_avg",
+        "basis": "insufficient_data",
+        "ref_date": null,
         "diff_yen": 0,
         "diff_pct": 0.0
       },
@@ -3016,10 +3648,18 @@
         "diff_yen": 1,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 2268,
-        "basis": "rolling_avg",
-        "diff_yen": 1,
+        "normal_mid": 2269,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
         "diff_pct": 0.0
       },
       "history_90d": [
@@ -3054,9 +3694,17 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
         "normal_mid": 529,
-        "basis": "rolling_avg",
+        "basis": "insufficient_data",
+        "ref_date": null,
         "diff_yen": 0,
         "diff_pct": 0.0
       },
@@ -3092,11 +3740,19 @@
         "diff_yen": -38,
         "diff_pct": -2.1
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 1805,
-        "basis": "rolling_avg",
-        "diff_yen": -38,
-        "diff_pct": -2.1
+        "normal_mid": 1767,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -3130,9 +3786,17 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
         "normal_mid": 810,
-        "basis": "rolling_avg",
+        "basis": "insufficient_data",
+        "ref_date": null,
         "diff_yen": 0,
         "diff_pct": 0.0
       },
@@ -3168,9 +3832,17 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
         "normal_mid": 1863,
-        "basis": "rolling_avg",
+        "basis": "insufficient_data",
+        "ref_date": null,
         "diff_yen": 0,
         "diff_pct": 0.0
       },
@@ -3206,9 +3878,17 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
         "normal_mid": 2214,
-        "basis": "rolling_avg",
+        "basis": "insufficient_data",
+        "ref_date": null,
         "diff_yen": 0,
         "diff_pct": 0.0
       },
@@ -3244,9 +3924,17 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
         "normal_mid": 3699,
-        "basis": "rolling_avg",
+        "basis": "insufficient_data",
+        "ref_date": null,
         "diff_yen": 0,
         "diff_pct": 0.0
       },
@@ -3282,11 +3970,19 @@
         "diff_yen": 290,
         "diff_pct": 7.9
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 3675,
-        "basis": "rolling_avg",
-        "diff_yen": 290,
-        "diff_pct": 7.9
+        "normal_mid": 3965,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -3320,9 +4016,17 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
         "normal_mid": 3294,
-        "basis": "rolling_avg",
+        "basis": "insufficient_data",
+        "ref_date": null,
         "diff_yen": 0,
         "diff_pct": 0.0
       },
@@ -3358,11 +4062,19 @@
         "diff_yen": 11,
         "diff_pct": 0.4
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 3016,
-        "basis": "rolling_avg",
-        "diff_yen": 11,
-        "diff_pct": 0.4
+        "normal_mid": 3027,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -3396,11 +4108,19 @@
         "diff_yen": 7,
         "diff_pct": 0.1
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 4968,
-        "basis": "rolling_avg",
-        "diff_yen": 7,
-        "diff_pct": 0.1
+        "normal_mid": 4975,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -3434,11 +4154,19 @@
         "diff_yen": 101,
         "diff_pct": 9.7
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 1037,
-        "basis": "rolling_avg",
-        "diff_yen": 101,
-        "diff_pct": 9.7
+        "normal_mid": 1138,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -3472,9 +4200,17 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
         "normal_mid": 2214,
-        "basis": "rolling_avg",
+        "basis": "insufficient_data",
+        "ref_date": null,
         "diff_yen": 0,
         "diff_pct": 0.0
       },
@@ -3510,11 +4246,19 @@
         "diff_yen": -18,
         "diff_pct": -9.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 199,
-        "basis": "rolling_avg",
-        "diff_yen": -18,
-        "diff_pct": -9.0
+        "normal_mid": 181,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -3548,11 +4292,19 @@
         "diff_yen": 3,
         "diff_pct": 0.9
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 335,
-        "basis": "rolling_avg",
-        "diff_yen": 3,
-        "diff_pct": 0.9
+        "normal_mid": 338,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -3586,9 +4338,17 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
         "normal_mid": 259,
-        "basis": "rolling_avg",
+        "basis": "insufficient_data",
+        "ref_date": null,
         "diff_yen": 0,
         "diff_pct": 0.0
       },
@@ -3624,11 +4384,19 @@
         "diff_yen": 2,
         "diff_pct": 0.7
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 294,
-        "basis": "rolling_avg",
-        "diff_yen": 2,
-        "diff_pct": 0.7
+        "normal_mid": 296,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -3662,9 +4430,17 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
         "normal_mid": 8100,
-        "basis": "rolling_avg",
+        "basis": "insufficient_data",
+        "ref_date": null,
         "diff_yen": 0,
         "diff_pct": 0.0
       },
@@ -3700,11 +4476,19 @@
         "diff_yen": 38,
         "diff_pct": 1.2
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 3231,
-        "basis": "rolling_avg",
-        "diff_yen": 38,
-        "diff_pct": 1.2
+        "normal_mid": 3269,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -3738,9 +4522,17 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
         "normal_mid": 113,
-        "basis": "rolling_avg",
+        "basis": "insufficient_data",
+        "ref_date": null,
         "diff_yen": 0,
         "diff_pct": 0.0
       },
@@ -3776,11 +4568,19 @@
         "diff_yen": 12,
         "diff_pct": 0.5
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 2472,
-        "basis": "rolling_avg",
-        "diff_yen": 12,
-        "diff_pct": 0.5
+        "normal_mid": 2484,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -3814,11 +4614,19 @@
         "diff_yen": 1,
         "diff_pct": 0.1
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 1075,
-        "basis": "rolling_avg",
-        "diff_yen": 1,
-        "diff_pct": 0.1
+        "normal_mid": 1076,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -3852,9 +4660,17 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
         "normal_mid": 140,
-        "basis": "rolling_avg",
+        "basis": "insufficient_data",
+        "ref_date": null,
         "diff_yen": 0,
         "diff_pct": 0.0
       },
@@ -3890,9 +4706,17 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
         "normal_mid": 734,
-        "basis": "rolling_avg",
+        "basis": "insufficient_data",
+        "ref_date": null,
         "diff_yen": 0,
         "diff_pct": 0.0
       },
@@ -3928,9 +4752,17 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
         "normal_mid": 6210,
-        "basis": "rolling_avg",
+        "basis": "insufficient_data",
+        "ref_date": null,
         "diff_yen": 0,
         "diff_pct": 0.0
       },
@@ -3966,11 +4798,19 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 1180,
-        "basis": "seasonal_baseline",
-        "diff_yen": -40,
-        "diff_pct": -3.4
+        "normal_mid": 1140,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -4004,11 +4844,19 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 1120,
-        "basis": "seasonal_baseline",
-        "diff_yen": -30,
-        "diff_pct": -2.7
+        "normal_mid": 1090,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -4042,11 +4890,19 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 860,
-        "basis": "seasonal_baseline",
-        "diff_yen": -30,
-        "diff_pct": -3.5
+        "normal_mid": 830,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -4080,11 +4936,19 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 1380,
-        "basis": "seasonal_baseline",
-        "diff_yen": -40,
-        "diff_pct": -2.9
+        "normal_mid": 1340,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -4118,11 +4982,19 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 1150,
-        "basis": "seasonal_baseline",
-        "diff_yen": -30,
-        "diff_pct": -2.6
+        "normal_mid": 1120,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -4156,11 +5028,19 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 820,
-        "basis": "seasonal_baseline",
-        "diff_yen": -30,
-        "diff_pct": -3.7
+        "normal_mid": 790,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -4194,11 +5074,19 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 3400,
-        "basis": "seasonal_baseline",
-        "diff_yen": -80,
-        "diff_pct": -2.4
+        "normal_mid": 3320,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -4232,11 +5120,19 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 2100,
-        "basis": "seasonal_baseline",
-        "diff_yen": -50,
-        "diff_pct": -2.4
+        "normal_mid": 2050,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -4270,11 +5166,19 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 2450,
-        "basis": "seasonal_baseline",
-        "diff_yen": -70,
-        "diff_pct": -2.9
+        "normal_mid": 2380,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -4308,11 +5212,19 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 1850,
-        "basis": "seasonal_baseline",
-        "diff_yen": -60,
-        "diff_pct": -3.2
+        "normal_mid": 1790,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -4346,11 +5258,19 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 780,
-        "basis": "seasonal_baseline",
-        "diff_yen": -30,
-        "diff_pct": -3.8
+        "normal_mid": 750,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -4384,11 +5304,19 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 460,
-        "basis": "seasonal_baseline",
-        "diff_yen": -20,
-        "diff_pct": -4.3
+        "normal_mid": 440,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -4422,11 +5350,19 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 680,
-        "basis": "seasonal_baseline",
-        "diff_yen": -30,
-        "diff_pct": -4.4
+        "normal_mid": 650,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -4460,11 +5396,19 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 540,
-        "basis": "seasonal_baseline",
-        "diff_yen": -20,
-        "diff_pct": -3.7
+        "normal_mid": 520,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
@@ -4498,11 +5442,19 @@
         "diff_yen": 0,
         "diff_pct": 0.0
       },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
       "normal_comparison": {
-        "normal_mid": 980,
-        "basis": "seasonal_baseline",
-        "diff_yen": -30,
-        "diff_pct": -3.1
+        "normal_mid": 950,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "history_90d": [
         {
