@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-18 16:34 JST",
-  "market_date": "2026-12-18",
+  "updated_at": "2026-12-19 16:20 JST",
+  "market_date": "2026-12-19",
   "source": "東京都中央卸売市場日報（大田市場（青果）・豊洲市場（青果）・豊洲市場（水産）・大田市場（水産）・食肉（部位別基準））",
   "items": [
     {
@@ -10,15 +10,15 @@
       "unit": "1kg",
       "origin": "千葉",
       "price": {
-        "high": 150,
-        "mid": 94,
-        "low": 55
+        "high": 140,
+        "mid": 103,
+        "low": 61
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 99,
-        "diff_yen": -5,
-        "diff_pct": -5.1
+        "prev_date": "2026-12-18",
+        "prev_mid": 94,
+        "diff_yen": 9,
+        "diff_pct": 9.6
       },
       "week_comparison": {
         "ref_date": null,
@@ -28,7 +28,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 94,
+        "normal_mid": 103,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -52,6 +52,12 @@
           "mid": 94,
           "high": 150,
           "low": 55
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 103,
+          "high": 140,
+          "low": 61
         }
       ]
     },
@@ -62,15 +68,15 @@
       "unit": "1kg",
       "origin": "千葉",
       "price": {
-        "high": 203,
-        "mid": 132,
-        "low": 79
+        "high": 197,
+        "mid": 121,
+        "low": 69
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 127,
-        "diff_yen": 5,
-        "diff_pct": 3.9
+        "prev_date": "2026-12-18",
+        "prev_mid": 132,
+        "diff_yen": -11,
+        "diff_pct": -8.3
       },
       "week_comparison": {
         "ref_date": null,
@@ -80,7 +86,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 132,
+        "normal_mid": 121,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -104,6 +110,12 @@
           "mid": 132,
           "high": 203,
           "low": 79
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 121,
+          "high": 197,
+          "low": 69
         }
       ]
     },
@@ -114,15 +126,15 @@
       "unit": "1kg",
       "origin": "千葉",
       "price": {
-        "high": 214,
-        "mid": 191,
-        "low": 129
+        "high": 212,
+        "mid": 149,
+        "low": 70
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 160,
-        "diff_yen": 31,
-        "diff_pct": 19.4
+        "prev_date": "2026-12-18",
+        "prev_mid": 191,
+        "diff_yen": -42,
+        "diff_pct": -22.0
       },
       "week_comparison": {
         "ref_date": null,
@@ -132,7 +144,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 191,
+        "normal_mid": 149,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -156,6 +168,12 @@
           "mid": 191,
           "high": 214,
           "low": 129
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 149,
+          "high": 212,
+          "low": 70
         }
       ]
     },
@@ -166,15 +184,15 @@
       "unit": "1kg",
       "origin": "青森",
       "price": {
-        "high": 512,
-        "mid": 384,
-        "low": 238
+        "high": 334,
+        "mid": 240,
+        "low": 185
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 363,
-        "diff_yen": 21,
-        "diff_pct": 5.8
+        "prev_date": "2026-12-18",
+        "prev_mid": 384,
+        "diff_yen": -144,
+        "diff_pct": -37.5
       },
       "week_comparison": {
         "ref_date": null,
@@ -184,7 +202,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 384,
+        "normal_mid": 240,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -208,6 +226,12 @@
           "mid": 384,
           "high": 512,
           "low": 238
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 240,
+          "high": 334,
+          "low": 185
         }
       ]
     },
@@ -218,15 +242,15 @@
       "unit": "1kg",
       "origin": "茨城",
       "price": {
-        "high": 611,
-        "mid": 457,
-        "low": 247
+        "high": 609,
+        "mid": 470,
+        "low": 212
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 447,
-        "diff_yen": 10,
-        "diff_pct": 2.2
+        "prev_date": "2026-12-18",
+        "prev_mid": 457,
+        "diff_yen": 13,
+        "diff_pct": 2.8
       },
       "week_comparison": {
         "ref_date": null,
@@ -236,7 +260,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 457,
+        "normal_mid": 470,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -260,6 +284,12 @@
           "mid": 457,
           "high": 611,
           "low": 247
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 470,
+          "high": 609,
+          "low": 212
         }
       ]
     },
@@ -270,15 +300,15 @@
       "unit": "1kg",
       "origin": "愛知",
       "price": {
-        "high": 135,
-        "mid": 78,
-        "low": 48
+        "high": 120,
+        "mid": 98,
+        "low": 78
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 67,
-        "diff_yen": 11,
-        "diff_pct": 16.4
+        "prev_date": "2026-12-18",
+        "prev_mid": 78,
+        "diff_yen": 20,
+        "diff_pct": 25.6
       },
       "week_comparison": {
         "ref_date": null,
@@ -288,7 +318,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 78,
+        "normal_mid": 98,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -312,6 +342,12 @@
           "mid": 78,
           "high": 135,
           "low": 48
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 98,
+          "high": 120,
+          "low": 78
         }
       ]
     },
@@ -322,15 +358,15 @@
       "unit": "1kg",
       "origin": "静岡",
       "price": {
-        "high": 289,
-        "mid": 187,
-        "low": 109
+        "high": 285,
+        "mid": 192,
+        "low": 91
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 186,
-        "diff_yen": 1,
-        "diff_pct": 0.5
+        "prev_date": "2026-12-18",
+        "prev_mid": 187,
+        "diff_yen": 5,
+        "diff_pct": 2.7
       },
       "week_comparison": {
         "ref_date": null,
@@ -340,7 +376,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 187,
+        "normal_mid": 192,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -364,6 +400,12 @@
           "mid": 187,
           "high": 289,
           "low": 109
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 192,
+          "high": 285,
+          "low": 91
         }
       ]
     },
@@ -374,15 +416,15 @@
       "unit": "1kg",
       "origin": "茨城",
       "price": {
-        "high": 105,
-        "mid": 72,
-        "low": 44
+        "high": 107,
+        "mid": 67,
+        "low": 52
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 79,
-        "diff_yen": -7,
-        "diff_pct": -8.9
+        "prev_date": "2026-12-18",
+        "prev_mid": 72,
+        "diff_yen": -5,
+        "diff_pct": -6.9
       },
       "week_comparison": {
         "ref_date": null,
@@ -392,7 +434,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 72,
+        "normal_mid": 67,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -416,6 +458,12 @@
           "mid": 72,
           "high": 105,
           "low": 44
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 67,
+          "high": 107,
+          "low": 52
         }
       ]
     },
@@ -426,15 +474,15 @@
       "unit": "1kg",
       "origin": "茨城",
       "price": {
-        "high": 469,
-        "mid": 391,
-        "low": 335
+        "high": 477,
+        "mid": 388,
+        "low": 300
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 400,
-        "diff_yen": -9,
-        "diff_pct": -2.2
+        "prev_date": "2026-12-18",
+        "prev_mid": 391,
+        "diff_yen": -3,
+        "diff_pct": -0.8
       },
       "week_comparison": {
         "ref_date": null,
@@ -444,7 +492,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 391,
+        "normal_mid": 388,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -468,6 +516,12 @@
           "mid": 391,
           "high": 469,
           "low": 335
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 388,
+          "high": 477,
+          "low": 300
         }
       ]
     },
@@ -478,15 +532,15 @@
       "unit": "1kg",
       "origin": "群馬",
       "price": {
-        "high": 682,
-        "mid": 537,
-        "low": 425
+        "high": 767,
+        "mid": 582,
+        "low": 413
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 602,
-        "diff_yen": -65,
-        "diff_pct": -10.8
+        "prev_date": "2026-12-18",
+        "prev_mid": 537,
+        "diff_yen": 45,
+        "diff_pct": 8.4
       },
       "week_comparison": {
         "ref_date": null,
@@ -496,7 +550,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 537,
+        "normal_mid": 582,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -520,6 +574,12 @@
           "mid": 537,
           "high": 682,
           "low": 425
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 582,
+          "high": 767,
+          "low": 413
         }
       ]
     },
@@ -530,15 +590,15 @@
       "unit": "1kg",
       "origin": "茨城",
       "price": {
-        "high": 555,
-        "mid": 356,
-        "low": 157
+        "high": 571,
+        "mid": 351,
+        "low": 208
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 335,
-        "diff_yen": 21,
-        "diff_pct": 6.3
+        "prev_date": "2026-12-18",
+        "prev_mid": 356,
+        "diff_yen": -5,
+        "diff_pct": -1.4
       },
       "week_comparison": {
         "ref_date": null,
@@ -548,7 +608,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 356,
+        "normal_mid": 351,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -572,6 +632,12 @@
           "mid": 356,
           "high": 555,
           "low": 157
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 351,
+          "high": 571,
+          "low": 208
         }
       ]
     },
@@ -582,15 +648,15 @@
       "unit": "1kg",
       "origin": "千葉",
       "price": {
-        "high": 923,
-        "mid": 862,
-        "low": 637
+        "high": 952,
+        "mid": 878,
+        "low": 608
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 685,
-        "diff_yen": 177,
-        "diff_pct": 25.8
+        "prev_date": "2026-12-18",
+        "prev_mid": 862,
+        "diff_yen": 16,
+        "diff_pct": 1.9
       },
       "week_comparison": {
         "ref_date": null,
@@ -600,7 +666,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 862,
+        "normal_mid": 878,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -624,6 +690,12 @@
           "mid": 862,
           "high": 923,
           "low": 637
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 878,
+          "high": 952,
+          "low": 608
         }
       ]
     },
@@ -634,15 +706,15 @@
       "unit": "1kg",
       "origin": "静岡",
       "price": {
-        "high": 378,
-        "mid": 275,
-        "low": 209
+        "high": 380,
+        "mid": 264,
+        "low": 205
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 281,
-        "diff_yen": -6,
-        "diff_pct": -2.1
+        "prev_date": "2026-12-18",
+        "prev_mid": 275,
+        "diff_yen": -11,
+        "diff_pct": -4.0
       },
       "week_comparison": {
         "ref_date": null,
@@ -652,7 +724,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 275,
+        "normal_mid": 264,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -676,6 +748,12 @@
           "mid": 275,
           "high": 378,
           "low": 209
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 264,
+          "high": 380,
+          "low": 205
         }
       ]
     },
@@ -686,15 +764,15 @@
       "unit": "1kg",
       "origin": "香川",
       "price": {
-        "high": 504,
-        "mid": 406,
-        "low": 307
+        "high": 502,
+        "mid": 430,
+        "low": 330
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 420,
-        "diff_yen": -14,
-        "diff_pct": -3.3
+        "prev_date": "2026-12-18",
+        "prev_mid": 406,
+        "diff_yen": 24,
+        "diff_pct": 5.9
       },
       "week_comparison": {
         "ref_date": null,
@@ -704,7 +782,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 406,
+        "normal_mid": 430,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -728,6 +806,12 @@
           "mid": 406,
           "high": 504,
           "low": 307
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 430,
+          "high": 502,
+          "low": 330
         }
       ]
     },
@@ -738,15 +822,15 @@
       "unit": "1kg",
       "origin": "宮崎",
       "price": {
-        "high": 1679,
-        "mid": 941,
-        "low": 644
+        "high": 2506,
+        "mid": 1333,
+        "low": 606
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 815,
-        "diff_yen": 126,
-        "diff_pct": 15.5
+        "prev_date": "2026-12-18",
+        "prev_mid": 941,
+        "diff_yen": 392,
+        "diff_pct": 41.7
       },
       "week_comparison": {
         "ref_date": null,
@@ -756,7 +840,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 941,
+        "normal_mid": 1333,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -780,6 +864,12 @@
           "mid": 941,
           "high": 1679,
           "low": 644
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 1333,
+          "high": 2506,
+          "low": 606
         }
       ]
     },
@@ -790,15 +880,15 @@
       "unit": "1kg",
       "origin": "北海道",
       "price": {
-        "high": 281,
-        "mid": 218,
-        "low": 183
+        "high": 267,
+        "mid": 230,
+        "low": 192
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 265,
-        "diff_yen": -47,
-        "diff_pct": -17.7
+        "prev_date": "2026-12-18",
+        "prev_mid": 218,
+        "diff_yen": 12,
+        "diff_pct": 5.5
       },
       "week_comparison": {
         "ref_date": null,
@@ -808,7 +898,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 218,
+        "normal_mid": 230,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -832,6 +922,12 @@
           "mid": 218,
           "high": 281,
           "low": 183
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 230,
+          "high": 267,
+          "low": 192
         }
       ]
     },
@@ -842,15 +938,15 @@
       "unit": "1kg",
       "origin": "高知",
       "price": {
-        "high": 807,
-        "mid": 682,
-        "low": 586
+        "high": 885,
+        "mid": 727,
+        "low": 619
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 692,
-        "diff_yen": -10,
-        "diff_pct": -1.4
+        "prev_date": "2026-12-18",
+        "prev_mid": 682,
+        "diff_yen": 45,
+        "diff_pct": 6.6
       },
       "week_comparison": {
         "ref_date": null,
@@ -860,7 +956,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 682,
+        "normal_mid": 727,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -884,6 +980,12 @@
           "mid": 682,
           "high": 807,
           "low": 586
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 727,
+          "high": 885,
+          "low": 619
         }
       ]
     },
@@ -895,14 +997,14 @@
       "origin": "熊本",
       "price": {
         "high": 575,
-        "mid": 491,
-        "low": 385
+        "mid": 466,
+        "low": 317
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 470,
-        "diff_yen": 21,
-        "diff_pct": 4.5
+        "prev_date": "2026-12-18",
+        "prev_mid": 491,
+        "diff_yen": -25,
+        "diff_pct": -5.1
       },
       "week_comparison": {
         "ref_date": null,
@@ -912,7 +1014,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 491,
+        "normal_mid": 466,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -936,6 +1038,12 @@
           "mid": 491,
           "high": 575,
           "low": 385
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 466,
+          "high": 575,
+          "low": 317
         }
       ]
     },
@@ -946,15 +1054,15 @@
       "unit": "1kg",
       "origin": "熊本",
       "price": {
-        "high": 903,
-        "mid": 647,
-        "low": 398
+        "high": 888,
+        "mid": 624,
+        "low": 421
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 626,
-        "diff_yen": 21,
-        "diff_pct": 3.4
+        "prev_date": "2026-12-18",
+        "prev_mid": 647,
+        "diff_yen": -23,
+        "diff_pct": -3.6
       },
       "week_comparison": {
         "ref_date": null,
@@ -964,7 +1072,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 647,
+        "normal_mid": 624,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -988,6 +1096,12 @@
           "mid": 647,
           "high": 903,
           "low": 398
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 624,
+          "high": 888,
+          "low": 421
         }
       ]
     },
@@ -998,15 +1112,15 @@
       "unit": "1kg",
       "origin": "宮崎",
       "price": {
-        "high": 943,
-        "mid": 823,
-        "low": 739
+        "high": 974,
+        "mid": 961,
+        "low": 729
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 745,
-        "diff_yen": 78,
-        "diff_pct": 10.5
+        "prev_date": "2026-12-18",
+        "prev_mid": 823,
+        "diff_yen": 138,
+        "diff_pct": 16.8
       },
       "week_comparison": {
         "ref_date": null,
@@ -1016,7 +1130,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 823,
+        "normal_mid": 961,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -1040,6 +1154,12 @@
           "mid": 823,
           "high": 943,
           "low": 739
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 961,
+          "high": 974,
+          "low": 729
         }
       ]
     },
@@ -1050,15 +1170,15 @@
       "unit": "1kg",
       "origin": "北海道",
       "price": {
-        "high": 205,
-        "mid": 193,
-        "low": 91
+        "high": 195,
+        "mid": 181,
+        "low": 103
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 218,
-        "diff_yen": -25,
-        "diff_pct": -11.5
+        "prev_date": "2026-12-18",
+        "prev_mid": 193,
+        "diff_yen": -12,
+        "diff_pct": -6.2
       },
       "week_comparison": {
         "ref_date": null,
@@ -1068,7 +1188,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 193,
+        "normal_mid": 181,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -1092,6 +1212,12 @@
           "mid": 193,
           "high": 205,
           "low": 91
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 181,
+          "high": 195,
+          "low": 103
         }
       ]
     },
@@ -1102,15 +1228,15 @@
       "unit": "1kg",
       "origin": "千葉",
       "price": {
-        "high": 404,
-        "mid": 315,
-        "low": 174
+        "high": 406,
+        "mid": 292,
+        "low": 152
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 314,
-        "diff_yen": 1,
-        "diff_pct": 0.3
+        "prev_date": "2026-12-18",
+        "prev_mid": 315,
+        "diff_yen": -23,
+        "diff_pct": -7.3
       },
       "week_comparison": {
         "ref_date": null,
@@ -1120,7 +1246,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 315,
+        "normal_mid": 292,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -1144,6 +1270,12 @@
           "mid": 315,
           "high": 404,
           "low": 174
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 292,
+          "high": 406,
+          "low": 152
         }
       ]
     },
@@ -1154,15 +1286,15 @@
       "unit": "1kg",
       "origin": "埼玉",
       "price": {
-        "high": 639,
-        "mid": 455,
-        "low": 198
+        "high": 683,
+        "mid": 458,
+        "low": 167
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 380,
-        "diff_yen": 75,
-        "diff_pct": 19.7
+        "prev_date": "2026-12-18",
+        "prev_mid": 455,
+        "diff_yen": 3,
+        "diff_pct": 0.7
       },
       "week_comparison": {
         "ref_date": null,
@@ -1172,7 +1304,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 455,
+        "normal_mid": 458,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -1196,6 +1328,12 @@
           "mid": 455,
           "high": 639,
           "low": 198
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 458,
+          "high": 683,
+          "low": 167
         }
       ]
     },
@@ -1206,15 +1344,15 @@
       "unit": "1kg",
       "origin": "北海道",
       "price": {
-        "high": 94,
-        "mid": 92,
-        "low": 67
+        "high": 102,
+        "mid": 93,
+        "low": 51
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 87,
-        "diff_yen": 5,
-        "diff_pct": 5.7
+        "prev_date": "2026-12-18",
+        "prev_mid": 92,
+        "diff_yen": 1,
+        "diff_pct": 1.1
       },
       "week_comparison": {
         "ref_date": null,
@@ -1224,7 +1362,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 92,
+        "normal_mid": 93,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -1248,6 +1386,12 @@
           "mid": 92,
           "high": 94,
           "low": 67
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 93,
+          "high": 102,
+          "low": 51
         }
       ]
     },
@@ -1258,15 +1402,15 @@
       "unit": "1kg",
       "origin": "秋田",
       "price": {
-        "high": 2168,
-        "mid": 1443,
-        "low": 894
+        "high": 2053,
+        "mid": 1489,
+        "low": 859
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 1300,
-        "diff_yen": 143,
-        "diff_pct": 11.0
+        "prev_date": "2026-12-18",
+        "prev_mid": 1443,
+        "diff_yen": 46,
+        "diff_pct": 3.2
       },
       "week_comparison": {
         "ref_date": null,
@@ -1276,7 +1420,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 1443,
+        "normal_mid": 1489,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -1300,6 +1444,12 @@
           "mid": 1443,
           "high": 2168,
           "low": 894
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 1489,
+          "high": 2053,
+          "low": 859
         }
       ]
     },
@@ -1310,15 +1460,15 @@
       "unit": "1kg",
       "origin": "愛媛",
       "price": {
-        "high": 561,
-        "mid": 424,
-        "low": 278
+        "high": 779,
+        "mid": 429,
+        "low": 312
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 426,
-        "diff_yen": -2,
-        "diff_pct": -0.5
+        "prev_date": "2026-12-18",
+        "prev_mid": 424,
+        "diff_yen": 5,
+        "diff_pct": 1.2
       },
       "week_comparison": {
         "ref_date": null,
@@ -1328,7 +1478,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 424,
+        "normal_mid": 429,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -1352,6 +1502,12 @@
           "mid": 424,
           "high": 561,
           "low": 278
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 429,
+          "high": 779,
+          "low": 312
         }
       ]
     },
@@ -1362,15 +1518,15 @@
       "unit": "1kg",
       "origin": "熊本",
       "price": {
-        "high": 1308,
-        "mid": 1116,
-        "low": 928
+        "high": 1339,
+        "mid": 1145,
+        "low": 821
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 983,
-        "diff_yen": 133,
-        "diff_pct": 13.5
+        "prev_date": "2026-12-18",
+        "prev_mid": 1116,
+        "diff_yen": 29,
+        "diff_pct": 2.6
       },
       "week_comparison": {
         "ref_date": null,
@@ -1380,7 +1536,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 1116,
+        "normal_mid": 1145,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -1404,6 +1560,12 @@
           "mid": 1116,
           "high": 1308,
           "low": 928
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 1145,
+          "high": 1339,
+          "low": 821
         }
       ]
     },
@@ -1414,15 +1576,15 @@
       "unit": "1kg",
       "origin": "青森",
       "price": {
-        "high": 727,
-        "mid": 527,
-        "low": 309
+        "high": 1109,
+        "mid": 493,
+        "low": 274
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 516,
-        "diff_yen": 11,
-        "diff_pct": 2.1
+        "prev_date": "2026-12-18",
+        "prev_mid": 527,
+        "diff_yen": -34,
+        "diff_pct": -6.5
       },
       "week_comparison": {
         "ref_date": null,
@@ -1432,7 +1594,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 527,
+        "normal_mid": 493,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -1456,6 +1618,12 @@
           "mid": 527,
           "high": 727,
           "low": 309
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 493,
+          "high": 1109,
+          "low": 274
         }
       ]
     },
@@ -1466,15 +1634,15 @@
       "unit": "1kg",
       "origin": "山形",
       "price": {
-        "high": 556,
-        "mid": 371,
-        "low": 302
+        "high": 463,
+        "mid": 341,
+        "low": 312
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 313,
-        "diff_yen": 58,
-        "diff_pct": 18.5
+        "prev_date": "2026-12-18",
+        "prev_mid": 371,
+        "diff_yen": -30,
+        "diff_pct": -8.1
       },
       "week_comparison": {
         "ref_date": null,
@@ -1484,7 +1652,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 371,
+        "normal_mid": 341,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -1508,6 +1676,12 @@
           "mid": 371,
           "high": 556,
           "low": 302
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 341,
+          "high": 463,
+          "low": 312
         }
       ]
     },
@@ -1518,15 +1692,15 @@
       "unit": "1kg",
       "origin": "福岡",
       "price": {
-        "high": 728,
-        "mid": 608,
-        "low": 160
+        "high": 653,
+        "mid": 575,
+        "low": 110
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 586,
-        "diff_yen": 22,
-        "diff_pct": 3.8
+        "prev_date": "2026-12-18",
+        "prev_mid": 608,
+        "diff_yen": -33,
+        "diff_pct": -5.4
       },
       "week_comparison": {
         "ref_date": null,
@@ -1536,7 +1710,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 608,
+        "normal_mid": 575,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -1560,6 +1734,12 @@
           "mid": 608,
           "high": 728,
           "low": 160
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 575,
+          "high": 653,
+          "low": 110
         }
       ]
     },
@@ -1570,15 +1750,15 @@
       "unit": "1kg",
       "origin": "栃木",
       "price": {
-        "high": 3565,
-        "mid": 2471,
-        "low": 1754
+        "high": 3818,
+        "mid": 2649,
+        "low": 1547
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 2344,
-        "diff_yen": 127,
-        "diff_pct": 5.4
+        "prev_date": "2026-12-18",
+        "prev_mid": 2471,
+        "diff_yen": 178,
+        "diff_pct": 7.2
       },
       "week_comparison": {
         "ref_date": null,
@@ -1588,7 +1768,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 2471,
+        "normal_mid": 2649,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -1612,6 +1792,12 @@
           "mid": 2471,
           "high": 3565,
           "low": 1754
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 2649,
+          "high": 3818,
+          "low": 1547
         }
       ]
     },
@@ -1622,15 +1808,15 @@
       "unit": "1kg",
       "origin": "静岡",
       "price": {
-        "high": 4514,
-        "mid": 3163,
-        "low": 2416
+        "high": 5488,
+        "mid": 3425,
+        "low": 1270
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 2222,
-        "diff_yen": 941,
-        "diff_pct": 42.3
+        "prev_date": "2026-12-18",
+        "prev_mid": 3163,
+        "diff_yen": 262,
+        "diff_pct": 8.3
       },
       "week_comparison": {
         "ref_date": null,
@@ -1640,7 +1826,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 3163,
+        "normal_mid": 3425,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -1664,6 +1850,12 @@
           "mid": 3163,
           "high": 4514,
           "low": 2416
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 3425,
+          "high": 5488,
+          "low": 1270
         }
       ]
     },
@@ -1672,17 +1864,17 @@
       "category": "fruit",
       "market": "大田市場（青果）",
       "unit": "1kg",
-      "origin": "福岡",
+      "origin": "愛媛",
       "price": {
-        "high": 759,
-        "mid": 751,
-        "low": 731
+        "high": 770,
+        "mid": 740,
+        "low": 710
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 789,
-        "diff_yen": -38,
-        "diff_pct": -4.8
+        "prev_date": "2026-12-18",
+        "prev_mid": 751,
+        "diff_yen": -11,
+        "diff_pct": -1.5
       },
       "week_comparison": {
         "ref_date": null,
@@ -1692,7 +1884,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 751,
+        "normal_mid": 740,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -1716,6 +1908,12 @@
           "mid": 751,
           "high": 759,
           "low": 731
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 740,
+          "high": 770,
+          "low": 710
         }
       ]
     },
@@ -1726,15 +1924,15 @@
       "unit": "1kg",
       "origin": "長野",
       "price": {
-        "high": 3348,
-        "mid": 2963,
-        "low": 2919
+        "high": 3493,
+        "mid": 2923,
+        "low": 2793
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 3353,
-        "diff_yen": -390,
-        "diff_pct": -11.6
+        "prev_date": "2026-12-18",
+        "prev_mid": 2963,
+        "diff_yen": -40,
+        "diff_pct": -1.3
       },
       "week_comparison": {
         "ref_date": null,
@@ -1744,7 +1942,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 2963,
+        "normal_mid": 2923,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -1768,6 +1966,12 @@
           "mid": 2963,
           "high": 3348,
           "low": 2919
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 2923,
+          "high": 3493,
+          "low": 2793
         }
       ]
     },
@@ -1778,15 +1982,15 @@
       "unit": "1kg",
       "origin": "各地海外込",
       "price": {
-        "high": 8529,
-        "mid": 4874,
-        "low": 2538
+        "high": 8784,
+        "mid": 5734,
+        "low": 2737
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 5252,
-        "diff_yen": -378,
-        "diff_pct": -7.2
+        "prev_date": "2026-12-18",
+        "prev_mid": 4874,
+        "diff_yen": 860,
+        "diff_pct": 17.6
       },
       "week_comparison": {
         "ref_date": null,
@@ -1796,7 +2000,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 4874,
+        "normal_mid": 5734,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -1820,6 +2024,12 @@
           "mid": 4874,
           "high": 8529,
           "low": 2538
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 5734,
+          "high": 8784,
+          "low": 2737
         }
       ]
     },
@@ -1830,15 +2040,15 @@
       "unit": "1kg",
       "origin": "各地海外込",
       "price": {
-        "high": 1961,
-        "mid": 1514,
-        "low": 1147
+        "high": 1944,
+        "mid": 1555,
+        "low": 1296
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 1339,
-        "diff_yen": 175,
-        "diff_pct": 13.1
+        "prev_date": "2026-12-18",
+        "prev_mid": 1514,
+        "diff_yen": 41,
+        "diff_pct": 2.7
       },
       "week_comparison": {
         "ref_date": null,
@@ -1848,7 +2058,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 1514,
+        "normal_mid": 1555,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -1872,6 +2082,12 @@
           "mid": 1514,
           "high": 1961,
           "low": 1147
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 1555,
+          "high": 1944,
+          "low": 1296
         }
       ]
     },
@@ -1882,15 +2098,15 @@
       "unit": "1kg",
       "origin": "各地海外込",
       "price": {
-        "high": 2480,
-        "mid": 1520,
-        "low": 1304
+        "high": 2700,
+        "mid": 1590,
+        "low": 1305
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 1587,
-        "diff_yen": -67,
-        "diff_pct": -4.2
+        "prev_date": "2026-12-18",
+        "prev_mid": 1520,
+        "diff_yen": 70,
+        "diff_pct": 4.6
       },
       "week_comparison": {
         "ref_date": null,
@@ -1900,7 +2116,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 1520,
+        "normal_mid": 1590,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -1924,6 +2140,12 @@
           "mid": 1520,
           "high": 2480,
           "low": 1304
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 1590,
+          "high": 2700,
+          "low": 1305
         }
       ]
     },
@@ -1934,15 +2156,15 @@
       "unit": "1kg",
       "origin": "各地海外込",
       "price": {
-        "high": 4320,
-        "mid": 2127,
+        "high": 3564,
+        "mid": 2118,
         "low": 1188
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 2090,
-        "diff_yen": 37,
-        "diff_pct": 1.8
+        "prev_date": "2026-12-18",
+        "prev_mid": 2127,
+        "diff_yen": -9,
+        "diff_pct": -0.4
       },
       "week_comparison": {
         "ref_date": null,
@@ -1952,7 +2174,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 2127,
+        "normal_mid": 2118,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -1976,6 +2198,12 @@
           "mid": 2127,
           "high": 4320,
           "low": 1188
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 2118,
+          "high": 3564,
+          "low": 1188
         }
       ]
     },
@@ -1986,15 +2214,15 @@
       "unit": "1kg",
       "origin": "各地海外込",
       "price": {
-        "high": 1890,
-        "mid": 1609,
-        "low": 1458
+        "high": 1951,
+        "mid": 1819,
+        "low": 1752
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 1682,
-        "diff_yen": -73,
-        "diff_pct": -4.3
+        "prev_date": "2026-12-18",
+        "prev_mid": 1609,
+        "diff_yen": 210,
+        "diff_pct": 13.1
       },
       "week_comparison": {
         "ref_date": null,
@@ -2004,7 +2232,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 1609,
+        "normal_mid": 1819,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -2028,6 +2256,12 @@
           "mid": 1609,
           "high": 1890,
           "low": 1458
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 1819,
+          "high": 1951,
+          "low": 1752
         }
       ]
     },
@@ -2038,15 +2272,15 @@
       "unit": "1kg",
       "origin": "各地",
       "price": {
-        "high": 1836,
-        "mid": 1836,
-        "low": 1836
+        "high": 1620,
+        "mid": 1620,
+        "low": 1620
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 1944,
-        "diff_yen": -108,
-        "diff_pct": -5.6
+        "prev_date": "2026-12-18",
+        "prev_mid": 1836,
+        "diff_yen": -216,
+        "diff_pct": -11.8
       },
       "week_comparison": {
         "ref_date": null,
@@ -2056,7 +2290,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 1836,
+        "normal_mid": 1620,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -2080,6 +2314,12 @@
           "mid": 1836,
           "high": 1836,
           "low": 1836
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 1620,
+          "high": 1620,
+          "low": 1620
         }
       ]
     },
@@ -2090,15 +2330,15 @@
       "unit": "1kg",
       "origin": "各地",
       "price": {
-        "high": 32394,
-        "mid": 21596,
-        "low": 10798
+        "high": 17280,
+        "mid": 11070,
+        "low": 4860
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 11340,
-        "diff_yen": 10256,
-        "diff_pct": 90.4
+        "prev_date": "2026-12-18",
+        "prev_mid": 21596,
+        "diff_yen": -10526,
+        "diff_pct": -48.7
       },
       "week_comparison": {
         "ref_date": null,
@@ -2108,7 +2348,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 21596,
+        "normal_mid": 11070,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -2132,6 +2372,12 @@
           "mid": 21596,
           "high": 32394,
           "low": 10798
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 11070,
+          "high": 17280,
+          "low": 4860
         }
       ]
     },
@@ -2142,15 +2388,15 @@
       "unit": "1kg",
       "origin": "各地",
       "price": {
-        "high": 2357,
-        "mid": 2144,
-        "low": 1932
+        "high": 2151,
+        "mid": 1938,
+        "low": 1305
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 2579,
-        "diff_yen": -435,
-        "diff_pct": -16.9
+        "prev_date": "2026-12-18",
+        "prev_mid": 2144,
+        "diff_yen": -206,
+        "diff_pct": -9.6
       },
       "week_comparison": {
         "ref_date": null,
@@ -2160,7 +2406,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 2144,
+        "normal_mid": 1938,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -2184,6 +2430,12 @@
           "mid": 2144,
           "high": 2357,
           "low": 1932
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 1938,
+          "high": 2151,
+          "low": 1305
         }
       ]
     },
@@ -2194,15 +2446,15 @@
       "unit": "1kg",
       "origin": "各地",
       "price": {
-        "high": 3238,
-        "mid": 2158,
-        "low": 1080
+        "high": 4319,
+        "mid": 2538,
+        "low": 756
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 2591,
-        "diff_yen": -433,
-        "diff_pct": -16.7
+        "prev_date": "2026-12-18",
+        "prev_mid": 2158,
+        "diff_yen": 380,
+        "diff_pct": 17.6
       },
       "week_comparison": {
         "ref_date": null,
@@ -2212,7 +2464,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 2158,
+        "normal_mid": 2538,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -2236,6 +2488,12 @@
           "mid": 2158,
           "high": 3238,
           "low": 1080
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 2538,
+          "high": 4319,
+          "low": 756
         }
       ]
     },
@@ -2246,15 +2504,15 @@
       "unit": "1kg",
       "origin": "各地",
       "price": {
-        "high": 4853,
-        "mid": 2722,
-        "low": 2185
+        "high": 5170,
+        "mid": 2727,
+        "low": 2192
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 3992,
-        "diff_yen": -1270,
-        "diff_pct": -31.8
+        "prev_date": "2026-12-18",
+        "prev_mid": 2722,
+        "diff_yen": 5,
+        "diff_pct": 0.2
       },
       "week_comparison": {
         "ref_date": null,
@@ -2264,7 +2522,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 2722,
+        "normal_mid": 2727,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -2288,6 +2546,12 @@
           "mid": 2722,
           "high": 4853,
           "low": 2185
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 2727,
+          "high": 5170,
+          "low": 2192
         }
       ]
     },
@@ -2298,15 +2562,15 @@
       "unit": "1kg",
       "origin": "各地海外込",
       "price": {
-        "high": 8640,
-        "mid": 7020,
-        "low": 5400
+        "high": 5400,
+        "mid": 4320,
+        "low": 3240
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 5670,
-        "diff_yen": 1350,
-        "diff_pct": 23.8
+        "prev_date": "2026-12-18",
+        "prev_mid": 7020,
+        "diff_yen": -2700,
+        "diff_pct": -38.5
       },
       "week_comparison": {
         "ref_date": null,
@@ -2316,7 +2580,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 7020,
+        "normal_mid": 4320,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -2340,6 +2604,12 @@
           "mid": 7020,
           "high": 8640,
           "low": 5400
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 4320,
+          "high": 5400,
+          "low": 3240
         }
       ]
     },
@@ -2350,15 +2620,15 @@
       "unit": "1kg",
       "origin": "各地",
       "price": {
-        "high": 5906,
-        "mid": 2158,
-        "low": 1083
+        "high": 5908,
+        "mid": 2157,
+        "low": 1397
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 2160,
-        "diff_yen": -2,
-        "diff_pct": -0.1
+        "prev_date": "2026-12-18",
+        "prev_mid": 2158,
+        "diff_yen": -1,
+        "diff_pct": -0.0
       },
       "week_comparison": {
         "ref_date": null,
@@ -2368,7 +2638,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 2158,
+        "normal_mid": 2157,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -2392,58 +2662,12 @@
           "mid": 2158,
           "high": 5906,
           "low": 1083
-        }
-      ]
-    },
-    {
-      "name": "いなだ",
-      "category": "fish",
-      "market": "豊洲市場（水産）",
-      "unit": "1kg",
-      "origin": "各地",
-      "price": {
-        "high": 648,
-        "mid": 594,
-        "low": 540
-      },
-      "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 702,
-        "diff_yen": -108,
-        "diff_pct": -15.4
-      },
-      "week_comparison": {
-        "ref_date": null,
-        "ref_mid": null,
-        "basis": "insufficient_data",
-        "diff_yen": 0,
-        "diff_pct": 0.0
-      },
-      "normal_comparison": {
-        "normal_mid": 594,
-        "basis": "insufficient_data",
-        "ref_date": null,
-        "diff_yen": 0,
-        "diff_pct": 0.0
-      },
-      "history_90d": [
-        {
-          "date": "2026-12-15",
-          "mid": 648,
-          "high": 756,
-          "low": 594
         },
         {
-          "date": "2026-12-17",
-          "mid": 702,
-          "high": 756,
-          "low": 648
-        },
-        {
-          "date": "2026-12-18",
-          "mid": 594,
-          "high": 648,
-          "low": 540
+          "date": "2026-12-19",
+          "mid": 2157,
+          "high": 5908,
+          "low": 1397
         }
       ]
     },
@@ -2454,15 +2678,15 @@
       "unit": "1kg",
       "origin": "鹿児島",
       "price": {
-        "high": 1808,
-        "mid": 1740,
-        "low": 1675
+        "high": 1823,
+        "mid": 1744,
+        "low": 1671
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 1739,
-        "diff_yen": 1,
-        "diff_pct": 0.1
+        "prev_date": "2026-12-18",
+        "prev_mid": 1740,
+        "diff_yen": 4,
+        "diff_pct": 0.2
       },
       "week_comparison": {
         "ref_date": null,
@@ -2472,7 +2696,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 1740,
+        "normal_mid": 1744,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -2496,6 +2720,12 @@
           "mid": 1740,
           "high": 1808,
           "low": 1675
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 1744,
+          "high": 1823,
+          "low": 1671
         }
       ]
     },
@@ -2507,14 +2737,14 @@
       "origin": "各地海外込",
       "price": {
         "high": 3240,
-        "mid": 2592,
-        "low": 1944
+        "mid": 2430,
+        "low": 1620
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 2430,
-        "diff_yen": 162,
-        "diff_pct": 6.7
+        "prev_date": "2026-12-18",
+        "prev_mid": 2592,
+        "diff_yen": -162,
+        "diff_pct": -6.2
       },
       "week_comparison": {
         "ref_date": null,
@@ -2524,7 +2754,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 2592,
+        "normal_mid": 2430,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -2548,6 +2778,12 @@
           "mid": 2592,
           "high": 3240,
           "low": 1944
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 2430,
+          "high": 3240,
+          "low": 1620
         }
       ]
     },
@@ -2558,15 +2794,15 @@
       "unit": "1kg",
       "origin": "北海道",
       "price": {
-        "high": 756,
-        "mid": 649,
-        "low": 541
+        "high": 648,
+        "mid": 594,
+        "low": 540
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
+        "prev_date": "2026-12-18",
         "prev_mid": 649,
-        "diff_yen": 0,
-        "diff_pct": 0.0
+        "diff_yen": -55,
+        "diff_pct": -8.5
       },
       "week_comparison": {
         "ref_date": null,
@@ -2576,7 +2812,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 649,
+        "normal_mid": 594,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -2600,6 +2836,12 @@
           "mid": 649,
           "high": 756,
           "low": 541
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 594,
+          "high": 648,
+          "low": 540
         }
       ]
     },
@@ -2608,17 +2850,17 @@
       "category": "fish",
       "market": "豊洲市場（水産）",
       "unit": "1kg",
-      "origin": "三重",
+      "origin": "富山",
       "price": {
-        "high": 872,
-        "mid": 811,
-        "low": 756
+        "high": 1628,
+        "mid": 1412,
+        "low": 1192
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 757,
-        "diff_yen": 54,
-        "diff_pct": 7.1
+        "prev_date": "2026-12-18",
+        "prev_mid": 811,
+        "diff_yen": 601,
+        "diff_pct": 74.1
       },
       "week_comparison": {
         "ref_date": null,
@@ -2628,7 +2870,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 811,
+        "normal_mid": 1412,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -2652,6 +2894,12 @@
           "mid": 811,
           "high": 872,
           "low": 756
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 1412,
+          "high": 1628,
+          "low": 1192
         }
       ]
     },
@@ -2662,15 +2910,15 @@
       "unit": "1kg",
       "origin": "各地",
       "price": {
-        "high": 880,
-        "mid": 765,
-        "low": 650
+        "high": 986,
+        "mid": 868,
+        "low": 653
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 815,
-        "diff_yen": -50,
-        "diff_pct": -6.1
+        "prev_date": "2026-12-18",
+        "prev_mid": 765,
+        "diff_yen": 103,
+        "diff_pct": 13.5
       },
       "week_comparison": {
         "ref_date": null,
@@ -2680,7 +2928,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 765,
+        "normal_mid": 868,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -2704,6 +2952,12 @@
           "mid": 765,
           "high": 880,
           "low": 650
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 868,
+          "high": 986,
+          "low": 653
         }
       ]
     },
@@ -2712,17 +2966,17 @@
       "category": "fish",
       "market": "豊洲市場（水産）",
       "unit": "1kg",
-      "origin": "高知",
+      "origin": "和歌山",
       "price": {
-        "high": 1840,
-        "mid": 1624,
-        "low": 1516
+        "high": 1961,
+        "mid": 1748,
+        "low": 1642
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 1735,
-        "diff_yen": -111,
-        "diff_pct": -6.4
+        "prev_date": "2026-12-18",
+        "prev_mid": 1624,
+        "diff_yen": 124,
+        "diff_pct": 7.6
       },
       "week_comparison": {
         "ref_date": null,
@@ -2732,7 +2986,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 1624,
+        "normal_mid": 1748,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -2756,6 +3010,12 @@
           "mid": 1624,
           "high": 1840,
           "low": 1516
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 1748,
+          "high": 1961,
+          "low": 1642
         }
       ]
     },
@@ -2766,15 +3026,15 @@
       "unit": "1kg",
       "origin": "各地",
       "price": {
-        "high": 865,
-        "mid": 488,
-        "low": 434
+        "high": 767,
+        "mid": 653,
+        "low": 433
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 649,
-        "diff_yen": -161,
-        "diff_pct": -24.8
+        "prev_date": "2026-12-18",
+        "prev_mid": 488,
+        "diff_yen": 165,
+        "diff_pct": 33.8
       },
       "week_comparison": {
         "ref_date": null,
@@ -2784,7 +3044,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 488,
+        "normal_mid": 653,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -2808,6 +3068,12 @@
           "mid": 488,
           "high": 865,
           "low": 434
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 653,
+          "high": 767,
+          "low": 433
         }
       ]
     },
@@ -2818,15 +3084,15 @@
       "unit": "1kg",
       "origin": "各地海外込",
       "price": {
-        "high": 864,
-        "mid": 594,
-        "low": 324
+        "high": 648,
+        "mid": 540,
+        "low": 432
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 702,
-        "diff_yen": -108,
-        "diff_pct": -15.4
+        "prev_date": "2026-12-18",
+        "prev_mid": 594,
+        "diff_yen": -54,
+        "diff_pct": -9.1
       },
       "week_comparison": {
         "ref_date": null,
@@ -2836,7 +3102,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 594,
+        "normal_mid": 540,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -2860,6 +3126,12 @@
           "mid": 594,
           "high": 864,
           "low": 324
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 540,
+          "high": 648,
+          "low": 432
         }
       ]
     },
@@ -2875,7 +3147,7 @@
         "low": 648
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
+        "prev_date": "2026-12-18",
         "prev_mid": 864,
         "diff_yen": 0,
         "diff_pct": 0.0
@@ -2912,6 +3184,12 @@
           "mid": 864,
           "high": 1080,
           "low": 648
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 864,
+          "high": 1080,
+          "low": 648
         }
       ]
     },
@@ -2922,15 +3200,15 @@
       "unit": "1kg",
       "origin": "各地",
       "price": {
-        "high": 1843,
-        "mid": 845,
-        "low": 760
+        "high": 1944,
+        "mid": 1692,
+        "low": 860
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 1402,
-        "diff_yen": -557,
-        "diff_pct": -39.7
+        "prev_date": "2026-12-18",
+        "prev_mid": 845,
+        "diff_yen": 847,
+        "diff_pct": 100.2
       },
       "week_comparison": {
         "ref_date": null,
@@ -2940,7 +3218,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 845,
+        "normal_mid": 1692,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -2964,6 +3242,12 @@
           "mid": 845,
           "high": 1843,
           "low": 760
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 1692,
+          "high": 1944,
+          "low": 860
         }
       ]
     },
@@ -2974,15 +3258,15 @@
       "unit": "1kg",
       "origin": "各地",
       "price": {
-        "high": 1620,
-        "mid": 1242,
-        "low": 864
+        "high": 2700,
+        "mid": 1809,
+        "low": 918
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 1404,
-        "diff_yen": -162,
-        "diff_pct": -11.5
+        "prev_date": "2026-12-18",
+        "prev_mid": 1242,
+        "diff_yen": 567,
+        "diff_pct": 45.7
       },
       "week_comparison": {
         "ref_date": null,
@@ -2992,7 +3276,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 1242,
+        "normal_mid": 1809,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -3016,6 +3300,12 @@
           "mid": 1242,
           "high": 1620,
           "low": 864
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 1809,
+          "high": 2700,
+          "low": 918
         }
       ]
     },
@@ -3026,13 +3316,13 @@
       "unit": "1kg",
       "origin": "海外",
       "price": {
-        "high": 4151,
-        "mid": 3692,
-        "low": 3222
+        "high": 4154,
+        "mid": 3694,
+        "low": 3226
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 3690,
+        "prev_date": "2026-12-18",
+        "prev_mid": 3692,
         "diff_yen": 2,
         "diff_pct": 0.1
       },
@@ -3044,7 +3334,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 3692,
+        "normal_mid": 3694,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -3068,6 +3358,12 @@
           "mid": 3692,
           "high": 4151,
           "low": 3222
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 3694,
+          "high": 4154,
+          "low": 3226
         }
       ]
     },
@@ -3078,15 +3374,15 @@
       "unit": "1kg",
       "origin": "各地",
       "price": {
-        "high": 1944,
-        "mid": 1243,
+        "high": 1080,
+        "mid": 810,
         "low": 541
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 972,
-        "diff_yen": 271,
-        "diff_pct": 27.9
+        "prev_date": "2026-12-18",
+        "prev_mid": 1243,
+        "diff_yen": -433,
+        "diff_pct": -34.8
       },
       "week_comparison": {
         "ref_date": null,
@@ -3096,7 +3392,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 1243,
+        "normal_mid": 810,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -3120,6 +3416,12 @@
           "mid": 1243,
           "high": 1944,
           "low": 541
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 810,
+          "high": 1080,
+          "low": 541
         }
       ]
     },
@@ -3130,15 +3432,73 @@
       "unit": "1kg",
       "origin": "各地",
       "price": {
-        "high": 2160,
-        "mid": 1620,
-        "low": 1080
+        "high": 1620,
+        "mid": 1026,
+        "low": 432
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
+        "prev_date": "2026-12-18",
         "prev_mid": 1620,
+        "diff_yen": -594,
+        "diff_pct": -36.7
+      },
+      "week_comparison": {
+        "ref_date": null,
+        "ref_mid": null,
+        "basis": "insufficient_data",
         "diff_yen": 0,
         "diff_pct": 0.0
+      },
+      "normal_comparison": {
+        "normal_mid": 1026,
+        "basis": "insufficient_data",
+        "ref_date": null,
+        "diff_yen": 0,
+        "diff_pct": 0.0
+      },
+      "history_90d": [
+        {
+          "date": "2026-12-15",
+          "mid": 1350,
+          "high": 1620,
+          "low": 1080
+        },
+        {
+          "date": "2026-12-17",
+          "mid": 1620,
+          "high": 2160,
+          "low": 1080
+        },
+        {
+          "date": "2026-12-18",
+          "mid": 1620,
+          "high": 2160,
+          "low": 1080
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 1026,
+          "high": 1620,
+          "low": 432
+        }
+      ]
+    },
+    {
+      "name": "めばる",
+      "category": "fish",
+      "market": "豊洲市場（水産）",
+      "unit": "1kg",
+      "origin": "各地",
+      "price": {
+        "high": 1620,
+        "mid": 1620,
+        "low": 1620
+      },
+      "prev_comparison": {
+        "prev_date": "2026-12-18",
+        "prev_mid": 2484,
+        "diff_yen": -864,
+        "diff_pct": -34.8
       },
       "week_comparison": {
         "ref_date": null,
@@ -3163,58 +3523,6 @@
         },
         {
           "date": "2026-12-17",
-          "mid": 1620,
-          "high": 2160,
-          "low": 1080
-        },
-        {
-          "date": "2026-12-18",
-          "mid": 1620,
-          "high": 2160,
-          "low": 1080
-        }
-      ]
-    },
-    {
-      "name": "めばる",
-      "category": "fish",
-      "market": "豊洲市場（水産）",
-      "unit": "1kg",
-      "origin": "各地",
-      "price": {
-        "high": 3024,
-        "mid": 2484,
-        "low": 1944
-      },
-      "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 1944,
-        "diff_yen": 540,
-        "diff_pct": 27.8
-      },
-      "week_comparison": {
-        "ref_date": null,
-        "ref_mid": null,
-        "basis": "insufficient_data",
-        "diff_yen": 0,
-        "diff_pct": 0.0
-      },
-      "normal_comparison": {
-        "normal_mid": 2484,
-        "basis": "insufficient_data",
-        "ref_date": null,
-        "diff_yen": 0,
-        "diff_pct": 0.0
-      },
-      "history_90d": [
-        {
-          "date": "2026-12-15",
-          "mid": 1350,
-          "high": 1620,
-          "low": 1080
-        },
-        {
-          "date": "2026-12-17",
           "mid": 1944,
           "high": 1944,
           "low": 1944
@@ -3224,6 +3532,12 @@
           "mid": 2484,
           "high": 3024,
           "low": 1944
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 1620,
+          "high": 1620,
+          "low": 1620
         }
       ]
     },
@@ -3234,15 +3548,15 @@
       "unit": "1kg",
       "origin": "各地海外込",
       "price": {
-        "high": 5874,
-        "mid": 3908,
-        "low": 1938
+        "high": 4287,
+        "mid": 3007,
+        "low": 1726
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 2957,
-        "diff_yen": 951,
-        "diff_pct": 32.2
+        "prev_date": "2026-12-18",
+        "prev_mid": 3908,
+        "diff_yen": -901,
+        "diff_pct": -23.1
       },
       "week_comparison": {
         "ref_date": null,
@@ -3252,7 +3566,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 3908,
+        "normal_mid": 3007,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -3276,6 +3590,12 @@
           "mid": 3908,
           "high": 5874,
           "low": 1938
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 3007,
+          "high": 4287,
+          "low": 1726
         }
       ]
     },
@@ -3286,15 +3606,15 @@
       "unit": "1kg",
       "origin": "各地",
       "price": {
-        "high": 5400,
-        "mid": 5400,
-        "low": 5400
+        "high": 10800,
+        "mid": 6804,
+        "low": 2808
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 2700,
-        "diff_yen": 2700,
-        "diff_pct": 100.0
+        "prev_date": "2026-12-18",
+        "prev_mid": 5400,
+        "diff_yen": 1404,
+        "diff_pct": 26.0
       },
       "week_comparison": {
         "ref_date": null,
@@ -3304,7 +3624,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 5400,
+        "normal_mid": 6804,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -3328,46 +3648,12 @@
           "mid": 5400,
           "high": 5400,
           "low": 5400
-        }
-      ]
-    },
-    {
-      "name": "めぬけ",
-      "category": "fish",
-      "market": "豊洲市場（水産）",
-      "unit": "1kg",
-      "origin": "各地",
-      "price": {
-        "high": 3780,
-        "mid": 3780,
-        "low": 3780
-      },
-      "prev_comparison": {
-        "prev_date": null,
-        "prev_mid": null,
-        "diff_yen": 0,
-        "diff_pct": 0.0
-      },
-      "week_comparison": {
-        "ref_date": null,
-        "ref_mid": null,
-        "basis": "insufficient_data",
-        "diff_yen": 0,
-        "diff_pct": 0.0
-      },
-      "normal_comparison": {
-        "normal_mid": 3780,
-        "basis": "insufficient_data",
-        "ref_date": null,
-        "diff_yen": 0,
-        "diff_pct": 0.0
-      },
-      "history_90d": [
+        },
         {
-          "date": "2026-12-18",
-          "mid": 3780,
-          "high": 3780,
-          "low": 3780
+          "date": "2026-12-19",
+          "mid": 6804,
+          "high": 10800,
+          "low": 2808
         }
       ]
     },
@@ -3378,15 +3664,15 @@
       "unit": "1kg",
       "origin": "各地",
       "price": {
-        "high": 1296,
-        "mid": 864,
+        "high": 1404,
+        "mid": 918,
         "low": 432
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 1080,
-        "diff_yen": -216,
-        "diff_pct": -20.0
+        "prev_date": "2026-12-18",
+        "prev_mid": 864,
+        "diff_yen": 54,
+        "diff_pct": 6.2
       },
       "week_comparison": {
         "ref_date": null,
@@ -3396,7 +3682,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 864,
+        "normal_mid": 918,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -3420,52 +3706,12 @@
           "mid": 864,
           "high": 1296,
           "low": 432
-        }
-      ]
-    },
-    {
-      "name": "きす",
-      "category": "fish",
-      "market": "豊洲市場（水産）",
-      "unit": "1kg",
-      "origin": "各地",
-      "price": {
-        "high": 3780,
-        "mid": 2322,
-        "low": 864
-      },
-      "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 2052,
-        "diff_yen": 270,
-        "diff_pct": 13.2
-      },
-      "week_comparison": {
-        "ref_date": null,
-        "ref_mid": null,
-        "basis": "insufficient_data",
-        "diff_yen": 0,
-        "diff_pct": 0.0
-      },
-      "normal_comparison": {
-        "normal_mid": 2322,
-        "basis": "insufficient_data",
-        "ref_date": null,
-        "diff_yen": 0,
-        "diff_pct": 0.0
-      },
-      "history_90d": [
-        {
-          "date": "2026-12-17",
-          "mid": 2052,
-          "high": 3240,
-          "low": 864
         },
         {
-          "date": "2026-12-18",
-          "mid": 2322,
-          "high": 3780,
-          "low": 864
+          "date": "2026-12-19",
+          "mid": 918,
+          "high": 1404,
+          "low": 432
         }
       ]
     },
@@ -3476,15 +3722,15 @@
       "unit": "1kg",
       "origin": "各地",
       "price": {
-        "high": 3773,
-        "mid": 2486,
-        "low": 1200
+        "high": 3240,
+        "mid": 2430,
+        "low": 1620
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 1573,
-        "diff_yen": 913,
-        "diff_pct": 58.0
+        "prev_date": "2026-12-18",
+        "prev_mid": 2486,
+        "diff_yen": -56,
+        "diff_pct": -2.3
       },
       "week_comparison": {
         "ref_date": null,
@@ -3494,7 +3740,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 2486,
+        "normal_mid": 2430,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -3518,6 +3764,12 @@
           "mid": 2486,
           "high": 3773,
           "low": 1200
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 2430,
+          "high": 3240,
+          "low": 1620
         }
       ]
     },
@@ -3528,15 +3780,15 @@
       "unit": "1kg",
       "origin": "各地",
       "price": {
-        "high": 3780,
-        "mid": 2268,
-        "low": 756
+        "high": 4320,
+        "mid": 2592,
+        "low": 864
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
+        "prev_date": "2026-12-18",
         "prev_mid": 2268,
-        "diff_yen": 0,
-        "diff_pct": 0.0
+        "diff_yen": 324,
+        "diff_pct": 14.3
       },
       "week_comparison": {
         "ref_date": null,
@@ -3546,7 +3798,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 2268,
+        "normal_mid": 2592,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -3570,58 +3822,12 @@
           "mid": 2268,
           "high": 3780,
           "low": 756
-        }
-      ]
-    },
-    {
-      "name": "まながつお",
-      "category": "fish",
-      "market": "豊洲市場（水産）",
-      "unit": "1kg",
-      "origin": "各地海外込",
-      "price": {
-        "high": 10800,
-        "mid": 10800,
-        "low": 10800
-      },
-      "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 3510,
-        "diff_yen": 7290,
-        "diff_pct": 207.7
-      },
-      "week_comparison": {
-        "ref_date": null,
-        "ref_mid": null,
-        "basis": "insufficient_data",
-        "diff_yen": 0,
-        "diff_pct": 0.0
-      },
-      "normal_comparison": {
-        "normal_mid": 10800,
-        "basis": "insufficient_data",
-        "ref_date": null,
-        "diff_yen": 0,
-        "diff_pct": 0.0
-      },
-      "history_90d": [
-        {
-          "date": "2026-12-15",
-          "mid": 6480,
-          "high": 8640,
-          "low": 4320
         },
         {
-          "date": "2026-12-17",
-          "mid": 3510,
-          "high": 3780,
-          "low": 3240
-        },
-        {
-          "date": "2026-12-18",
-          "mid": 10800,
-          "high": 10800,
-          "low": 10800
+          "date": "2026-12-19",
+          "mid": 2592,
+          "high": 4320,
+          "low": 864
         }
       ]
     },
@@ -3632,15 +3838,15 @@
       "unit": "1kg",
       "origin": "各地海外込",
       "price": {
-        "high": 4320,
-        "mid": 2619,
-        "low": 918
+        "high": 5400,
+        "mid": 3348,
+        "low": 1296
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 2700,
-        "diff_yen": -81,
-        "diff_pct": -3.0
+        "prev_date": "2026-12-18",
+        "prev_mid": 2619,
+        "diff_yen": 729,
+        "diff_pct": 27.8
       },
       "week_comparison": {
         "ref_date": null,
@@ -3650,7 +3856,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 2619,
+        "normal_mid": 3348,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -3674,6 +3880,12 @@
           "mid": 2619,
           "high": 4320,
           "low": 918
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 3348,
+          "high": 5400,
+          "low": 1296
         }
       ]
     },
@@ -3684,15 +3896,15 @@
       "unit": "1kg",
       "origin": "各地海外込",
       "price": {
-        "high": 1939,
-        "mid": 1298,
-        "low": 644
+        "high": 2676,
+        "mid": 1871,
+        "low": 1064
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 1413,
-        "diff_yen": -115,
-        "diff_pct": -8.1
+        "prev_date": "2026-12-18",
+        "prev_mid": 1298,
+        "diff_yen": 573,
+        "diff_pct": 44.1
       },
       "week_comparison": {
         "ref_date": null,
@@ -3702,7 +3914,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 1298,
+        "normal_mid": 1871,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -3726,6 +3938,12 @@
           "mid": 1298,
           "high": 1939,
           "low": 644
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 1871,
+          "high": 2676,
+          "low": 1064
         }
       ]
     },
@@ -3741,7 +3959,7 @@
         "low": 1620
       },
       "prev_comparison": {
-        "prev_date": "2026-12-15",
+        "prev_date": "2026-12-18",
         "prev_mid": 2160,
         "diff_yen": 0,
         "diff_pct": 0.0
@@ -3772,6 +3990,12 @@
           "mid": 2160,
           "high": 2700,
           "low": 1620
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 2160,
+          "high": 2700,
+          "low": 1620
         }
       ]
     },
@@ -3787,7 +4011,7 @@
         "low": 1080
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
+        "prev_date": "2026-12-18",
         "prev_mid": 1188,
         "diff_yen": 0,
         "diff_pct": 0.0
@@ -3824,6 +4048,12 @@
           "mid": 1188,
           "high": 1296,
           "low": 1080
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 1188,
+          "high": 1296,
+          "low": 1080
         }
       ]
     },
@@ -3834,15 +4064,15 @@
       "unit": "1kg",
       "origin": "各地",
       "price": {
-        "high": 4798,
-        "mid": 4069,
-        "low": 3340
+        "high": 4309,
+        "mid": 3824,
+        "low": 3337
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 3957,
-        "diff_yen": 112,
-        "diff_pct": 2.8
+        "prev_date": "2026-12-18",
+        "prev_mid": 4069,
+        "diff_yen": -245,
+        "diff_pct": -6.0
       },
       "week_comparison": {
         "ref_date": null,
@@ -3852,7 +4082,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 4069,
+        "normal_mid": 3824,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -3876,6 +4106,12 @@
           "mid": 4069,
           "high": 4798,
           "low": 3340
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 3824,
+          "high": 4309,
+          "low": 3337
         }
       ]
     },
@@ -3891,7 +4127,7 @@
         "low": 5400
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
+        "prev_date": "2026-12-18",
         "prev_mid": 5940,
         "diff_yen": 0,
         "diff_pct": 0.0
@@ -3928,6 +4164,12 @@
           "mid": 5940,
           "high": 6480,
           "low": 5400
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 5940,
+          "high": 6480,
+          "low": 5400
         }
       ]
     },
@@ -3938,15 +4180,15 @@
       "unit": "1kg",
       "origin": "各地",
       "price": {
-        "high": 2438,
-        "mid": 1826,
-        "low": 1178
+        "high": 2528,
+        "mid": 1488,
+        "low": 425
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 1473,
-        "diff_yen": 353,
-        "diff_pct": 24.0
+        "prev_date": "2026-12-18",
+        "prev_mid": 1826,
+        "diff_yen": -338,
+        "diff_pct": -18.5
       },
       "week_comparison": {
         "ref_date": null,
@@ -3956,7 +4198,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 1826,
+        "normal_mid": 1488,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -3980,6 +4222,12 @@
           "mid": 1826,
           "high": 2438,
           "low": 1178
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 1488,
+          "high": 2528,
+          "low": 425
         }
       ]
     },
@@ -3990,15 +4238,15 @@
       "unit": "1kg",
       "origin": "各地",
       "price": {
-        "high": 4852,
-        "mid": 2677,
-        "low": 518
+        "high": 4833,
+        "mid": 2710,
+        "low": 557
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 2667,
-        "diff_yen": 10,
-        "diff_pct": 0.4
+        "prev_date": "2026-12-18",
+        "prev_mid": 2677,
+        "diff_yen": 33,
+        "diff_pct": 1.2
       },
       "week_comparison": {
         "ref_date": null,
@@ -4008,7 +4256,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 2677,
+        "normal_mid": 2710,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -4032,6 +4280,12 @@
           "mid": 2677,
           "high": 4852,
           "low": 518
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 2710,
+          "high": 4833,
+          "low": 557
         }
       ]
     },
@@ -4042,15 +4296,15 @@
       "unit": "1kg",
       "origin": "海外",
       "price": {
-        "high": 1727,
-        "mid": 1404,
-        "low": 1080
+        "high": 1701,
+        "mid": 1391,
+        "low": 1081
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 1401,
-        "diff_yen": 3,
-        "diff_pct": 0.2
+        "prev_date": "2026-12-18",
+        "prev_mid": 1404,
+        "diff_yen": -13,
+        "diff_pct": -0.9
       },
       "week_comparison": {
         "ref_date": null,
@@ -4060,7 +4314,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 1404,
+        "normal_mid": 1391,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -4084,6 +4338,12 @@
           "mid": 1404,
           "high": 1727,
           "low": 1080
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 1391,
+          "high": 1701,
+          "low": 1081
         }
       ]
     },
@@ -4099,7 +4359,7 @@
         "low": 1008
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
+        "prev_date": "2026-12-18",
         "prev_mid": 1080,
         "diff_yen": 0,
         "diff_pct": 0.0
@@ -4136,6 +4396,12 @@
           "mid": 1080,
           "high": 1152,
           "low": 1008
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 1080,
+          "high": 1152,
+          "low": 1008
         }
       ]
     },
@@ -4146,15 +4412,15 @@
       "unit": "1kg",
       "origin": "各地",
       "price": {
-        "high": 2383,
-        "mid": 2276,
-        "low": 2169
+        "high": 2382,
+        "mid": 2275,
+        "low": 2168
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 2269,
-        "diff_yen": 7,
-        "diff_pct": 0.3
+        "prev_date": "2026-12-18",
+        "prev_mid": 2276,
+        "diff_yen": -1,
+        "diff_pct": -0.0
       },
       "week_comparison": {
         "ref_date": null,
@@ -4164,7 +4430,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 2276,
+        "normal_mid": 2275,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -4188,6 +4454,12 @@
           "mid": 2276,
           "high": 2383,
           "low": 2169
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 2275,
+          "high": 2382,
+          "low": 2168
         }
       ]
     },
@@ -4203,7 +4475,7 @@
         "low": 518
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
+        "prev_date": "2026-12-18",
         "prev_mid": 529,
         "diff_yen": 0,
         "diff_pct": 0.0
@@ -4240,6 +4512,12 @@
           "mid": 529,
           "high": 540,
           "low": 518
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 529,
+          "high": 540,
+          "low": 518
         }
       ]
     },
@@ -4250,15 +4528,15 @@
       "unit": "1kg",
       "origin": "海外",
       "price": {
-        "high": 2024,
-        "mid": 1773,
-        "low": 1513
+        "high": 2032,
+        "mid": 1790,
+        "low": 1530
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 1767,
-        "diff_yen": 6,
-        "diff_pct": 0.3
+        "prev_date": "2026-12-18",
+        "prev_mid": 1773,
+        "diff_yen": 17,
+        "diff_pct": 1.0
       },
       "week_comparison": {
         "ref_date": null,
@@ -4268,7 +4546,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 1773,
+        "normal_mid": 1790,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -4292,6 +4570,12 @@
           "mid": 1773,
           "high": 2024,
           "low": 1513
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 1790,
+          "high": 2032,
+          "low": 1530
         }
       ]
     },
@@ -4307,7 +4591,7 @@
         "low": 756
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
+        "prev_date": "2026-12-18",
         "prev_mid": 810,
         "diff_yen": 0,
         "diff_pct": 0.0
@@ -4344,6 +4628,12 @@
           "mid": 810,
           "high": 864,
           "low": 756
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 810,
+          "high": 864,
+          "low": 756
         }
       ]
     },
@@ -4354,15 +4644,15 @@
       "unit": "1kg",
       "origin": "各地海外込",
       "price": {
-        "high": 1890,
-        "mid": 1863,
-        "low": 1836
+        "high": 2128,
+        "mid": 2102,
+        "low": 2076
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
+        "prev_date": "2026-12-18",
         "prev_mid": 1863,
-        "diff_yen": 0,
-        "diff_pct": 0.0
+        "diff_yen": 239,
+        "diff_pct": 12.8
       },
       "week_comparison": {
         "ref_date": null,
@@ -4372,7 +4662,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 1863,
+        "normal_mid": 2102,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -4396,6 +4686,12 @@
           "mid": 1863,
           "high": 1890,
           "low": 1836
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 2102,
+          "high": 2128,
+          "low": 2076
         }
       ]
     },
@@ -4411,7 +4707,7 @@
         "low": 1620
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
+        "prev_date": "2026-12-18",
         "prev_mid": 2214,
         "diff_yen": 0,
         "diff_pct": 0.0
@@ -4448,6 +4744,12 @@
           "mid": 2214,
           "high": 2808,
           "low": 1620
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 2214,
+          "high": 2808,
+          "low": 1620
         }
       ]
     },
@@ -4458,15 +4760,15 @@
       "unit": "1kg",
       "origin": "海外",
       "price": {
-        "high": 4159,
-        "mid": 3701,
-        "low": 3242
+        "high": 4158,
+        "mid": 3699,
+        "low": 3240
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 3699,
-        "diff_yen": 2,
-        "diff_pct": 0.1
+        "prev_date": "2026-12-18",
+        "prev_mid": 3701,
+        "diff_yen": -2,
+        "diff_pct": -0.1
       },
       "week_comparison": {
         "ref_date": null,
@@ -4476,7 +4778,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 3701,
+        "normal_mid": 3699,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -4500,6 +4802,12 @@
           "mid": 3701,
           "high": 4159,
           "low": 3242
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 3699,
+          "high": 4158,
+          "low": 3240
         }
       ]
     },
@@ -4510,15 +4818,15 @@
       "unit": "1kg",
       "origin": "海外",
       "price": {
-        "high": 3997,
-        "mid": 3969,
-        "low": 3941
+        "high": 3991,
+        "mid": 3963,
+        "low": 3935
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 3965,
-        "diff_yen": 4,
-        "diff_pct": 0.1
+        "prev_date": "2026-12-18",
+        "prev_mid": 3969,
+        "diff_yen": -6,
+        "diff_pct": -0.2
       },
       "week_comparison": {
         "ref_date": null,
@@ -4528,7 +4836,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 3969,
+        "normal_mid": 3963,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -4552,6 +4860,12 @@
           "mid": 3969,
           "high": 3997,
           "low": 3941
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 3963,
+          "high": 3991,
+          "low": 3935
         }
       ]
     },
@@ -4567,7 +4881,7 @@
         "low": 2268
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
+        "prev_date": "2026-12-18",
         "prev_mid": 3294,
         "diff_yen": 0,
         "diff_pct": 0.0
@@ -4604,6 +4918,12 @@
           "mid": 3294,
           "high": 4320,
           "low": 2268
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 3294,
+          "high": 4320,
+          "low": 2268
         }
       ]
     },
@@ -4614,15 +4934,15 @@
       "unit": "1kg",
       "origin": "北海道",
       "price": {
-        "high": 3221,
-        "mid": 3011,
-        "low": 2697
+        "high": 3227,
+        "mid": 3018,
+        "low": 2704
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 3027,
-        "diff_yen": -16,
-        "diff_pct": -0.5
+        "prev_date": "2026-12-18",
+        "prev_mid": 3011,
+        "diff_yen": 7,
+        "diff_pct": 0.2
       },
       "week_comparison": {
         "ref_date": null,
@@ -4632,7 +4952,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 3011,
+        "normal_mid": 3018,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -4656,6 +4976,12 @@
           "mid": 3011,
           "high": 3221,
           "low": 2697
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 3018,
+          "high": 3227,
+          "low": 2704
         }
       ]
     },
@@ -4666,15 +4992,15 @@
       "unit": "1kg",
       "origin": "各地",
       "price": {
-        "high": 5837,
-        "mid": 4955,
-        "low": 4079
+        "high": 5842,
+        "mid": 4970,
+        "low": 4098
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 4975,
-        "diff_yen": -20,
-        "diff_pct": -0.4
+        "prev_date": "2026-12-18",
+        "prev_mid": 4955,
+        "diff_yen": 15,
+        "diff_pct": 0.3
       },
       "week_comparison": {
         "ref_date": null,
@@ -4684,7 +5010,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 4955,
+        "normal_mid": 4970,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -4708,6 +5034,12 @@
           "mid": 4955,
           "high": 5837,
           "low": 4079
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 4970,
+          "high": 5842,
+          "low": 4098
         }
       ]
     },
@@ -4718,15 +5050,15 @@
       "unit": "1kg",
       "origin": "各地",
       "price": {
-        "high": 1192,
-        "mid": 921,
-        "low": 650
+        "high": 1404,
+        "mid": 1027,
+        "low": 649
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 1138,
-        "diff_yen": -217,
-        "diff_pct": -19.1
+        "prev_date": "2026-12-18",
+        "prev_mid": 921,
+        "diff_yen": 106,
+        "diff_pct": 11.5
       },
       "week_comparison": {
         "ref_date": null,
@@ -4736,7 +5068,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 921,
+        "normal_mid": 1027,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -4760,6 +5092,12 @@
           "mid": 921,
           "high": 1192,
           "low": 650
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 1027,
+          "high": 1404,
+          "low": 649
         }
       ]
     },
@@ -4775,7 +5113,7 @@
         "low": 1944
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
+        "prev_date": "2026-12-18",
         "prev_mid": 2214,
         "diff_yen": 0,
         "diff_pct": 0.0
@@ -4812,6 +5150,12 @@
           "mid": 2214,
           "high": 2484,
           "low": 1944
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 2214,
+          "high": 2484,
+          "low": 1944
         }
       ]
     },
@@ -4827,7 +5171,7 @@
         "low": 162
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
+        "prev_date": "2026-12-18",
         "prev_mid": 181,
         "diff_yen": 0,
         "diff_pct": 0.0
@@ -4864,6 +5208,12 @@
           "mid": 181,
           "high": 200,
           "low": 162
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 181,
+          "high": 200,
+          "low": 162
         }
       ]
     },
@@ -4876,13 +5226,13 @@
       "price": {
         "high": 497,
         "mid": 335,
-        "low": 173
+        "low": 174
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 338,
-        "diff_yen": -3,
-        "diff_pct": -0.9
+        "prev_date": "2026-12-18",
+        "prev_mid": 335,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "week_comparison": {
         "ref_date": null,
@@ -4916,6 +5266,12 @@
           "mid": 335,
           "high": 497,
           "low": 173
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 335,
+          "high": 497,
+          "low": 174
         }
       ]
     },
@@ -4931,7 +5287,7 @@
         "low": 86
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
+        "prev_date": "2026-12-18",
         "prev_mid": 259,
         "diff_yen": 0,
         "diff_pct": 0.0
@@ -4968,6 +5324,12 @@
           "mid": 259,
           "high": 432,
           "low": 86
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 259,
+          "high": 432,
+          "low": 86
         }
       ]
     },
@@ -4978,13 +5340,13 @@
       "unit": "1kg",
       "origin": "各地",
       "price": {
-        "high": 325,
-        "mid": 297,
-        "low": 265
+        "high": 324,
+        "mid": 298,
+        "low": 271
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 296,
+        "prev_date": "2026-12-18",
+        "prev_mid": 297,
         "diff_yen": 1,
         "diff_pct": 0.3
       },
@@ -4996,7 +5358,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 297,
+        "normal_mid": 298,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -5020,6 +5382,12 @@
           "mid": 297,
           "high": 325,
           "low": 265
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 298,
+          "high": 324,
+          "low": 271
         }
       ]
     },
@@ -5035,7 +5403,7 @@
         "low": 6480
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
+        "prev_date": "2026-12-18",
         "prev_mid": 8100,
         "diff_yen": 0,
         "diff_pct": 0.0
@@ -5072,6 +5440,12 @@
           "mid": 8100,
           "high": 9720,
           "low": 6480
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 8100,
+          "high": 9720,
+          "low": 6480
         }
       ]
     },
@@ -5082,15 +5456,15 @@
       "unit": "1kg",
       "origin": "海外",
       "price": {
-        "high": 4054,
-        "mid": 3297,
-        "low": 2539
+        "high": 5242,
+        "mid": 3859,
+        "low": 2476
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 3269,
-        "diff_yen": 28,
-        "diff_pct": 0.9
+        "prev_date": "2026-12-18",
+        "prev_mid": 3297,
+        "diff_yen": 562,
+        "diff_pct": 17.0
       },
       "week_comparison": {
         "ref_date": null,
@@ -5100,7 +5474,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 3297,
+        "normal_mid": 3859,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -5124,6 +5498,12 @@
           "mid": 3297,
           "high": 4054,
           "low": 2539
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 3859,
+          "high": 5242,
+          "low": 2476
         }
       ]
     },
@@ -5134,15 +5514,15 @@
       "unit": "1kg",
       "origin": "各地",
       "price": {
-        "high": 140,
-        "mid": 113,
+        "high": 324,
+        "mid": 205,
         "low": 86
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
+        "prev_date": "2026-12-18",
         "prev_mid": 113,
-        "diff_yen": 0,
-        "diff_pct": 0.0
+        "diff_yen": 92,
+        "diff_pct": 81.4
       },
       "week_comparison": {
         "ref_date": null,
@@ -5152,7 +5532,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 113,
+        "normal_mid": 205,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -5176,6 +5556,12 @@
           "mid": 113,
           "high": 140,
           "low": 86
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 205,
+          "high": 324,
+          "low": 86
         }
       ]
     },
@@ -5186,15 +5572,15 @@
       "unit": "1kg",
       "origin": "各地",
       "price": {
-        "high": 3239,
-        "mid": 2484,
-        "low": 1944
+        "high": 3225,
+        "mid": 2474,
+        "low": 1937
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
+        "prev_date": "2026-12-18",
         "prev_mid": 2484,
-        "diff_yen": 0,
-        "diff_pct": 0.0
+        "diff_yen": -10,
+        "diff_pct": -0.4
       },
       "week_comparison": {
         "ref_date": null,
@@ -5204,7 +5590,7 @@
         "diff_pct": 0.0
       },
       "normal_comparison": {
-        "normal_mid": 2484,
+        "normal_mid": 2474,
         "basis": "insufficient_data",
         "ref_date": null,
         "diff_yen": 0,
@@ -5228,6 +5614,12 @@
           "mid": 2484,
           "high": 3239,
           "low": 1944
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 2474,
+          "high": 3225,
+          "low": 1937
         }
       ]
     },
@@ -5238,15 +5630,15 @@
       "unit": "1kg",
       "origin": "各地",
       "price": {
-        "high": 1934,
+        "high": 1943,
         "mid": 1085,
-        "low": 236
+        "low": 227
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
-        "prev_mid": 1076,
-        "diff_yen": 9,
-        "diff_pct": 0.8
+        "prev_date": "2026-12-18",
+        "prev_mid": 1085,
+        "diff_yen": 0,
+        "diff_pct": 0.0
       },
       "week_comparison": {
         "ref_date": null,
@@ -5280,6 +5672,12 @@
           "mid": 1085,
           "high": 1934,
           "low": 236
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 1085,
+          "high": 1943,
+          "low": 227
         }
       ]
     },
@@ -5295,7 +5693,7 @@
         "low": 97
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
+        "prev_date": "2026-12-18",
         "prev_mid": 140,
         "diff_yen": 0,
         "diff_pct": 0.0
@@ -5332,6 +5730,12 @@
           "mid": 140,
           "high": 184,
           "low": 97
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 140,
+          "high": 184,
+          "low": 97
         }
       ]
     },
@@ -5347,7 +5751,7 @@
         "low": 702
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
+        "prev_date": "2026-12-18",
         "prev_mid": 734,
         "diff_yen": 0,
         "diff_pct": 0.0
@@ -5384,6 +5788,12 @@
           "mid": 734,
           "high": 756,
           "low": 702
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 734,
+          "high": 756,
+          "low": 702
         }
       ]
     },
@@ -5399,7 +5809,7 @@
         "low": 5400
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
+        "prev_date": "2026-12-18",
         "prev_mid": 6210,
         "diff_yen": 0,
         "diff_pct": 0.0
@@ -5436,6 +5846,12 @@
           "mid": 6210,
           "high": 7020,
           "low": 5400
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 6210,
+          "high": 7020,
+          "low": 5400
         }
       ]
     },
@@ -5451,7 +5867,7 @@
         "low": 980
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
+        "prev_date": "2026-12-18",
         "prev_mid": 1140,
         "diff_yen": 0,
         "diff_pct": 0.0
@@ -5488,6 +5904,12 @@
           "mid": 1140,
           "high": 1280,
           "low": 980
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 1140,
+          "high": 1280,
+          "low": 980
         }
       ]
     },
@@ -5503,7 +5925,7 @@
         "low": 940
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
+        "prev_date": "2026-12-18",
         "prev_mid": 1090,
         "diff_yen": 0,
         "diff_pct": 0.0
@@ -5540,6 +5962,12 @@
           "mid": 1090,
           "high": 1220,
           "low": 940
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 1090,
+          "high": 1220,
+          "low": 940
         }
       ]
     },
@@ -5555,7 +5983,7 @@
         "low": 720
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
+        "prev_date": "2026-12-18",
         "prev_mid": 830,
         "diff_yen": 0,
         "diff_pct": 0.0
@@ -5592,6 +6020,12 @@
           "mid": 830,
           "high": 940,
           "low": 720
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 830,
+          "high": 940,
+          "low": 720
         }
       ]
     },
@@ -5607,7 +6041,7 @@
         "low": 1180
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
+        "prev_date": "2026-12-18",
         "prev_mid": 1340,
         "diff_yen": 0,
         "diff_pct": 0.0
@@ -5644,6 +6078,12 @@
           "mid": 1340,
           "high": 1480,
           "low": 1180
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 1340,
+          "high": 1480,
+          "low": 1180
         }
       ]
     },
@@ -5659,7 +6099,7 @@
         "low": 960
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
+        "prev_date": "2026-12-18",
         "prev_mid": 1120,
         "diff_yen": 0,
         "diff_pct": 0.0
@@ -5696,6 +6136,12 @@
           "mid": 1120,
           "high": 1250,
           "low": 960
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 1120,
+          "high": 1250,
+          "low": 960
         }
       ]
     },
@@ -5711,7 +6157,7 @@
         "low": 680
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
+        "prev_date": "2026-12-18",
         "prev_mid": 790,
         "diff_yen": 0,
         "diff_pct": 0.0
@@ -5748,6 +6194,12 @@
           "mid": 790,
           "high": 890,
           "low": 680
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 790,
+          "high": 890,
+          "low": 680
         }
       ]
     },
@@ -5763,7 +6215,7 @@
         "low": 2850
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
+        "prev_date": "2026-12-18",
         "prev_mid": 3320,
         "diff_yen": 0,
         "diff_pct": 0.0
@@ -5800,6 +6252,12 @@
           "mid": 3320,
           "high": 3800,
           "low": 2850
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 3320,
+          "high": 3800,
+          "low": 2850
         }
       ]
     },
@@ -5815,7 +6273,7 @@
         "low": 1780
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
+        "prev_date": "2026-12-18",
         "prev_mid": 2050,
         "diff_yen": 0,
         "diff_pct": 0.0
@@ -5852,6 +6310,12 @@
           "mid": 2050,
           "high": 2350,
           "low": 1780
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 2050,
+          "high": 2350,
+          "low": 1780
         }
       ]
     },
@@ -5867,7 +6331,7 @@
         "low": 2050
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
+        "prev_date": "2026-12-18",
         "prev_mid": 2380,
         "diff_yen": 0,
         "diff_pct": 0.0
@@ -5904,6 +6368,12 @@
           "mid": 2380,
           "high": 2700,
           "low": 2050
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 2380,
+          "high": 2700,
+          "low": 2050
         }
       ]
     },
@@ -5919,7 +6389,7 @@
         "low": 1540
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
+        "prev_date": "2026-12-18",
         "prev_mid": 1790,
         "diff_yen": 0,
         "diff_pct": 0.0
@@ -5956,6 +6426,12 @@
           "mid": 1790,
           "high": 2050,
           "low": 1540
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 1790,
+          "high": 2050,
+          "low": 1540
         }
       ]
     },
@@ -5971,7 +6447,7 @@
         "low": 650
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
+        "prev_date": "2026-12-18",
         "prev_mid": 750,
         "diff_yen": 0,
         "diff_pct": 0.0
@@ -6008,6 +6484,12 @@
           "mid": 750,
           "high": 850,
           "low": 650
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 750,
+          "high": 850,
+          "low": 650
         }
       ]
     },
@@ -6023,7 +6505,7 @@
         "low": 380
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
+        "prev_date": "2026-12-18",
         "prev_mid": 440,
         "diff_yen": 0,
         "diff_pct": 0.0
@@ -6060,6 +6542,12 @@
           "mid": 440,
           "high": 510,
           "low": 380
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 440,
+          "high": 510,
+          "low": 380
         }
       ]
     },
@@ -6075,7 +6563,7 @@
         "low": 560
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
+        "prev_date": "2026-12-18",
         "prev_mid": 650,
         "diff_yen": 0,
         "diff_pct": 0.0
@@ -6112,6 +6600,12 @@
           "mid": 650,
           "high": 740,
           "low": 560
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 650,
+          "high": 740,
+          "low": 560
         }
       ]
     },
@@ -6127,7 +6621,7 @@
         "low": 450
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
+        "prev_date": "2026-12-18",
         "prev_mid": 520,
         "diff_yen": 0,
         "diff_pct": 0.0
@@ -6164,6 +6658,12 @@
           "mid": 520,
           "high": 600,
           "low": 450
+        },
+        {
+          "date": "2026-12-19",
+          "mid": 520,
+          "high": 600,
+          "low": 450
         }
       ]
     },
@@ -6179,7 +6679,7 @@
         "low": 820
       },
       "prev_comparison": {
-        "prev_date": "2026-12-17",
+        "prev_date": "2026-12-18",
         "prev_mid": 950,
         "diff_yen": 0,
         "diff_pct": 0.0
@@ -6213,6 +6713,12 @@
         },
         {
           "date": "2026-12-18",
+          "mid": 950,
+          "high": 1080,
+          "low": 820
+        },
+        {
+          "date": "2026-12-19",
           "mid": 950,
           "high": 1080,
           "low": 820
