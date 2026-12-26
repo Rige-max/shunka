@@ -11355,293 +11355,1675 @@
         "mid": 950,
         "low": 820
       }
+    },
+    "2026-12-26": {
+      "だいこん": {
+        "name": "だいこん",
+        "category": "fruit",
+        "market": "大田市場（青果）",
+        "origin": "千葉",
+        "raw_unit": "10",
+        "volume": 3397380,
+        "is_kg_based": true,
+        "high": 143,
+        "mid": 112,
+        "low": 74
+      },
+      "かぶ": {
+        "name": "かぶ",
+        "category": "fruit",
+        "market": "大田市場（青果）",
+        "origin": "千葉",
+        "raw_unit": "0.8",
+        "volume": 46550,
+        "is_kg_based": true,
+        "high": 216,
+        "mid": 144,
+        "low": 73
+      },
+      "にんじん": {
+        "name": "にんじん",
+        "category": "fruit",
+        "market": "大田市場（青果）",
+        "origin": "千葉",
+        "raw_unit": "10",
+        "volume": 3884030,
+        "is_kg_based": true,
+        "high": 233,
+        "mid": 209,
+        "low": 187
+      },
+      "ごぼう": {
+        "name": "ごぼう",
+        "category": "fruit",
+        "market": "大田市場（青果）",
+        "origin": "青森",
+        "raw_unit": "4",
+        "volume": 94776,
+        "is_kg_based": true,
+        "high": 446,
+        "mid": 247,
+        "low": 225
+      },
+      "れんこん": {
+        "name": "れんこん",
+        "category": "fruit",
+        "market": "大田市場（青果）",
+        "origin": "茨城",
+        "raw_unit": "4",
+        "volume": 227336,
+        "is_kg_based": true,
+        "high": 725,
+        "mid": 588,
+        "low": 324
+      },
+      "キャベツ": {
+        "name": "キャベツ",
+        "category": "fruit",
+        "market": "大田市場（青果）",
+        "origin": "愛知",
+        "raw_unit": "10",
+        "volume": 4099800,
+        "is_kg_based": true,
+        "high": 145,
+        "mid": 111,
+        "low": 70
+      },
+      "レタス": {
+        "name": "レタス",
+        "category": "fruit",
+        "market": "大田市場（青果）",
+        "origin": "静岡",
+        "raw_unit": "10",
+        "volume": 1196770,
+        "is_kg_based": true,
+        "high": 367,
+        "mid": 294,
+        "low": 152
+      },
+      "はくさい": {
+        "name": "はくさい",
+        "category": "fruit",
+        "market": "大田市場（青果）",
+        "origin": "茨城",
+        "raw_unit": "15",
+        "volume": 6077187,
+        "is_kg_based": true,
+        "high": 106,
+        "mid": 71,
+        "low": 50
+      },
+      "こまつな": {
+        "name": "こまつな",
+        "category": "fruit",
+        "market": "大田市場（青果）",
+        "origin": "茨城",
+        "raw_unit": "0.2",
+        "volume": 7005,
+        "is_kg_based": true,
+        "high": 624,
+        "mid": 489,
+        "low": 404
+      },
+      "ほうれんそう": {
+        "name": "ほうれんそう",
+        "category": "fruit",
+        "market": "大田市場（青果）",
+        "origin": "群馬",
+        "raw_unit": "0.2",
+        "volume": 7921,
+        "is_kg_based": true,
+        "high": 889,
+        "mid": 715,
+        "low": 623
+      },
+      "ねぎ": {
+        "name": "ねぎ",
+        "category": "fruit",
+        "market": "大田市場（青果）",
+        "origin": "茨城",
+        "raw_unit": "5",
+        "volume": 1112685,
+        "is_kg_based": true,
+        "high": 599,
+        "mid": 442,
+        "low": 260
+      },
+      "しゅんぎく": {
+        "name": "しゅんぎく",
+        "category": "fruit",
+        "market": "大田市場（青果）",
+        "origin": "千葉",
+        "raw_unit": "0.15",
+        "volume": 1263,
+        "is_kg_based": true,
+        "high": 1819,
+        "mid": 1629,
+        "low": 965
+      },
+      "セロリ": {
+        "name": "セロリ",
+        "category": "fruit",
+        "market": "大田市場（青果）",
+        "origin": "静岡",
+        "raw_unit": "10",
+        "volume": 187110,
+        "is_kg_based": true,
+        "high": 420,
+        "mid": 266,
+        "low": 203
+      },
+      "ブロッコリー": {
+        "name": "ブロッコリー",
+        "category": "fruit",
+        "market": "大田市場（青果）",
+        "origin": "香川",
+        "raw_unit": "6",
+        "volume": 703858,
+        "is_kg_based": true,
+        "high": 553,
+        "mid": 456,
+        "low": 359
+      },
+      "きゅうり": {
+        "name": "きゅうり",
+        "category": "fruit",
+        "market": "大田市場（青果）",
+        "origin": "宮崎",
+        "raw_unit": "5",
+        "volume": 283385,
+        "is_kg_based": true,
+        "high": 4356,
+        "mid": 2475,
+        "low": 936
+      },
+      "かぼちゃ": {
+        "name": "かぼちゃ",
+        "category": "fruit",
+        "market": "大田市場（青果）",
+        "origin": "メキシコ",
+        "raw_unit": "10",
+        "volume": 50,
+        "is_kg_based": true,
+        "high": 345,
+        "mid": 310,
+        "low": 276
+      },
+      "なす": {
+        "name": "なす",
+        "category": "fruit",
+        "market": "大田市場（青果）",
+        "origin": "高知",
+        "raw_unit": "0.4",
+        "volume": 14863,
+        "is_kg_based": true,
+        "high": 1601,
+        "mid": 856,
+        "low": 636
+      },
+      "トマト": {
+        "name": "トマト",
+        "category": "fruit",
+        "market": "大田市場（青果）",
+        "origin": "熊本",
+        "raw_unit": "4",
+        "volume": 413936,
+        "is_kg_based": true,
+        "high": 651,
+        "mid": 512,
+        "low": 189
+      },
+      "ミニトマト": {
+        "name": "ミニトマト",
+        "category": "fruit",
+        "market": "大田市場（青果）",
+        "origin": "熊本",
+        "raw_unit": "3",
+        "volume": 155786,
+        "is_kg_based": true,
+        "high": 1119,
+        "mid": 755,
+        "low": 455
+      },
+      "ピーマン": {
+        "name": "ピーマン",
+        "category": "fruit",
+        "market": "大田市場（青果）",
+        "origin": "宮崎",
+        "raw_unit": "0.13",
+        "volume": 5257,
+        "is_kg_based": true,
+        "high": 1119,
+        "mid": 960,
+        "low": 850
+      },
+      "じゃがいも": {
+        "name": "じゃがいも",
+        "category": "fruit",
+        "market": "大田市場（青果）",
+        "origin": "北海道",
+        "raw_unit": "10",
+        "volume": 1460540,
+        "is_kg_based": true,
+        "high": 204,
+        "mid": 197,
+        "low": 102
+      },
+      "さつまいも": {
+        "name": "さつまいも",
+        "category": "fruit",
+        "market": "大田市場（青果）",
+        "origin": "千葉",
+        "raw_unit": "5",
+        "volume": 219085,
+        "is_kg_based": true,
+        "high": 409,
+        "mid": 319,
+        "low": 140
+      },
+      "さといも": {
+        "name": "さといも",
+        "category": "fruit",
+        "market": "大田市場（青果）",
+        "origin": "埼玉",
+        "raw_unit": "10",
+        "volume": 415940,
+        "is_kg_based": true,
+        "high": 697,
+        "mid": 474,
+        "low": 150
+      },
+      "たまねぎ": {
+        "name": "たまねぎ",
+        "category": "fruit",
+        "market": "大田市場（青果）",
+        "origin": "北海道",
+        "raw_unit": "20",
+        "volume": 6814520,
+        "is_kg_based": true,
+        "high": 87,
+        "mid": 84,
+        "low": 57
+      },
+      "なましいたけ": {
+        "name": "なましいたけ",
+        "category": "fruit",
+        "market": "大田市場（青果）",
+        "origin": "秋田",
+        "raw_unit": "0.1",
+        "volume": 3164,
+        "is_kg_based": true,
+        "high": 2326,
+        "mid": 1753,
+        "low": 722
+      },
+      "みかん": {
+        "name": "みかん",
+        "category": "fruit",
+        "market": "大田市場（青果）",
+        "origin": "愛媛",
+        "raw_unit": "10",
+        "volume": 13202578,
+        "is_kg_based": true,
+        "high": 789,
+        "mid": 448,
+        "low": 317
+      },
+      "不知火": {
+        "name": "不知火",
+        "category": "fruit",
+        "market": "大田市場（青果）",
+        "origin": "熊本",
+        "raw_unit": "5",
+        "volume": 138170,
+        "is_kg_based": true,
+        "high": 1273,
+        "mid": 1120,
+        "low": 902
+      },
+      "りんご": {
+        "name": "りんご",
+        "category": "fruit",
+        "market": "大田市場（青果）",
+        "origin": "青森",
+        "raw_unit": "10",
+        "volume": 1975820,
+        "is_kg_based": true,
+        "high": 1429,
+        "mid": 498,
+        "low": 230
+      },
+      "西洋なし": {
+        "name": "西洋なし",
+        "category": "fruit",
+        "market": "大田市場（青果）",
+        "origin": "山形",
+        "raw_unit": "5",
+        "volume": 78655,
+        "is_kg_based": true,
+        "high": 491,
+        "mid": 360,
+        "low": 230
+      },
+      "柿": {
+        "name": "柿",
+        "category": "fruit",
+        "market": "大田市場（青果）",
+        "origin": "福岡",
+        "raw_unit": "10",
+        "volume": 444341,
+        "is_kg_based": true,
+        "high": 728,
+        "mid": 577,
+        "low": 481
+      },
+      "いちご": {
+        "name": "いちご",
+        "category": "fruit",
+        "market": "大田市場（青果）",
+        "origin": "栃木",
+        "raw_unit": "0.26",
+        "volume": 14993,
+        "is_kg_based": true,
+        "high": 2803,
+        "mid": 2491,
+        "low": 1598
+      },
+      "アールスメロン": {
+        "name": "アールスメロン",
+        "category": "vegetable",
+        "market": "大田市場（青果）",
+        "origin": "静岡",
+        "raw_unit": "9",
+        "volume": 88892,
+        "is_kg_based": true,
+        "high": 7087,
+        "mid": 2012,
+        "low": 1355
+      },
+      "キウイ": {
+        "name": "キウイ",
+        "category": "fruit",
+        "market": "大田市場（青果）",
+        "origin": "各地",
+        "raw_unit": "3.6",
+        "volume": 11,
+        "is_kg_based": true,
+        "high": 750,
+        "mid": 740,
+        "low": 730
+      },
+      "ほしがき": {
+        "name": "ほしがき",
+        "category": "fruit",
+        "market": "大田市場（青果）",
+        "origin": "長野",
+        "raw_unit": "0.17",
+        "volume": 3236,
+        "is_kg_based": true,
+        "high": 3224,
+        "mid": 2939,
+        "low": 2701
+      },
+      "まぐろ": {
+        "name": "まぐろ",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地海外込",
+        "raw_unit": "1",
+        "volume": 30317,
+        "is_kg_based": true,
+        "high": 5301,
+        "mid": 4043,
+        "low": 2271
+      },
+      "キハダ": {
+        "name": "キハダ",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地海外込",
+        "raw_unit": "1",
+        "volume": 1860,
+        "is_kg_based": true,
+        "high": 1404,
+        "mid": 1220,
+        "low": 1080
+      },
+      "めばち": {
+        "name": "めばち",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地海外込",
+        "raw_unit": "1",
+        "volume": 36790,
+        "is_kg_based": true,
+        "high": 3267,
+        "mid": 1590,
+        "low": 1308
+      },
+      "いんど": {
+        "name": "いんど",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地海外込",
+        "raw_unit": "1",
+        "volume": 15297,
+        "is_kg_based": true,
+        "high": 4320,
+        "mid": 2211,
+        "low": 1188
+      },
+      "まかじき": {
+        "name": "まかじき",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 45,
+        "is_kg_based": true,
+        "high": 2376,
+        "mid": 2376,
+        "low": 2376
+      },
+      "めかじき": {
+        "name": "めかじき",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地海外込",
+        "raw_unit": "1",
+        "volume": 1225,
+        "is_kg_based": true,
+        "high": 2286,
+        "mid": 1695,
+        "low": 1492
+      },
+      "しばえび": {
+        "name": "しばえび",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 219,
+        "is_kg_based": true,
+        "high": 756,
+        "mid": 756,
+        "low": 756
+      },
+      "くるまえび": {
+        "name": "くるまえび",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 1,
+        "is_kg_based": true,
+        "high": 10800,
+        "mid": 7290,
+        "low": 3780
+      },
+      "めじ": {
+        "name": "めじ",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 3119,
+        "is_kg_based": true,
+        "high": 2962,
+        "mid": 2744,
+        "low": 875
+      },
+      "まだい": {
+        "name": "まだい",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 26922,
+        "is_kg_based": true,
+        "high": 3240,
+        "mid": 2268,
+        "low": 1296
+      },
+      "きんめだい": {
+        "name": "きんめだい",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 3894,
+        "is_kg_based": true,
+        "high": 5090,
+        "mid": 2712,
+        "low": 1955
+      },
+      "あまだい": {
+        "name": "あまだい",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地海外込",
+        "raw_unit": "1",
+        "volume": 895,
+        "is_kg_based": true,
+        "high": 8100,
+        "mid": 5670,
+        "low": 3240
+      },
+      "ぶり": {
+        "name": "ぶり",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 24535,
+        "is_kg_based": true,
+        "high": 6452,
+        "mid": 1727,
+        "low": 1296
+      },
+      "はまち": {
+        "name": "はまち",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "鹿児島",
+        "raw_unit": "1",
+        "volume": 24968,
+        "is_kg_based": true,
+        "high": 1842,
+        "mid": 1763,
+        "low": 1660
+      },
+      "ひらめ": {
+        "name": "ひらめ",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地海外込",
+        "raw_unit": "1",
+        "volume": 4315,
+        "is_kg_based": true,
+        "high": 3780,
+        "mid": 2700,
+        "low": 1620
+      },
+      "かれい": {
+        "name": "かれい",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "北海道",
+        "raw_unit": "1",
+        "volume": 12129,
+        "is_kg_based": true,
+        "high": 759,
+        "mid": 650,
+        "low": 541
+      },
+      "あじ": {
+        "name": "あじ",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "鳥取",
+        "raw_unit": "1",
+        "volume": 15644,
+        "is_kg_based": true,
+        "high": 872,
+        "mid": 813,
+        "low": 756
+      },
+      "さば": {
+        "name": "さば",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 16174,
+        "is_kg_based": true,
+        "high": 1733,
+        "mid": 762,
+        "low": 648
+      },
+      "かつお": {
+        "name": "かつお",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "長崎",
+        "raw_unit": "1",
+        "volume": 1429,
+        "is_kg_based": true,
+        "high": 2168,
+        "mid": 2168,
+        "low": 2168
+      },
+      "いわし": {
+        "name": "いわし",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 5788,
+        "is_kg_based": true,
+        "high": 650,
+        "mid": 465,
+        "low": 432
+      },
+      "さんま": {
+        "name": "さんま",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 1,
+        "is_kg_based": true,
+        "high": 1080,
+        "mid": 864,
+        "low": 648
+      },
+      "するめいか": {
+        "name": "するめいか",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 8674,
+        "is_kg_based": true,
+        "high": 1727,
+        "mid": 830,
+        "low": 787
+      },
+      "やりいか": {
+        "name": "やりいか",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 3447,
+        "is_kg_based": true,
+        "high": 1512,
+        "mid": 1458,
+        "low": 1404
+      },
+      "煮だこ": {
+        "name": "煮だこ",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "海外",
+        "raw_unit": "1",
+        "volume": 4327,
+        "is_kg_based": true,
+        "high": 4154,
+        "mid": 3693,
+        "low": 3225
+      },
+      "たら類": {
+        "name": "たら類",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 19836,
+        "is_kg_based": true,
+        "high": 1404,
+        "mid": 1134,
+        "low": 864
+      },
+      "かます": {
+        "name": "かます",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 2894,
+        "is_kg_based": true,
+        "high": 2160,
+        "mid": 1512,
+        "low": 864
+      },
+      "めばる": {
+        "name": "めばる",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 932,
+        "is_kg_based": true,
+        "high": 2376,
+        "mid": 2160,
+        "low": 1944
+      },
+      "さわら": {
+        "name": "さわら",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地海外込",
+        "raw_unit": "1",
+        "volume": 9612,
+        "is_kg_based": true,
+        "high": 4290,
+        "mid": 2956,
+        "low": 1616
+      },
+      "きんき": {
+        "name": "きんき",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 2493,
+        "is_kg_based": true,
+        "high": 12960,
+        "mid": 7290,
+        "low": 1620
+      },
+      "すずき": {
+        "name": "すずき",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 8113,
+        "is_kg_based": true,
+        "high": 864,
+        "mid": 702,
+        "low": 540
+      },
+      "いさき": {
+        "name": "いさき",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 773,
+        "is_kg_based": true,
+        "high": 2160,
+        "mid": 1944,
+        "low": 1728
+      },
+      "こはだ": {
+        "name": "こはだ",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 440,
+        "is_kg_based": true,
+        "high": 3780,
+        "mid": 2052,
+        "low": 324
+      },
+      "まながつお": {
+        "name": "まながつお",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地海外込",
+        "raw_unit": "1",
+        "volume": 182,
+        "is_kg_based": true,
+        "high": 8640,
+        "mid": 7560,
+        "low": 6480
+      },
+      "たちうお": {
+        "name": "たちうお",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地海外込",
+        "raw_unit": "1",
+        "volume": 1829,
+        "is_kg_based": true,
+        "high": 3240,
+        "mid": 2646,
+        "low": 2052
+      },
+      "あんこう": {
+        "name": "あんこう",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地海外込",
+        "raw_unit": "1",
+        "volume": 6755,
+        "is_kg_based": true,
+        "high": 1611,
+        "mid": 1554,
+        "low": 1497
+      },
+      "あかがい": {
+        "name": "あかがい",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "海外",
+        "raw_unit": "1",
+        "volume": 6188,
+        "is_kg_based": true,
+        "high": 1296,
+        "mid": 1188,
+        "low": 1080
+      },
+      "うに": {
+        "name": "うに",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 1355,
+        "is_kg_based": true,
+        "high": 6978,
+        "mid": 6696,
+        "low": 6413
+      },
+      "活またい": {
+        "name": "活またい",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 21118,
+        "is_kg_based": true,
+        "high": 2938,
+        "mid": 1677,
+        "low": 393
+      },
+      "活ひらめ": {
+        "name": "活ひらめ",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 1254,
+        "is_kg_based": true,
+        "high": 4749,
+        "mid": 2762,
+        "low": 778
+      },
+      "冷さば": {
+        "name": "冷さば",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "海外",
+        "raw_unit": "1",
+        "volume": 2564,
+        "is_kg_based": true,
+        "high": 1728,
+        "mid": 1404,
+        "low": 1080
+      },
+      "冷さんま": {
+        "name": "冷さんま",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 32,
+        "is_kg_based": true,
+        "high": 1152,
+        "mid": 1080,
+        "low": 1008
+      },
+      "冷するめ": {
+        "name": "冷するめ",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 1644,
+        "is_kg_based": true,
+        "high": 2387,
+        "mid": 2281,
+        "low": 2175
+      },
+      "冷にしん": {
+        "name": "冷にしん",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "海外",
+        "raw_unit": "1",
+        "volume": 129,
+        "is_kg_based": true,
+        "high": 540,
+        "mid": 529,
+        "low": 518
+      },
+      "冷ぎんだら": {
+        "name": "冷ぎんだら",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "海外",
+        "raw_unit": "1",
+        "volume": 5718,
+        "is_kg_based": true,
+        "high": 2026,
+        "mid": 1786,
+        "low": 1542
+      },
+      "冷かれい": {
+        "name": "冷かれい",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 2,
+        "is_kg_based": true,
+        "high": 864,
+        "mid": 810,
+        "low": 756
+      },
+      "冷さけ": {
+        "name": "冷さけ",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地海外込",
+        "raw_unit": "1",
+        "volume": 16464,
+        "is_kg_based": true,
+        "high": 1890,
+        "mid": 1863,
+        "low": 1836
+      },
+      "冷もんごう": {
+        "name": "冷もんごう",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "海外",
+        "raw_unit": "1",
+        "volume": 1195,
+        "is_kg_based": true,
+        "high": 2808,
+        "mid": 2214,
+        "low": 1620
+      },
+      "冷たこ": {
+        "name": "冷たこ",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "海外",
+        "raw_unit": "1",
+        "volume": 2818,
+        "is_kg_based": true,
+        "high": 4159,
+        "mid": 3701,
+        "low": 3242
+      },
+      "冷えび": {
+        "name": "冷えび",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "海外",
+        "raw_unit": "1",
+        "volume": 23603,
+        "is_kg_based": true,
+        "high": 3989,
+        "mid": 3961,
+        "low": 3933
+      },
+      "冷煮ずわい": {
+        "name": "冷煮ずわい",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 11065,
+        "is_kg_based": true,
+        "high": 4320,
+        "mid": 3294,
+        "low": 2268
+      },
+      "塩さけ": {
+        "name": "塩さけ",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "北海道",
+        "raw_unit": "1",
+        "volume": 13911,
+        "is_kg_based": true,
+        "high": 3244,
+        "mid": 3024,
+        "low": 2700
+      },
+      "塩かずのこ": {
+        "name": "塩かずのこ",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 3426,
+        "is_kg_based": true,
+        "high": 5862,
+        "mid": 4975,
+        "low": 4100
+      },
+      "しらす干": {
+        "name": "しらす干",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 20676,
+        "is_kg_based": true,
+        "high": 1416,
+        "mid": 1150,
+        "low": 885
+      },
+      "身欠にしん": {
+        "name": "身欠にしん",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 791,
+        "is_kg_based": true,
+        "high": 2484,
+        "mid": 2214,
+        "low": 1944
+      },
+      "開干さんま": {
+        "name": "開干さんま",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "千葉",
+        "raw_unit": "1",
+        "volume": 402,
+        "is_kg_based": true,
+        "high": 214,
+        "mid": 195,
+        "low": 177
+      },
+      "開干さば": {
+        "name": "開干さば",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "千葉",
+        "raw_unit": "1",
+        "volume": 1734,
+        "is_kg_based": true,
+        "high": 497,
+        "mid": 335,
+        "low": 173
+      },
+      "開干かます": {
+        "name": "開干かます",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 72,
+        "is_kg_based": true,
+        "high": 432,
+        "mid": 259,
+        "low": 86
+      },
+      "開干あじ": {
+        "name": "開干あじ",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 3493,
+        "is_kg_based": true,
+        "high": 323,
+        "mid": 291,
+        "low": 259
+      },
+      "めざし": {
+        "name": "めざし",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 211,
+        "is_kg_based": true,
+        "high": 9720,
+        "mid": 8100,
+        "low": 6480
+      },
+      "蒲焼うなぎ": {
+        "name": "蒲焼うなぎ",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "海外",
+        "raw_unit": "1",
+        "volume": 2969,
+        "is_kg_based": true,
+        "high": 3639,
+        "mid": 3148,
+        "low": 2635
+      },
+      "ししゃも": {
+        "name": "ししゃも",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 1531,
+        "is_kg_based": true,
+        "high": 270,
+        "mid": 178,
+        "low": 86
+      },
+      "すけこ": {
+        "name": "すけこ",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 2667,
+        "is_kg_based": true,
+        "high": 3232,
+        "mid": 2484,
+        "low": 1951
+      },
+      "かまぼこ": {
+        "name": "かまぼこ",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 12059,
+        "is_kg_based": true,
+        "high": 1926,
+        "mid": 1058,
+        "low": 223
+      },
+      "ちくわ": {
+        "name": "ちくわ",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 4594,
+        "is_kg_based": true,
+        "high": 184,
+        "mid": 140,
+        "low": 97
+      },
+      "塩ます": {
+        "name": "塩ます",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "北海道",
+        "raw_unit": "1",
+        "volume": 570,
+        "is_kg_based": true,
+        "high": 756,
+        "mid": 734,
+        "low": 702
+      },
+      "干するめ": {
+        "name": "干するめ",
+        "category": "fish",
+        "market": "豊洲市場（水産）",
+        "origin": "各地",
+        "raw_unit": "1",
+        "volume": 504,
+        "is_kg_based": true,
+        "high": 7020,
+        "mid": 6210,
+        "low": 5400
+      },
+      "豚ロース": {
+        "name": "豚ロース",
+        "category": "meat",
+        "market": "食肉市場（芝浦）",
+        "origin": "国内産",
+        "raw_unit": "1",
+        "volume": 100,
+        "is_kg_based": true,
+        "high": 1280,
+        "mid": 1140,
+        "low": 980
+      },
+      "豚バラ": {
+        "name": "豚バラ",
+        "category": "meat",
+        "market": "食肉市場（芝浦）",
+        "origin": "国内産",
+        "raw_unit": "1",
+        "volume": 100,
+        "is_kg_based": true,
+        "high": 1220,
+        "mid": 1090,
+        "low": 940
+      },
+      "豚もも": {
+        "name": "豚もも",
+        "category": "meat",
+        "market": "食肉市場（芝浦）",
+        "origin": "国内産",
+        "raw_unit": "1",
+        "volume": 100,
+        "is_kg_based": true,
+        "high": 940,
+        "mid": 830,
+        "low": 720
+      },
+      "豚ひれ": {
+        "name": "豚ひれ",
+        "category": "meat",
+        "market": "食肉市場（芝浦）",
+        "origin": "国内産",
+        "raw_unit": "1",
+        "volume": 100,
+        "is_kg_based": true,
+        "high": 1480,
+        "mid": 1340,
+        "low": 1180
+      },
+      "豚肩ロース": {
+        "name": "豚肩ロース",
+        "category": "meat",
+        "market": "食肉市場（芝浦）",
+        "origin": "国内産",
+        "raw_unit": "1",
+        "volume": 100,
+        "is_kg_based": true,
+        "high": 1250,
+        "mid": 1120,
+        "low": 960
+      },
+      "豚うで": {
+        "name": "豚うで",
+        "category": "meat",
+        "market": "食肉市場（芝浦）",
+        "origin": "国内産",
+        "raw_unit": "1",
+        "volume": 100,
+        "is_kg_based": true,
+        "high": 890,
+        "mid": 790,
+        "low": 680
+      },
+      "牛ロース": {
+        "name": "牛ロース",
+        "category": "meat",
+        "market": "食肉市場（芝浦）",
+        "origin": "国内産",
+        "raw_unit": "1",
+        "volume": 100,
+        "is_kg_based": true,
+        "high": 3800,
+        "mid": 3320,
+        "low": 2850
+      },
+      "牛バラ": {
+        "name": "牛バラ",
+        "category": "meat",
+        "market": "食肉市場（芝浦）",
+        "origin": "国内産",
+        "raw_unit": "1",
+        "volume": 100,
+        "is_kg_based": true,
+        "high": 2350,
+        "mid": 2050,
+        "low": 1780
+      },
+      "牛もも": {
+        "name": "牛もも",
+        "category": "meat",
+        "market": "食肉市場（芝浦）",
+        "origin": "国内産",
+        "raw_unit": "1",
+        "volume": 100,
+        "is_kg_based": true,
+        "high": 2700,
+        "mid": 2380,
+        "low": 2050
+      },
+      "牛切り落とし": {
+        "name": "牛切り落とし",
+        "category": "meat",
+        "market": "食肉市場（芝浦）",
+        "origin": "国内産",
+        "raw_unit": "1",
+        "volume": 100,
+        "is_kg_based": true,
+        "high": 2050,
+        "mid": 1790,
+        "low": 1540
+      },
+      "鶏もも肉": {
+        "name": "鶏もも肉",
+        "category": "meat",
+        "market": "食肉市場（芝浦）",
+        "origin": "国内産",
+        "raw_unit": "1",
+        "volume": 100,
+        "is_kg_based": true,
+        "high": 850,
+        "mid": 750,
+        "low": 650
+      },
+      "鶏むね肉": {
+        "name": "鶏むね肉",
+        "category": "meat",
+        "market": "食肉市場（芝浦）",
+        "origin": "国内産",
+        "raw_unit": "1",
+        "volume": 100,
+        "is_kg_based": true,
+        "high": 510,
+        "mid": 440,
+        "low": 380
+      },
+      "ささみ": {
+        "name": "ささみ",
+        "category": "meat",
+        "market": "食肉市場（芝浦）",
+        "origin": "国内産",
+        "raw_unit": "1",
+        "volume": 100,
+        "is_kg_based": true,
+        "high": 740,
+        "mid": 650,
+        "low": 560
+      },
+      "手羽先": {
+        "name": "手羽先",
+        "category": "meat",
+        "market": "食肉市場（芝浦）",
+        "origin": "国内産",
+        "raw_unit": "1",
+        "volume": 100,
+        "is_kg_based": true,
+        "high": 600,
+        "mid": 520,
+        "low": 450
+      },
+      "合いびき肉": {
+        "name": "合いびき肉",
+        "category": "meat",
+        "market": "食肉市場（芝浦）",
+        "origin": "国内産",
+        "raw_unit": "1",
+        "volume": 100,
+        "is_kg_based": true,
+        "high": 1080,
+        "mid": 950,
+        "low": 820
+      }
     }
   },
   "monthly_averages": {
     "2026-12": {
       "だいこん": {
-        "avg_mid": 95,
-        "days": 8
+        "avg_mid": 97,
+        "days": 9
       },
       "かぶ": {
-        "avg_mid": 136,
-        "days": 8
+        "avg_mid": 137,
+        "days": 9
       },
       "にんじん": {
-        "avg_mid": 176,
-        "days": 8
+        "avg_mid": 180,
+        "days": 9
       },
       "ごぼう": {
-        "avg_mid": 322,
-        "days": 8
+        "avg_mid": 313,
+        "days": 9
       },
       "れんこん": {
-        "avg_mid": 499,
-        "days": 8
+        "avg_mid": 509,
+        "days": 9
       },
       "キャベツ": {
-        "avg_mid": 93,
-        "days": 8
+        "avg_mid": 95,
+        "days": 9
       },
       "レタス": {
-        "avg_mid": 209,
-        "days": 8
+        "avg_mid": 218,
+        "days": 9
       },
       "はくさい": {
         "avg_mid": 72,
-        "days": 8
+        "days": 9
       },
       "こまつな": {
-        "avg_mid": 411,
-        "days": 8
+        "avg_mid": 420,
+        "days": 9
       },
       "ほうれんそう": {
-        "avg_mid": 587,
-        "days": 8
+        "avg_mid": 601,
+        "days": 9
       },
       "ねぎ": {
-        "avg_mid": 374,
-        "days": 8
+        "avg_mid": 381,
+        "days": 9
       },
       "しゅんぎく": {
-        "avg_mid": 1062,
-        "days": 8
+        "avg_mid": 1125,
+        "days": 9
       },
       "セロリ": {
-        "avg_mid": 273,
-        "days": 8
+        "avg_mid": 272,
+        "days": 9
       },
       "ブロッコリー": {
-        "avg_mid": 424,
-        "days": 8
+        "avg_mid": 427,
+        "days": 9
       },
       "きゅうり": {
-        "avg_mid": 1735,
-        "days": 8
+        "avg_mid": 1817,
+        "days": 9
       },
       "かぼちゃ": {
-        "avg_mid": 236,
-        "days": 8
+        "avg_mid": 244,
+        "days": 9
       },
       "なす": {
-        "avg_mid": 719,
-        "days": 8
+        "avg_mid": 734,
+        "days": 9
       },
       "トマト": {
-        "avg_mid": 466,
-        "days": 8
+        "avg_mid": 471,
+        "days": 9
       },
       "ミニトマト": {
-        "avg_mid": 682,
-        "days": 8
+        "avg_mid": 690,
+        "days": 9
       },
       "ピーマン": {
-        "avg_mid": 866,
-        "days": 8
+        "avg_mid": 877,
+        "days": 9
       },
       "じゃがいも": {
         "avg_mid": 198,
-        "days": 8
+        "days": 9
       },
       "さつまいも": {
-        "avg_mid": 313,
-        "days": 8
+        "avg_mid": 314,
+        "days": 9
       },
       "さといも": {
-        "avg_mid": 444,
-        "days": 8
+        "avg_mid": 447,
+        "days": 9
       },
       "たまねぎ": {
-        "avg_mid": 91,
-        "days": 8
+        "avg_mid": 90,
+        "days": 9
       },
       "なましいたけ": {
-        "avg_mid": 1521,
-        "days": 8
+        "avg_mid": 1547,
+        "days": 9
       },
       "みかん": {
-        "avg_mid": 430,
-        "days": 8
+        "avg_mid": 432,
+        "days": 9
       },
       "りんご": {
         "avg_mid": 499,
-        "days": 8
+        "days": 9
       },
       "西洋なし": {
-        "avg_mid": 319,
-        "days": 8
+        "avg_mid": 324,
+        "days": 9
       },
       "柿": {
-        "avg_mid": 620,
-        "days": 8
+        "avg_mid": 615,
+        "days": 9
       },
       "いちご": {
-        "avg_mid": 2664,
-        "days": 8
+        "avg_mid": 2644,
+        "days": 9
       },
       "アールスメロン": {
-        "avg_mid": 3006,
-        "days": 8
+        "avg_mid": 2895,
+        "days": 9
       },
       "キウイ": {
-        "avg_mid": 750,
-        "days": 8
+        "avg_mid": 749,
+        "days": 9
       },
       "ほしがき": {
-        "avg_mid": 2977,
-        "days": 8
+        "avg_mid": 2973,
+        "days": 9
       },
       "不知火": {
-        "avg_mid": 1058,
-        "days": 8
+        "avg_mid": 1065,
+        "days": 9
       },
       "まぐろ": {
-        "avg_mid": 4944,
-        "days": 8
+        "avg_mid": 4844,
+        "days": 9
       },
       "キハダ": {
-        "avg_mid": 1439,
-        "days": 8
+        "avg_mid": 1415,
+        "days": 9
       },
       "めばち": {
-        "avg_mid": 1557,
-        "days": 8
+        "avg_mid": 1561,
+        "days": 9
       },
       "いんど": {
-        "avg_mid": 2104,
-        "days": 8
+        "avg_mid": 2115,
+        "days": 9
       },
       "まかじき": {
-        "avg_mid": 2592,
-        "days": 5
+        "avg_mid": 2556,
+        "days": 6
       },
       "めかじき": {
-        "avg_mid": 1678,
-        "days": 8
+        "avg_mid": 1680,
+        "days": 9
       },
       "しばえび": {
-        "avg_mid": 1613,
-        "days": 8
+        "avg_mid": 1518,
+        "days": 9
       },
       "くるまえび": {
-        "avg_mid": 12791,
-        "days": 8
+        "avg_mid": 12179,
+        "days": 9
       },
       "めじ": {
-        "avg_mid": 1782,
-        "days": 8
+        "avg_mid": 1889,
+        "days": 9
       },
       "まだい": {
-        "avg_mid": 2618,
-        "days": 8
+        "avg_mid": 2579,
+        "days": 9
       },
       "きんめだい": {
-        "avg_mid": 2915,
-        "days": 8
+        "avg_mid": 2892,
+        "days": 9
       },
       "あまだい": {
-        "avg_mid": 7324,
-        "days": 8
+        "avg_mid": 7140,
+        "days": 9
       },
       "ぶり": {
-        "avg_mid": 2174,
-        "days": 8
+        "avg_mid": 2124,
+        "days": 9
       },
       "いなだ": {
         "avg_mid": 648,
         "days": 5
       },
       "はまち": {
-        "avg_mid": 1742,
-        "days": 8
+        "avg_mid": 1745,
+        "days": 9
       },
       "ひらめ": {
-        "avg_mid": 2464,
-        "days": 8
+        "avg_mid": 2490,
+        "days": 9
       },
       "かれい": {
-        "avg_mid": 662,
-        "days": 8
+        "avg_mid": 661,
+        "days": 9
       },
       "あじ": {
-        "avg_mid": 908,
-        "days": 8
+        "avg_mid": 898,
+        "days": 9
       },
       "さば": {
-        "avg_mid": 956,
-        "days": 8
+        "avg_mid": 934,
+        "days": 9
       },
       "かつお": {
-        "avg_mid": 1947,
-        "days": 8
+        "avg_mid": 1972,
+        "days": 9
       },
       "いわし": {
-        "avg_mid": 650,
-        "days": 8
+        "avg_mid": 630,
+        "days": 9
       },
       "にしん": {
         "avg_mid": 626,
         "days": 5
       },
       "さんま": {
-        "avg_mid": 923,
-        "days": 8
+        "avg_mid": 917,
+        "days": 9
       },
       "するめいか": {
-        "avg_mid": 1265,
-        "days": 8
+        "avg_mid": 1217,
+        "days": 9
       },
       "やりいか": {
-        "avg_mid": 1762,
-        "days": 8
+        "avg_mid": 1728,
+        "days": 9
       },
       "煮だこ": {
         "avg_mid": 3693,
-        "days": 8
+        "days": 9
       },
       "たら類": {
-        "avg_mid": 994,
-        "days": 8
+        "avg_mid": 1010,
+        "days": 9
       },
       "かます": {
-        "avg_mid": 1478,
-        "days": 8
+        "avg_mid": 1482,
+        "days": 9
       },
       "めばる": {
-        "avg_mid": 1921,
-        "days": 7
+        "avg_mid": 1951,
+        "days": 8
       },
       "さわら": {
-        "avg_mid": 3152,
-        "days": 8
+        "avg_mid": 3130,
+        "days": 9
       },
       "きんき": {
-        "avg_mid": 6993,
-        "days": 8
+        "avg_mid": 7026,
+        "days": 9
       },
       "すずき": {
-        "avg_mid": 1053,
-        "days": 8
+        "avg_mid": 1014,
+        "days": 9
       },
       "いさき": {
-        "avg_mid": 2394,
-        "days": 8
+        "avg_mid": 2344,
+        "days": 9
       },
       "こはだ": {
-        "avg_mid": 2437,
-        "days": 8
+        "avg_mid": 2394,
+        "days": 9
       },
       "まながつお": {
-        "avg_mid": 7406,
-        "days": 7
+        "avg_mid": 7425,
+        "days": 8
       },
       "たちうお": {
-        "avg_mid": 2589,
-        "days": 8
+        "avg_mid": 2595,
+        "days": 9
       },
       "あんこう": {
-        "avg_mid": 1529,
-        "days": 8
+        "avg_mid": 1531,
+        "days": 9
       },
       "あゆ": {
         "avg_mid": 2160,
@@ -11649,191 +13031,191 @@
       },
       "あかがい": {
         "avg_mid": 1188,
-        "days": 8
+        "days": 9
       },
       "うに": {
-        "avg_mid": 3911,
-        "days": 8
+        "avg_mid": 4221,
+        "days": 9
       },
       "けがに": {
         "avg_mid": 5940,
         "days": 7
       },
       "活またい": {
-        "avg_mid": 1690,
-        "days": 8
+        "avg_mid": 1688,
+        "days": 9
       },
       "活ひらめ": {
-        "avg_mid": 2854,
-        "days": 8
+        "avg_mid": 2844,
+        "days": 9
       },
       "冷さば": {
         "avg_mid": 1401,
-        "days": 8
+        "days": 9
       },
       "冷さんま": {
         "avg_mid": 1080,
-        "days": 8
+        "days": 9
       },
       "冷するめ": {
-        "avg_mid": 2272,
-        "days": 8
+        "avg_mid": 2273,
+        "days": 9
       },
       "冷にしん": {
         "avg_mid": 529,
-        "days": 8
+        "days": 9
       },
       "冷ぎんだら": {
-        "avg_mid": 1780,
-        "days": 8
+        "avg_mid": 1781,
+        "days": 9
       },
       "冷かれい": {
         "avg_mid": 810,
-        "days": 8
+        "days": 9
       },
       "冷さけ": {
-        "avg_mid": 1893,
-        "days": 8
+        "avg_mid": 1890,
+        "days": 9
       },
       "冷もんごう": {
         "avg_mid": 2214,
-        "days": 8
+        "days": 9
       },
       "冷たこ": {
         "avg_mid": 3699,
-        "days": 8
+        "days": 9
       },
       "冷えび": {
-        "avg_mid": 3930,
-        "days": 8
+        "avg_mid": 3933,
+        "days": 9
       },
       "冷煮ずわい": {
         "avg_mid": 3294,
-        "days": 8
+        "days": 9
       },
       "塩さけ": {
-        "avg_mid": 3026,
-        "days": 8
+        "avg_mid": 3025,
+        "days": 9
       },
       "塩かずのこ": {
-        "avg_mid": 4967,
-        "days": 8
+        "avg_mid": 4968,
+        "days": 9
       },
       "しらす干": {
-        "avg_mid": 1070,
-        "days": 8
+        "avg_mid": 1079,
+        "days": 9
       },
       "身欠にしん": {
         "avg_mid": 2212,
-        "days": 8
+        "days": 9
       },
       "開干さんま": {
-        "avg_mid": 188,
-        "days": 8
+        "avg_mid": 189,
+        "days": 9
       },
       "開干さば": {
         "avg_mid": 337,
-        "days": 8
+        "days": 9
       },
       "開干かます": {
         "avg_mid": 259,
-        "days": 8
+        "days": 9
       },
       "開干あじ": {
-        "avg_mid": 296,
-        "days": 8
+        "avg_mid": 295,
+        "days": 9
       },
       "めざし": {
         "avg_mid": 8100,
-        "days": 8
+        "days": 9
       },
       "蒲焼うなぎ": {
-        "avg_mid": 3363,
-        "days": 8
+        "avg_mid": 3339,
+        "days": 9
       },
       "ししゃも": {
-        "avg_mid": 136,
-        "days": 7
+        "avg_mid": 142,
+        "days": 8
       },
       "すけこ": {
         "avg_mid": 2479,
-        "days": 8
+        "days": 9
       },
       "かまぼこ": {
-        "avg_mid": 1092,
-        "days": 8
+        "avg_mid": 1088,
+        "days": 9
       },
       "ちくわ": {
         "avg_mid": 140,
-        "days": 8
+        "days": 9
       },
       "塩ます": {
         "avg_mid": 734,
-        "days": 8
+        "days": 9
       },
       "干するめ": {
         "avg_mid": 6210,
-        "days": 8
+        "days": 9
       },
       "豚ロース": {
         "avg_mid": 1140,
-        "days": 8
+        "days": 9
       },
       "豚バラ": {
         "avg_mid": 1090,
-        "days": 8
+        "days": 9
       },
       "豚もも": {
         "avg_mid": 830,
-        "days": 8
+        "days": 9
       },
       "豚ひれ": {
         "avg_mid": 1340,
-        "days": 8
+        "days": 9
       },
       "豚肩ロース": {
         "avg_mid": 1120,
-        "days": 8
+        "days": 9
       },
       "豚うで": {
         "avg_mid": 790,
-        "days": 8
+        "days": 9
       },
       "牛ロース": {
         "avg_mid": 3320,
-        "days": 8
+        "days": 9
       },
       "牛バラ": {
         "avg_mid": 2050,
-        "days": 8
+        "days": 9
       },
       "牛もも": {
         "avg_mid": 2380,
-        "days": 8
+        "days": 9
       },
       "牛切り落とし": {
         "avg_mid": 1790,
-        "days": 8
+        "days": 9
       },
       "鶏もも肉": {
         "avg_mid": 750,
-        "days": 8
+        "days": 9
       },
       "鶏むね肉": {
         "avg_mid": 440,
-        "days": 8
+        "days": 9
       },
       "ささみ": {
         "avg_mid": 650,
-        "days": 8
+        "days": 9
       },
       "手羽先": {
         "avg_mid": 520,
-        "days": 8
+        "days": 9
       },
       "合いびき肉": {
         "avg_mid": 950,
-        "days": 8
+        "days": 9
       },
       "きす": {
         "avg_mid": 2714,
